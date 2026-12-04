@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html>
+					
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,11,10,9">
+	<title>HKSFC - Public Register of Licensed Persons and Registered Institutions</title>	
+	<link href="/publicregWeb/res/css/fontawesome/css/all.min.css" rel="stylesheet" type="text/css">
+	<link rel="stylesheet" href='/publicregWeb/res/extjs-4.1.0/resources/css/ext-all-sfc-en-debug.css' type="text/css" />		
+	<!-- <script src='//www.sfc.hk/web/app/javascript/commonHeader.js' type="text/javascript"></script>-->
+	<script src='/publicregWeb/res/extjs-4.1.0/ext-all.js' type="text/javascript"></script>
+	<script src='/publicregWeb/res/js/para.js.jsp' type="text/javascript"></script>
+	<script src='/publicregWeb/res/js/applicationFunction.js' type="text/javascript"></script>
+	
+
+	<!-- 	<script src='/web/export/ga.js' type="text/javascript"></script> -->
+
+	<script type="text/javascript">
+		(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+			(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+				m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+		})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+		ga('create', "UA-33800905-1", 'auto');
+		ga('send', 'pageview', {'page': (location.pathname+location.search+location.hash)});
+
+	</script>
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSYEMG5425"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-PSYEMG5425');
+	</script>
+
+
+	<link href="//www.sfc.hk/js/plugins/normalize.css/normalize.css" rel="stylesheet" type="text/css">
+	<link href="//www.sfc.hk/js/plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css">
+	<link href="//www.sfc.hk/js/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css">
+	<link href="//www.sfc.hk/js/plugins/paginationjs/pagination.css" rel="stylesheet">
+	<link href="//www.sfc.hk/js/plugins/slick-carousel/slick/slick.css" rel="stylesheet">
+	<link href="//www.sfc.hk/js/plugins/plyr/plyr.css" rel="stylesheet">
+	<link href="//www.sfc.hk/js/plugins/jquery/jquery-ui.datepicker.css" rel="stylesheet">
+	<link href="//www.sfc.hk/js/plugins/swiper/swiper.min.css" rel="stylesheet">
+	<!-- endbuild -->
+	<link href="//www.sfc.hk/js/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css">
+	<link href="//www.sfc.hk/css/common.css" rel="stylesheet" type="text/css">
+	<link href="//www.sfc.hk/css/inner.css" rel="stylesheet" type="text/css">
+
+	<link rel="stylesheet" href="/publicregWeb/res/css/ext-all-customize.css?20230606"  type="text/css" />
+
+	
+	<style type="text/css">
+		@media print {
+		* {
+			overflow: visible!important;
+		}
+		div#layoutDiv{
+			display: inline;
+		}}
+		
+		.sfcNew .x-panel-body{
+			padding: 1.25rem;
+		}
+		
+		
+	</style>
+	
+
+</head>
+
+<body class="about-the-sfc" data-sfcpage-ready="true">
+
+<!-- <div id="layoutDiv" class="out" style="visibility: hidden;" >-->
+	<div id="header"></div>
+
+	<div class="content-wrap">
+	<div class="container">
+
+			<div class="content list-of-investment-content clearfix"> 	
+				<div class="headline">
+					Public Register of Licensed Persons and Registered Institutions				
+				</div>
+				<h3 class="print-icon" onclick="print();">
+					<i class="fas fa-print"></i>Print  
+				</h3>	
+				
+
+
+
+
+
+
+	
+
+<!-- <div class="side-nav clearfix">
+		<h3 class="collapsed"><a href='en/'>Home</a></h3>
+		<h3 class="collapsed"><a href='en/Regulatory-functions/Intermediaries/Licensing/Register-of-licensed-persons-and-registered-institutions'>Public Register</a></h3>
+		<h3 id="nav-searchByName"><a href="/publicregWeb/searchByName">Search by name</a></h3>
+		<h3 id="nav-searchByRa"><a href="/publicregWeb/searchByRa">Search by licence type</a></h3>
+		<h3 id="nav-listOfSponsor"><a href="/publicregWeb/listOfSponsor">Search by certain business activities (corporation only)</a></h3>				
+
+</div>-->
+
+<div class="switcher">
+	<button type='button' onclick="location.href='//www.sfc.hk/en/';">Home</button>
+	<span class="vertical-bar">|</span>
+	<button type='button' onclick="location.href='//www.sfc.hk/en/Regulatory-functions/Intermediaries/Licensing/Register-of-licensed-persons-and-registered-institutions';">Public Register</button>
+	<span class="vertical-bar">|</span>
+	<button id="nav-searchByName" type='button' onclick="location.href='/publicregWeb/searchByName';">Search by name</button>
+	<span class="vertical-bar">|</span>
+	<button id="nav-searchByRa" type='button' onclick="location.href='/publicregWeb/searchByRa';">Search by licence type</button>
+	<span class="vertical-bar">|</span>
+	<button id="nav-listOfSponsor" type='button' onclick="location.href='/publicregWeb/searchByBa';">Search by certain business activities (corporation only)</button>		
+</div>
+
+
+				
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="/publicregWeb/res/js/model/EntitySearchResultItemModel.js" type="text/javascript"></script>
+<script>
+Ext.onReady(function(){
+
+	var CONTAINER_mainContainer = new Ext.Container({
+		renderTo: 'mainContainer'
+	});
+	// create the Data Store
+	var store_licenceeSearch = Ext.create('Ext.data.Store', {
+		model : 'EntitySearchResultItemModel',
+		
+		pageSize: 20 ,		
+		
+		listeners: {
+			'beforeload' :function (store,op, eopts){
+				var isValid = Ext.getCmp('FORM_search').getForm().isValid();
+				if (!isValid) {
+					return false;
+				} else {
+					op.params =	op.params || Ext.getCmp('FORM_search').getValues();
+					grid.show();
+					grid.expand();
+                    panelGridBottomRemarkDeemedAmlo.show();
+					toolbarPaging.show();
+					CONTAINER_remark.hide();
+					return true;
+				}				
+			} ,
+			'load': function(store, op, eopts){
+				// check for the first record
+				//alert('hi' + store.getCount());
+				//console.log(Ext.getCmp('FORM_search').findField('lictype').getSubmitValue());
+				var lic_type = Ext.getCmp('FORM_search').getValues()["lictype"];
+				if(lic_type != 'sfo' && lic_type != 'amlo' && lic_type != 'all'){
+					lic_type = 'all';
+				}
+
+				Ext.util.Cookies.set('LICDETAIL_TYPE',lic_type);
+				
+					if (store.getCount() > 0) {
+						var rec = store.getAt(0);
+							if (rec .get('isIndi') == true || rec .get('isEo') == true ) {
+								grid.headerCt.getGridColumns()[5].hide();
+								grid.headerCt.getGridColumns()[3].show();
+								grid.headerCt.getGridColumns()[4].show();
+							} else {
+								grid.headerCt.getGridColumns()[5].show();
+								grid.headerCt.getGridColumns()[3].hide();
+								grid.headerCt.getGridColumns()[4].hide();
+		
+							}													
+                            //ASLICAMLO-2365
+                            //According to line 51, panelGridBottomRemarkDeemedAmlo is displayed before the search
+                            //Hide panelGridBottomRemarkDeemedAmlo if there is no record with isDeemedLicenceAmlo = "Y"
+                            let itemWithDeemedLicAmlo = store.data.items.filter((itm) => {
+                                return (itm.raw.isDeemedLicenceAmlo && itm.raw.isDeemedLicenceAmlo === "Y");
+                            });
+                            if(itemWithDeemedLicAmlo.length === 0) { panelGridBottomRemarkDeemedAmlo.hide(); }
+														
+					} else {
+							if (FORM_search.getForm().findField('searchbyoptionbyceref').checked) {
+								var inputtext = FORM_search.getForm().findField('searchtextceref').getValue();								
+								var remark = Ext.String.format('Sorry, there is no Central Entity No. matched with \"{0}\" in the Register. ', inputtext  ); 								
+								DISPLAY_remark.setValue( remark);
+							} else {
+								var inputtext = FORM_search.getForm().findField('searchtextname').getValue();
+								var remark = Ext.String.format('Sorry, there is no name matched with \"{0}\" in the Register.', inputtext  );
+								DISPLAY_remark.setValue(remark);
+							}
+							CONTAINER_remark.show(); 
+							grid.hide();
+                            panelGridBottomRemarkDeemedAmlo.hide();
+							toolbarPaging.hide();
+							
+					}
+				}
+		},
+		remoteSort:true, 
+		proxy : {
+			type :'ajax',
+			actionMethods: {
+				read: 'POST'
+			},
+			url :'/publicregWeb/searchByNameJson',
+			reader : {
+				type: 'json',
+				root: 'items',
+				totalProperty : 'totalCount',
+				//idProperty : 'ceref', 
+				end: 0
+			},
+			listeners: {
+				'exception': function (thisproxy, thisresponse , opertion , eOpts){	
+					Ext.Msg.alert('', 'Request timeout, please try again later    ');
+				}
+			}
+		},sorters : [{
+            property : 'ceref',
+            direction : 'ASC'
+        }]  
+	});
+
+	var ACTION_search = new Ext.Action ({
+		handler : function (pagingInfo){			
+			store_licenceeSearch.removeAll();
+			if (!Ext.isEmpty(pagingInfo) && !Ext.isEmpty(pagingInfo.page)){			
+				store_licenceeSearch.loadPage(pagingInfo.page);				
+			} else {				
+				store_licenceeSearch.loadPage(1);
+			}
+		}
+	});
+	
+	
+	var FORM_search = new Ext.form.Panel({
+		id: 'FORM_search',
+		monitorValid: true,
+		cls: 'sfcNew',
+		//renderTo: 'mainContainer',
+		defaultType: 'textfield',		
+		defaults: {
+			labelWidth: 200,
+			bodyPadding: '5'
+		},
+		frame: false,
+		border :false,
+		items: [
+		{xtype: 'fieldset', 
+			title :'<b><u>Licence\/Registration status</u></b>', 
+			cls: 'sfcNew',
+			items:[
+			{xtype:'radiogroup',
+			//fieldLabel: '<span class="panel-title" style="margin-left: 13px; font-weight: bold;">Licence\/Registration status</span>',
+			labelWidth: 370,
+			columns: [200,200],
+			vertical: false,
+			allowBlank:false,
+			msgTarget:'under',
+			items: [
+				{boxLabel: 'Active', name: 'licstatus', inputValue: 'active' , checked: true},
+				{boxLabel: 'Active and inactive', name: 'licstatus', inputValue: 'all'}
+			]
+		}]},
+		{xtype: 'fieldset', 
+			title :'<b><u>Licence type</u></b>', 
+			cls: 'sfcNew',
+			items:[
+				{xtype:'radiogroup',
+				//fieldLabel: '<span class="panel-title" style="margin-left: 13px; font-weight: bold;">Licence\/Registration status</span>',
+				labelWidth: 370,
+				columns: [250,250,400],
+				vertical: false,
+				allowBlank:false,
+				msgTarget:'under',
+				items: [
+					{boxLabel: 'SFO licence', name: 'lictype', inputValue: 'sfo'},
+					{boxLabel: 'AMLO licence', name: 'lictype', inputValue: 'amlo'},
+					{boxLabel: 'SFO licence and\/or AMLO licence', name: 'lictype', inputValue: 'all', checked: true}
+				]
+				}
+			]
+		},
+		{xtype: 'fieldset', 
+			cls: 'sfcNew',
+			title :'<b><u>Choose one of the following search options</u></b>',
+			items:[
+			{xtype: 'fieldset', 
+				//title: '<div class="panel-title">Choose one of the following search options</div>',
+				items:[
+				{xtype: 'radio', name:'searchbyoption', id:'searchbyoptionbyname', inputValue:'byname', allowBlank :false,
+					boxLabel: 'Name search ',
+					hideLabel: true,
+					checked: true,
+					handler: function(me, checked) {
+						var fieldset = me.ownerCt;
+						Ext.Array.forEach(fieldset.query('radiofield'), function(field) {
+							if (field.getName()!='searchbyoption'){
+								field.setDisabled(!checked);
+							}
+						});
+						var focused = false;
+						Ext.Array.forEach(fieldset.query('textfield'), function(field) {
+							field.setDisabled(!checked);
+							if (checked && !focused){
+								field.focus();
+								focused = true;
+							}
+						});
+						Ext.getCmp('FORM_search').getForm().clearInvalid();
+					}
+				},
+				{
+					xtype:'radiogroup',fieldLabel: 'By',
+					vertical: true,
+					columns: [150, 150],
+					items: [
+						{ xtype :'radiofield', boxLabel: 'English name ', name: 'searchlang', inputValue: 'en', checked: true},
+						{ xtype :'radiofield',boxLabel: 'Chinese name', name: 'searchlang', inputValue: 'tc'}
+					]
+				},
+				{
+					xtype:'radiogroup',fieldLabel:'on  ',
+					vertical: true,
+					columns: [150, 150],
+					items: [
+						{ xtype :'radiofield',boxLabel: 'Corporation ', name: 'entityType', inputValue: 'corporation', checked: true},
+						{ xtype :'radiofield',boxLabel: 'Individual', name: 'entityType', inputValue: 'individual'}
+					]
+				},
+				{xtype :'textfield', name: 'searchtext' , validateOnBlur: false, validateOnChange :false,
+					id:'searchtextname' , allowBlank: false ,enableKeyEvents : true, width : 400,
+					emptyText: 'Enter keywords here',
+					listeners: {
+						keyup: function(thisText, event, eOpts){
+							if (event.getKey() == Ext.EventObject.ENTER && !Ext.isEmpty(thisText.getValue())){
+								ACTION_search.execute();
+							}
+						}
+					}
+				}
+			]},
+			{xtype: 'fieldset',items:[
+				{xtype: 'radio', name:'searchbyoption', id:'searchbyoptionbyceref', inputValue:'byceref', allowBlank :false,
+					boxLabel: 'Central Entity Number (CE No.) Search',
+					hideLabel: true,
+					checked: false,
+					handler: function(me, checked) {
+						var fieldset = me.ownerCt;
+						Ext.Array.forEach(fieldset.query('radiofield'), function(field) {
+							if (field.getName()!='searchbyoption'){
+								field.setDisabled(!checked);
+							}
+						});
+						var focused = false;
+						Ext.Array.forEach(fieldset.query('textfield'), function(field) {
+							field.setDisabled(!checked);
+							if (checked && !focused){
+								field.focus();
+								focused = true;
+							}
+						});
+						Ext.getCmp('FORM_search').getForm().clearInvalid();
+					}
+				}
+				,{xtype :'textfield', validateOnBlur: false, validateOnChange :false,  width: 350,
+					disabled: true, name: 'searchtext', id:'searchtextceref', allowBlank: false ,enableKeyEvents : true, 
+					emptyText: 'Enter central entity number here', minLength: 6, maxLength: 6, enforceMaxLength :true, 
+					minLengthText:'Please enter a valid 6 character Central Entity Number',				
+					listeners: {
+						keyup: function(thisText, event, eOpts){
+							if (event.getKey() == Ext.EventObject.ENTER && !Ext.isEmpty(thisText.getValue())){
+								ACTION_search.execute();
+							}
+						}
+					}
+				}
+			]}
+		]}
+		],
+		buttonAlign :'center',
+		buttons: [
+			new Ext.button.Button( {minWidth: 110, width: 110, height: 39, cls:'sfcButton', handler:  function() {ACTION_search.execute();}, text:'Search'})
+			]
+	});
+	var DISPLAY_remark = new Ext.form.Display({
+		cls:'x-form-display-field-red', htmlEncode:true
+	});
+	var CONTAINER_remark = new Ext.Container({		
+		hidden: true,
+		items: DISPLAY_remark
+	});
+	
+	var grid = new Ext.grid.Panel( {
+		title: 'Search result',
+		tbar: [
+            { id: 'tooltipPanel', xtype: 'tbtext', text: '\u003Cspan style=\"font-size: 1rem\"\u003E* Search results with \"No\" mean that the corporation\/person had active licence before but at this moment their licence is not active, or that the corporation\/person does not have any licence record at all.\u003C\/span\u003E' }
+        ],
+		store: store_licenceeSearch,
+		loadMask: true,		
+		margin: '10 0 0 0',
+		forceFit: false,
+		cls: 'sfcCls',
+		collapsible:true,
+		animCollapse: false,
+		titleCollapse: false,
+		hidden: true,
+		header: true,
+		enableColumnMove:false,
+		sortableColumns:false,
+		columns: [
+			{header: 'CE Reference', dataIndex: 'ceref',  menuDisabled: true, sortable: true, resizable: false, cls:'gridTitle', flex:12/100},
+			{header: 'Name', dataIndex: 'name',  menuDisabled: true, sortable: true, resizable: false, cls:'gridTitle', flex:25/100
+				, renderer:function(value ,metaData ,record ,rowIndex ,colIndex ,store, view){
+				if	(record.get('isCorp') == true ){
+					return PrAppUtil.getCorpLinkTemplate().apply({ceref :record.get('ceref'), name: value});
+				} else if	(record.get('isRi') == true ){
+					return PrAppUtil.getRiLinkTemplate().apply({ceref :record.get('ceref'), name: value});
+				} else {
+					return value;
+				}
+			}},
+			{header: 'Chinese name', dataIndex: 'nameChi',  menuDisabled: true, sortable: true, resizable: false, cls:'gridTitle', flex:22/100},
+			{hidden: true, header: 'Representative \/\u003Cbr\/\u003E Responsible Officer', dataIndex: 'isIndi',  menuDisabled: true, sortable: false, resizable: false, align: 'center', cls:'gridTitle', flex:15/100
+				, renderer:function(value ,metaData ,record ,rowIndex ,colIndex ,store, view){
+				if	(record.get('isIndi') == true){
+					return PrAppUtil.getIndiLinkTemplate().apply({ceref :record.get('ceref'), name: 'details'});
+				}
+			}},
+			{hidden: true, header: 'Executive Officer', dataIndex: 'isEo',  menuDisabled: true, sortable: false, resizable: false, align: 'center', cls:'gridTitle', flex:10/100
+				, renderer:function(value ,metaData ,record ,rowIndex ,colIndex ,store, view){
+				if	(record.get('isEo') == true ){
+					return PrAppUtil.getEoLinkTemplate().apply({ceref :record.get('ceref'), name: 'details'});
+				}
+			}},
+			{hidden: true, header: 'Main business address ',  menuDisabled: true , cls:'gridTitle', flex:26/100
+			 ,renderer: function(value ,metaData ,record ,rowIndex ,colIndex ,store, view){
+				if (record.get('address')!=null){
+					var output = '';  
+					if ( "en" == "zh" ) {
+						output = record.get('address').fullAddressChin;
+					}
+					if (Ext.isEmpty(output)){
+						output = record.get('address').fullAddress;
+					}
+					return output ;
+				}
+			}},
+			{hidden: false, header: 'With active SFO licence\/registration record? (Yes\/No)*', dataIndex: 'hasActiveLicence', menuDisabled: true, sortable: false, resizable: false, align: 'center', cls:'gridTitle', flex:15/100
+				, renderer:function(value ,metaData ,record ,rowIndex ,colIndex ,store, view){
+				if	( ( record.get('hasActiveLicence') == 'Y'  )||( record.get('isEo') == true && record.get('isActiveEo') == 'Y'  )  ) 
+				 {				 	
+					return 'Yes';
+				} else {
+					return 'No';
+				}
+			}},
+			{hidden: false, header: 'With active AMLO licence record? (Yes\/No)*', dataIndex: 'hasActiveLicenceAmlo', menuDisabled: true, sortable: false, resizable: false, align: 'center', cls:'gridTitle', flex:15/100
+				, renderer:function(value ,metaData ,record ,rowIndex ,colIndex ,store, view){
+				if	( ( record.get('hasActiveLicenceAmlo') == 'Y'  )) 
+				 {
+                     if(record.get('isDeemedLicenceAmlo') == 'Y'){
+                         return 'Yes#';
+                     }else {
+                         return 'Yes';
+                     }
+
+				} else {
+					return 'No';
+				}
+			}}
+			
+		], 
+		viewConfig: {
+			enableTextSelection: true
+		},
+		end: 0
+	});
+	var toolbarPaging = new Ext.PagingToolbar({
+			hidden: true,			
+			store: store_licenceeSearch,
+			cls:'sfcPG',
+			displayInfo: true,
+			displayMsg: 'Item {0} - {1} of {2}  ',
+			emptyMsg: 'No items to display'
+		}) ;
+
+    var  panelGridBottomRemarkDeemedAmlo = new Ext.Panel({
+        border: true,
+        hidden: true,
+        cls: 'sfcSponsor sfcRemark sfcSponsor_blk',
+        defaults: {
+            border: false,
+            bodyPadding: 2
+        },
+        items: [
+            {html:'# The Applicant is only deemed to be licensed for providing a virtual asset service. \u003Cb\u003EThe SFC has \u003C\/b\u003E\u003Cb style=\"text-decoration: underline;\"\u003ENOT\u003C\/b\u003E\u003Cb\u003E granted a licence to the Applicant under the AMLO.\u003C\/b\u003E The application for its licence is still pending determination.'}
+        ]
+    }) ;
+	
+	
+		
+		
+	CONTAINER_mainContainer.add(FORM_search);
+	CONTAINER_mainContainer.add(CONTAINER_remark);
+	CONTAINER_mainContainer.add(grid);
+    CONTAINER_mainContainer.add(panelGridBottomRemarkDeemedAmlo);
+	CONTAINER_mainContainer.add(toolbarPaging); 
+	
+	var MASK_storeSearch = new Ext.LoadMask(grid,
+		{
+		store: store_licenceeSearch,
+		msg:'Please wait...'
+		}
+	);
+	
+		
+	
+	
+	
+		var searchtext ='';
+		FORM_search.getForm().findField('licstatus').setValue('');
+		FORM_search.getForm().findField('lictype').setValue('');
+		var option = '';
+		if (option == 'byceref'){
+			FORM_search.getForm().findField('searchbyoptionbyceref').setValue(option);
+			FORM_search.getForm().findField('searchtextceref').setValue(searchtext);				
+		}else {
+			FORM_search.getForm().findField('searchbyoptionbyname').setValue(option);
+			FORM_search.getForm().findField('searchtextname').setValue(searchtext);
+		}
+				
+		FORM_search.getForm().findField('searchlang').setValue('');
+		FORM_search.getForm().findField('entityType').setValue('');
+		if (!Ext.isEmpty(searchtext)){
+			ACTION_search.execute({page:1});
+		} 
+							   
+	
+	
+		
+	
+	
+	
+	
+
+});
+</script>
+				<!-- extjs (body) generate to mainContainer  -->
+				<div id="mainContainer"></div>
+				<br/>
+				
+
+
+
+
+
+
+
+
+<p class='innerP'>
+In case of doubt, please contact the SFC at <A href="mailto:enquiry@sfc.hk">enquiry@sfc.hk</A>.<br/>
+Please follow <A HREF="/publicregWeb/techInstr" target="_blank">these instructions </a> in order to view Chinese characters properly in this <i>Register</i>.
+</p>
+
+				<p class="last_updated">Last update: <span id="prLastUpdateDate" ></span></p>				
+		
+				 
+			</div>
+	</div>
+
+<!-- </div>-->
+<div id="footer"></div>
+</div>
+ <script type="text/javascript">
+ String.prototype.trimRight = String.prototype.trimRight || function() {
+	    return this.replace(/^#+/,"");
+	}
+
+ 
+ lang = 'en';
+ lang = lang.toLowerCase();
+ if(lang=='zh'){
+	 lang = 'zh-hant';
+ }
+ if(lang.indexOf("en") !== -1){
+	 lang = 'en';
+ }
+ current_url = window.location.href.split('?')[0];
+ current_url = current_url.trimRight("#")
+ window.jsMenu = {
+	        header: 'header'
+	        ,footer: 'footer'
+	        ,lang: lang
+	        ,useCSS: true
+	        ,scTranslation: false
+	        ,overrideTopUrl: {
+            	en: current_url+'?locale=en',
+            	zhHant: current_url+'?locale=zh'
+        	}
+	    };
+ </script>
+
+
+
+<script type="text/javascript" src="//www.sfc.hk/js/plugins/jquery/jquery.min.js"></script>   
+<script type="text/javascript" src="//www.sfc.hk/web/js-menu/menu.js"></script>
+
+<script type="text/javascript" src="//www.sfc.hk/js/plugins/select2/js/select2.full.min.js"></script>
+<script type="text/javascript" src="//www.sfc.hk/js/plugins/slick-carousel/slick/slick.min.js"></script>
+
+<script>
+// show the layout when it is ready
+
+Ext.onReady(function(){
+	Ext.override(Ext.data.proxy.Ajax, { timeout:60000 });
+	//document.getElementById('layoutDiv').style.visibility ="visible";
+	var adate = PrAppUtil.formatDateFromDMYStr('en', '02/12/2026');
+	var selectedLang = false?'tc':'en';
+	//generateLogoContainer('sfcLogoDiv' , 'sfc', selectedLang); 	
+	//generateLinksContainer('sfcLinksDiv' , selectedLang, '?locale=en','?locale=zh');
+
+	var link = window.location.href;
+	if ( link.indexOf('searchByName') > 0  ) {
+		document.getElementById('nav-searchByName').className = "active";
+	}else if ( link.indexOf('searchByRa') > 0) {
+		document.getElementById('nav-searchByRa').className = "active";
+	}else if ( link.indexOf('searchByBa') > 0) {
+		document.getElementById('nav-listOfSponsor').className = "active";
+	}
+	document.getElementById('prLastUpdateDate').innerHTML = adate;
+	
+ 
+		
+	
+});
+
+
+
+</script>
+</body>
+
+
+
+
+</html>

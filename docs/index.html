@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhikang Xu — Hong Kong Web3 Research, Data &amp; Custody Portfolio</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --text:#1a202c; --muted:#4a5568; --accent:#0f4c3a; --navy:#1a365d; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    header { background:linear-gradient(135deg, #1a365d, #0f4c3a); color:#fff; padding:2.5rem 1.5rem; }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 1rem; }
+    h1 { margin:0 0 .4rem; font-size:1.9rem; }
+    .subtitle { opacity:.92; font-size:1rem; max-width:800px; }
+    nav { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.2rem; }
+    nav a { background:rgba(255,255,255,.15); color:#fff; text-decoration:none; padding:.45rem .9rem; border-radius:6px; font-size:.9rem; font-weight:600; }
+    nav a:hover { background:rgba(255,255,255,.28); }
+    main { padding:2rem 0 4rem; }
+    section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.5rem; margin-bottom:1.6rem; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+    h2 { margin-top:0; color:var(--navy); border-bottom:2px solid var(--border); padding-bottom:.5rem; font-size:1.3rem; }
+    h3 { color:var(--accent); font-size:1.05rem; margin-top:1.2rem; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1rem; margin:1rem 0; }
+    .kpi { background:#f1f5f9; padding:.9rem 1rem; border-radius:8px; border-left:4px solid var(--accent); }
+    .kpi .lbl { font-size:.78rem; color:var(--muted); text-transform:uppercase; font-weight:600; }
+    .kpi .val { font-size:1.35rem; font-weight:700; color:var(--text); margin-top:.2rem; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin:1rem 0; }
+    img { width:100%; height:auto; border:1px solid var(--border); border-radius:6px; }
+    .table-wrap { overflow-x:auto; margin:.8rem 0; }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; }
+    th, td { border:1px solid var(--border); padding:.5rem .65rem; text-align:left; }
+    th { background:var(--navy); color:#fff; }
+    tr:nth-child(even) { background:#f8fafc; }
+    details { margin:.6rem 0; border:1px solid var(--border); border-radius:6px; padding:.5rem .8rem; background:#f8fafc; }
+    summary { cursor:pointer; font-weight:600; color:var(--navy); }
+    pre { overflow-x:auto; background:#0f172a; color:#e2e8f0; padding:.9rem; border-radius:6px; font-size:.8rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.8rem; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:.45rem .85rem; border-radius:6px; font-size:.86rem; font-weight:600; }
+    .muted { color:var(--muted); font-size:.88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Zhikang Xu — Hong Kong Web3 Research, Data &amp; Custody Portfolio</h1>
+      <div class="subtitle">
+        MSc in Smart Manufacturing (The Hong Kong Polytechnic University) · BEng in Metallic Materials Engineering · 2+ Years B2B Engineering &amp; Pre-Sales Reporting
+      </div>
+      <nav>
+        <a href="#rwa-tracker">1. RWA &amp; HKDAP Analytics</a>
+        <a href="#rwa-report">2. HK RWA &amp; GBA Report</a>
+        <a href="#tokensim">3. TokenSim (ARB vs ONDO)</a>
+        <a href="#hk-reg">4. HK Regulatory &amp; Forensics (v9)</a>
+        <a href="#custody">5. Custody Sales Enablement</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="rwa-tracker">
+      <h2>1. Hong Kong RWA &amp; Stablecoin On-Chain Tracker (DefiLlama ETL + DuneSQL)</h2>
+      <p class="muted">Mode: <strong>LIVE_DEFILLAMA</strong> · Generated: 2026-12-04T04:46:48Z · Queries hosted natively on GitHub (DuneSQL / Trino compatible; zero paywall dependency).</p>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Tracked RWA TVL</div><div class="val">$1.73B</div></div>
+        <div class="kpi"><div class="lbl">Protocols Tracked</div><div class="val">2</div></div>
+        <div class="kpi"><div class="lbl">Leading Protocol</div><div class="val">Maple Finance</div></div>
+        <div class="kpi"><div class="lbl">HKDAP Contract</div><div class="val" style="font-size:.95rem">0x8762...6cA (FRS01)</div></div>
+      </div>
+      <div class='table-wrap'><table><thead><tr><th>protocol</th><th>vertical</th><th>latest_date</th><th>latest_tvl_usd</th><th>change_30d_pct</th><th>change_90d_pct</th><th>change_period_pct</th><th>market_share_pct</th></tr></thead><tbody><tr><td>Maple Finance</td><td>Institutional Credit</td><td>2026-12-04</td><td>1732163276.0</td><td>-33.02</td><td>-44.26</td><td>-37.29</td><td>99.97</td></tr><tr><td>Ondo Finance</td><td>Tokenized Treasuries</td><td>2026-12-04</td><td>529619.0</td><td>-40.27</td><td>25.88</td><td>1787.38</td><td>0.03</td></tr></tbody></table></div>
+      <div class="grid-2">
+        <img src="assets/rwa_tvl_growth.png" alt="RWA TVL Growth" />
+        <img src="assets/rwa_protocol_share.png" alt="RWA Protocol Share" />
+      </div>
+      <h3>DuneSQL (Trino) Query Suite</h3>
+      <details><summary>01_rwa_token_supply_tvl.sql</summary><pre><code>-- ============================================================================
+-- Query 1: RWA &amp; HK Regulated Stablecoin On-Chain Supply / Mint-Burn Flows
+-- Target Platform: Dune Analytics (DuneSQL / Trino)
+-- Author: Zhikang Xu (PolyU Web3 Research Portfolio)
+-- Description:
+--   Tracks daily net mint/burn volume, cumulative circulating supply, and
+--   estimated USD value for institutional RWA tokens &amp; HKMA-licensed FRS01
+--   stablecoin on Ethereum Mainnet:
+--     - Ondo OUSG (Short-Term US Treasuries): 0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa
+--     - Ondo USDY (US Dollar Yield - Accumulating): 0x96F6eF951840721AdBF46Ac996b59E0235CB985C
+--     - Ondo rUSDY (US Dollar Yield - Rebasing): 0xaf37c1167910ebC994e266949387d2c7C326b879
+--     - Centrifuge CFG (Ecosystem / Governance): 0xcccCCCcCCC33D538DBC2EE4fEab0a7A1FF4e8A94
+--     - Maple MPL (Legacy Governance): 0x33349B282065b0284d756F0577FB39c158F935e6
+--     - Anchorpoint HKDAP (HKMA FRS01 Beta Access): 0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA
+--   Uses `tokens.erc20` dynamically to resolve token decimals with fallback.
+-- ============================================================================
+
+WITH rwa_tokens_base AS (
+    SELECT contract_address, symbol, fallback_decimals, category, fallback_usd_price
+    FROM (
+        VALUES
+            (0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa, &#x27;OUSG&#x27;,  18, &#x27;Tokenized Treasury&#x27;,           105.0),
+            (0x96F6eF951840721AdBF46Ac996b59E0235CB985C, &#x27;USDY&#x27;,  18, &#x27;Tokenized Treasury&#x27;,             1.05),
+            (0xaf37c1167910ebC994e266949387d2c7C326b879, &#x27;rUSDY&#x27;, 18, &#x27;Tokenized Treasury&#x27;,             1.00),
+            (0xcccCCCcCCC33D538DBC2EE4fEab0a7A1FF4e8A94, &#x27;CFG&#x27;,   18, &#x27;Private Credit / RWA Infra&#x27;,     0.40),
+            (0x33349B282065b0284d756F0577FB39c158F935e6, &#x27;MPL&#x27;,   18, &#x27;Private Credit&#x27;,                15.0),
+            (0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA, &#x27;HKDAP&#x27;,  6, &#x27;HKMA FRS01 Stablecoin (HKD)&#x27;,   0.128)
+    ) AS t(contract_address, symbol, fallback_decimals, category, fallback_usd_price)
+),
+
+rwa_tokens AS (
+    SELECT
+        b.contract_address,
+        b.symbol,
+        COALESCE(e.decimals, b.fallback_decimals) AS decimals,
+        b.category,
+        b.fallback_usd_price
+    FROM rwa_tokens_base b
+    LEFT JOIN tokens.erc20 e
+        ON b.contract_address = e.contract_address
+       AND e.blockchain = &#x27;ethereum&#x27;
+),
+
+mint_burn_events AS (
+    SELECT
+        date_trunc(&#x27;day&#x27;, t.evt_block_time) AS day,
+        r.symbol,
+        r.category,
+        r.contract_address,
+        MAX(r.fallback_usd_price) AS fallback_usd_price,
+        SUM(
+            CASE
+                WHEN t.&quot;from&quot; = 0x0000000000000000000000000000000000000000
+                    THEN CAST(t.value AS DOUBLE) / POWER(10, r.decimals)
+                WHEN t.&quot;to&quot; = 0x0000000000000000000000000000000000000000
+                    THEN -CAST(t.value AS DOUBLE) / POWER(10, r.decimals)
+                ELSE 0
+            END
+        ) AS net_supply_change,
+        SUM(
+            CASE
+                WHEN t.&quot;from&quot; = 0x0000000000000000000000000000000000000000
+                    THEN CAST(t.value AS DOUBLE) / POWER(10, r.decimals)
+                ELSE 0
+            END
+        ) AS daily_minted,
+        SUM(
+            CASE
+                WHEN t.&quot;to&quot; = 0x0000000000000000000000000000000000000000
+                    THEN CAST(t.value AS DOUBLE) / POWER(10, r.decimals)
+                ELSE 0
+            END
+        ) AS daily_burned
+    FROM erc20_ethereum.evt_Transfer t
+    INNER JOIN rwa_tokens r
+        ON t.contract_address = r.contract_address
+    WHERE (
+        t.&quot;from&quot; = 0x0000000000000000000000000000000000000000
+        OR t.&quot;to&quot; = 0x0000000000000000000000000000000000000000
+    )
+      AND t.evt_block_time &gt;= DATE &#x27;2024-01-01&#x27;
+    GROUP BY 1, 2, 3, 4
+),
+
+daily_prices AS (
+    SELECT
+        date_trunc(&#x27;day&#x27;, minute) AS day,
+        contract_address,
+        AVG(price) AS avg_usd_price
+    FROM prices.usd
+    WHERE blockchain = &#x27;ethereum&#x27;
+      AND minute &gt;= DATE &#x27;2024-01-01&#x27;
+      AND contract_address IN (SELECT contract_address FROM rwa_tokens)
+    GROUP BY 1, 2
+),
+
+cumulative_supply AS (
+    SELECT
+        m.day,
+        m.symbol,
+        m.category,
+        m.contract_address,
+        m.fallback_usd_price,
+        m.daily_minted,
+        m.daily_burned,
+        m.net_supply_change,
+        SUM(m.net_supply_change) OVER (
+            PARTITION BY m.contract_address
+            ORDER BY m.day ASC
+            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+        ) AS total_supply_tokens
+    FROM mint_burn_events m
+)
+
+SELECT
+    c.day,
+    c.symbol,
+    c.category,
+    ROUND(c.daily_minted, 2) AS daily_minted_tokens,
+    ROUND(c.daily_burned, 2) AS daily_burned_tokens,
+    ROUND(c.net_supply_change, 2) AS net_supply_change_tokens,
+    ROUND(c.total_supply_tokens, 2) AS circulating_supply_tokens,
+    ROUND(COALESCE(p.avg_usd_price, c.fallback_usd_price), 4) AS usd_price,
+    ROUND(c.total_supply_tokens * COALESCE(p.avg_usd_price, c.fallback_usd_price), 2) AS estimated_tvl_usd
+FROM cumulative_supply c
+LEFT JOIN daily_prices p
+    ON c.day = p.day
+   AND c.contract_address = p.contract_address
+ORDER BY c.day DESC, estimated_tvl_usd DESC;
+</code></pre></details><details><summary>02_rwa_holder_concentration.sql</summary><pre><code>-- ============================================================================
+-- Query 2: Multi-Token RWA &amp; HKDAP Holder Concentration Distribution
+-- Target Platform: Dune Analytics (DuneSQL / Trino)
+-- Description:
+--   Compares holder balance distributions and Top-10 concentration across
+--   Ondo OUSG, Ondo USDY, and Anchorpoint HKDAP (HKMA FRS01).
+--   Resolves decimals dynamically via `tokens.erc20`.
+-- ============================================================================
+
+WITH target_tokens_base AS (
+    SELECT contract_address, symbol, fallback_decimals
+    FROM (
+        VALUES
+            (0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa, &#x27;OUSG&#x27;,  18),
+            (0x96F6eF951840721AdBF46Ac996b59E0235CB985C, &#x27;USDY&#x27;,  18),
+            (0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA, &#x27;HKDAP&#x27;,  6)
+    ) AS t(contract_address, symbol, fallback_decimals)
+),
+
+target_tokens AS (
+    SELECT
+        b.contract_address,
+        b.symbol,
+        COALESCE(e.decimals, b.fallback_decimals) AS decimals
+    FROM target_tokens_base b
+    LEFT JOIN tokens.erc20 e
+        ON b.contract_address = e.contract_address
+       AND e.blockchain = &#x27;ethereum&#x27;
+),
+
+inflows AS (
+    SELECT
+        tt.symbol,
+        tt.contract_address,
+        t.&quot;to&quot; AS holder,
+        SUM(CAST(t.value AS DOUBLE) / POWER(10, tt.decimals)) AS received
+    FROM erc20_ethereum.evt_Transfer t
+    INNER JOIN target_tokens tt ON t.contract_address = tt.contract_address
+    WHERE t.&quot;to&quot; &lt;&gt; 0x0000000000000000000000000000000000000000
+    GROUP BY 1, 2, 3
+),
+
+outflows AS (
+    SELECT
+        tt.symbol,
+        tt.contract_address,
+        t.&quot;from&quot; AS holder,
+        SUM(CAST(t.value AS DOUBLE) / POWER(10, tt.decimals)) AS sent
+    FROM erc20_ethereum.evt_Transfer t
+    INNER JOIN target_tokens tt ON t.contract_address = tt.contract_address
+    WHERE t.&quot;from&quot; &lt;&gt; 0x0000000000000000000000000000000000000000
+    GROUP BY 1, 2, 3
+),
+
+balances AS (
+    SELECT
+        COALESCE(i.symbol, o.symbol) AS symbol,
+        COALESCE(i.contract_address, o.contract_address) AS contract_address,
+        COALESCE(i.holder, o.holder) AS holder_address,
+        COALESCE(i.received, 0) - COALESCE(o.sent, 0) AS balance_tokens
+    FROM inflows i
+    FULL OUTER JOIN outflows o
+        ON i.contract_address = o.contract_address
+       AND i.holder = o.holder
+    WHERE COALESCE(i.received, 0) - COALESCE(o.sent, 0) &gt; 0.01
+),
+
+ranked_holders AS (
+    SELECT
+        symbol,
+        holder_address,
+        balance_tokens,
+        SUM(balance_tokens) OVER (PARTITION BY symbol) AS total_tracked_supply,
+        ROW_NUMBER() OVER (PARTITION BY symbol ORDER BY balance_tokens DESC) AS holder_rank,
+        CASE
+            WHEN balance_tokens &gt;= 1000000 THEN &#x27;1. Whale / Institutional (&gt;= 1M tokens)&#x27;
+            WHEN balance_tokens &gt;= 100000  THEN &#x27;2. Fund / Corporate (100k - 1M tokens)&#x27;
+            WHEN balance_tokens &gt;= 10000   THEN &#x27;3. HNW / Accredited (10k - 100k tokens)&#x27;
+            ELSE &#x27;4. Retail (&lt; 10k tokens)&#x27;
+        END AS holder_tier
+    FROM balances
+)
+
+SELECT
+    symbol,
+    holder_tier,
+    COUNT(*) AS address_count,
+    ROUND(SUM(balance_tokens), 2) AS tier_balance_tokens,
+    ROUND(100.0 * SUM(balance_tokens) / MAX(total_tracked_supply), 2) AS share_of_supply_pct,
+    ROUND(
+        100.0 * SUM(CASE WHEN holder_rank &lt;= 10 THEN balance_tokens ELSE 0 END)
+        / MAX(total_tracked_supply),
+        2
+    ) AS top10_contribution_pct
+FROM ranked_holders
+GROUP BY symbol, holder_tier
+ORDER BY symbol ASC, holder_tier ASC;
+</code></pre></details><details><summary>03_stablecoin_hk_flow_monitor.sql</summary><pre><code>-- ============================================================================
+-- Query 3: Stablecoin (USDC / USDT / HKDAP) &amp; HK Ecosystem Liquidity Flow Monitor
+-- Target Platform: Dune Analytics (DuneSQL / Trino)
+-- Description:
+--   Tracks daily transfer volumes, large institutional transfers (&gt;= $100k eq.),
+--   and net flows into/out of Dune community-labeled APAC/HK exchange &amp; issuer
+--   clusters via `labels.addresses`.
+--   Coverage Note: Only entities labeled in Dune&#x27;s public `labels.addresses`
+--   table are tracked here; unlabeled HK VATPs are intentionally excluded rather
+--   than guessed. Also tracks Anchorpoint HKDAP (HKMA FRS01) contract transfers.
+-- ============================================================================
+
+WITH tracked_stablecoins_base AS (
+    SELECT contract_address, symbol, fallback_decimals, usd_peg_approx
+    FROM (
+        VALUES
+            (0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48, &#x27;USDC&#x27;,  6, 1.0),
+            (0xdAC17F958D2ee523a2206206994597C13D831ec7, &#x27;USDT&#x27;,  6, 1.0),
+            (0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA, &#x27;HKDAP&#x27;,  6, 0.128)
+    ) AS s(contract_address, symbol, fallback_decimals, usd_peg_approx)
+),
+
+tracked_stablecoins AS (
+    SELECT
+        b.contract_address,
+        b.symbol,
+        COALESCE(e.decimals, b.fallback_decimals) AS decimals,
+        b.usd_peg_approx
+    FROM tracked_stablecoins_base b
+    LEFT JOIN tokens.erc20 e
+        ON b.contract_address = e.contract_address
+       AND e.blockchain = &#x27;ethereum&#x27;
+),
+
+labeled_entities AS (
+    SELECT DISTINCT
+        address,
+        name AS entity_label
+    FROM labels.addresses
+    WHERE blockchain = &#x27;ethereum&#x27;
+      AND (
+          LOWER(name) LIKE &#x27;%hashkey%&#x27;
+          OR LOWER(name) LIKE &#x27;%osl%&#x27;
+          OR LOWER(name) LIKE &#x27;%crypto.com%&#x27;
+          OR LOWER(name) LIKE &#x27;%okx%&#x27;
+          OR LOWER(name) LIKE &#x27;%ondo%&#x27;
+          OR LOWER(name) LIKE &#x27;%anchorpoint%&#x27;
+      )
+),
+
+transfers AS (
+    SELECT
+        date_trunc(&#x27;day&#x27;, t.evt_block_time) AS day,
+        s.symbol,
+        (CAST(t.value AS DOUBLE) / POWER(10, s.decimals)) * s.usd_peg_approx AS amount_usd_eq,
+        lf.entity_label AS from_entity,
+        lt.entity_label AS to_entity
+    FROM erc20_ethereum.evt_Transfer t
+    INNER JOIN tracked_stablecoins s
+        ON t.contract_address = s.contract_address
+    LEFT JOIN labeled_entities lf ON t.&quot;from&quot; = lf.address
+    LEFT JOIN labeled_entities lt ON t.&quot;to&quot;   = lt.address
+    WHERE t.evt_block_time &gt;= CURRENT_TIMESTAMP - INTERVAL &#x27;90&#x27; DAY
+      AND (
+          lf.entity_label IS NOT NULL
+          OR lt.entity_label IS NOT NULL
+          OR s.symbol = &#x27;HKDAP&#x27;
+      )
+)
+
+SELECT
+    day,
+    symbol,
+    COALESCE(to_entity, from_entity, &#x27;HKDAP On-Chain Transfer (Unlabeled Peer)&#x27;) AS tracked_entity,
+    ROUND(SUM(CASE WHEN to_entity IS NOT NULL OR symbol = &#x27;HKDAP&#x27; THEN amount_usd_eq ELSE 0 END), 2) AS gross_inflow_usd_eq,
+    ROUND(SUM(CASE WHEN from_entity IS NOT NULL THEN amount_usd_eq ELSE 0 END), 2) AS gross_outflow_usd_eq,
+    ROUND(
+        SUM(CASE WHEN to_entity IS NOT NULL THEN amount_usd_eq ELSE 0 END)
+        - SUM(CASE WHEN from_entity IS NOT NULL THEN amount_usd_eq ELSE 0 END),
+        2
+    ) AS labeled_net_flow_usd_eq,
+    COUNT(*) FILTER (WHERE amount_usd_eq &gt;= 100000) AS institutional_tx_count_100k_plus
+FROM transfers
+GROUP BY 1, 2, 3
+ORDER BY day DESC, gross_inflow_usd_eq DESC;
+</code></pre></details><details><summary>04_rwa_protocol_comparison.sql</summary><pre><code>-- ============================================================================
+-- Query 4: RWA Protocol Activity &amp; Ticket-Size Comparison (Retail vs Institutional)
+-- Target Platform: Dune Analytics (DuneSQL / Trino)
+-- Description:
+--   Compares monthly transaction counts, active senders, total transfer volume,
+--   and median/average ticket sizes across permissioned (OUSG) vs.
+--   permissionless/yield-bearing (USDY) RWA tokens.
+-- ============================================================================
+
+WITH rwa_tokens AS (
+    SELECT contract_address, symbol, decimals, access_model
+    FROM (
+        VALUES
+            (0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa, &#x27;OUSG&#x27;, 18, &#x27;Permissioned (KYC Whitelisted)&#x27;),
+            (0x96F6eF951840721AdBF46Ac996b59E0235CB985C, &#x27;USDY&#x27;, 18, &#x27;Hybrid / Transferable Yield&#x27;),
+            (0xaf37c1167910ebC994e266949387d2c7C326b879, &#x27;rUSDY&#x27;, 18, &#x27;Rebasing Yield&#x27;)
+    ) AS t(contract_address, symbol, decimals, access_model)
+),
+
+daily_prices AS (
+    SELECT
+        date_trunc(&#x27;day&#x27;, minute) AS day,
+        contract_address,
+        AVG(price) AS usd_price
+    FROM prices.usd
+    WHERE blockchain = &#x27;ethereum&#x27;
+      AND minute &gt;= CURRENT_TIMESTAMP - INTERVAL &#x27;180&#x27; DAY
+      AND contract_address IN (SELECT contract_address FROM rwa_tokens)
+    GROUP BY 1, 2
+),
+
+tx_enriched AS (
+    SELECT
+        date_trunc(&#x27;month&#x27;, t.evt_block_time) AS month,
+        r.symbol,
+        r.access_model,
+        t.&quot;from&quot; AS sender,
+        (CAST(t.value AS DOUBLE) / POWER(10, r.decimals)) * COALESCE(p.usd_price, 1.0) AS tx_usd_value
+    FROM erc20_ethereum.evt_Transfer t
+    INNER JOIN rwa_tokens r
+        ON t.contract_address = r.contract_address
+    LEFT JOIN daily_prices p
+        ON date_trunc(&#x27;day&#x27;, t.evt_block_time) = p.day
+       AND t.contract_address = p.contract_address
+    WHERE t.evt_block_time &gt;= CURRENT_TIMESTAMP - INTERVAL &#x27;180&#x27; DAY
+      AND t.value &gt; UINT256 &#x27;0&#x27;
+)
+
+SELECT
+    month,
+    symbol,
+    access_model,
+    COUNT(*) AS transfer_count,
+    COUNT(DISTINCT sender) AS unique_senders,
+    ROUND(SUM(tx_usd_value), 2) AS total_volume_usd,
+    ROUND(AVG(tx_usd_value), 2) AS avg_ticket_size_usd,
+    ROUND(APPROX_PERCENTILE(tx_usd_value, 0.5), 2) AS median_ticket_size_usd
+FROM tx_enriched
+GROUP BY 1, 2, 3
+ORDER BY month DESC, total_volume_usd DESC;
+</code></pre></details>
+    </section>
+
+    <section id="rwa-report">
+      <h2>2. "From Factory Floor to Blockchain": Hong Kong's RWA Landscape (2026–2027)</h2>
+      <p>Institutional research report (~4,500 words) combining HKMA Project Ensemble (<code>EnsembleTX</code> 24/7 CeBM DvP), Cap. 656 stablecoins (<code>FRS01</code> Anchorpoint public ETH vs. <code>FRS02</code> HSBC private DLT), SFC 24/7 digital public funds, and an engineering-finance <strong>HK$5M GBA titanium-alloy receivable</strong> unit economics model (~155 bps modeled cost reduction, 10–14d → T+0–1d).</p>
+      <div class="grid-2">
+        <img src="assets/hk_rwa_architecture_stack.png" alt="HK Tokenized Architecture Stack" />
+        <img src="assets/gba_receivable_unit_economics.png" alt="GBA Receivable Unit Economics" />
+      </div>
+    </section>
+
+    <section id="tokensim">
+      <h2>3. TokenSim — Multi-Token (ARB &amp; ONDO) Tokenomics &amp; Monte Carlo Engine</h2>
+      <p class="muted">Event Study Mode: <strong>LIVE_MARKET_ETH_ADJUSTED</strong> · Differential sell weights: Insider <code>0.70</code> vs. DAO/Ecosystem <code>0.30</code> · 500 Monte Carlo paths per regime.</p>
+      <h3>ARB (Linear Post-Cliff) vs. ONDO (Annual Step Cliffs)</h3>
+      <div class='table-wrap'><table><thead><tr><th>token</th><th>tge_date</th><th>tge_circulating_pct</th><th>m12_overhang_pct</th><th>m24_overhang_pct</th><th>peak_weighted_overhang_pct</th><th>m48_circulating_pct</th><th>terminal_median_return_vs_tge_pct</th></tr></thead><tbody><tr><td>ARB</td><td>2023-03-23</td><td>12.75</td><td>104.41</td><td>4.41</td><td>71.98</td><td>71.78</td><td>-28.5</td></tr><tr><td>ONDO</td><td>2024-01-18</td><td>14.2</td><td>209.75</td><td>82.5</td><td>110.46</td><td>97.5</td><td>-30.2</td></tr></tbody></table></div>
+      <h3>ARB 4-Regime Stress Test</h3>
+      <div class='table-wrap'><table><thead><tr><th>token</th><th>scenario</th><th>terminal_circulating_b</th><th>cliff_m12_overhang_pct</th><th>peak_overhang_pct</th><th>terminal_p10_usd</th><th>terminal_median_usd</th><th>terminal_p90_usd</th><th>prob_below_tge_price_pct</th></tr></thead><tbody><tr><td>ARB</td><td>Base Case (Balanced Adoption)</td><td>7.18</td><td>104.41</td><td>104.41</td><td>0.285</td><td>0.894</td><td>2.971</td><td>64.0</td></tr><tr><td>ARB</td><td>Bull Market (High Fee Demand &amp; Staking)</td><td>7.32</td><td>139.56</td><td>139.56</td><td>0.773</td><td>3.364</td><td>15.752</td><td>20.6</td></tr><tr><td>ARB</td><td>Bear / Risk-Off (Low Absorption &amp; Heavy Unlocks)</td><td>7.6</td><td>79.39</td><td>79.39</td><td>0.025</td><td>0.125</td><td>0.695</td><td>97.0</td></tr><tr><td>ARB</td><td>Black Swan (Liquidity Shock + Cliff Overhang)</td><td>7.88</td><td>70.26</td><td>70.26</td><td>0.01</td><td>0.02</td><td>0.187</td><td>98.8</td></tr></tbody></table></div>
+      <div class="grid-2">
+        <img src="assets/arb_vesting_schedule.png" alt="ARB Vesting Schedule" />
+        <img src="assets/arb_vs_ondo_overhang.png" alt="ARB vs ONDO Overhang" />
+        <img src="assets/arb_monte_carlo_fan.png" alt="ARB Monte Carlo Fan" />
+      </div>
+    </section>
+
+    <section id="hk-reg">
+      <h2>4. Hong Kong Regulatory Perimeter, OFAC Audit &amp; 67/67 Multi-Chain Validation (v9)</h2>
+      <p>Audited 13 SFC-licensed VATPs (cross-checked against SFC Public Register SFO vs. AMLO dates), 2 HKMA Cap. 656 stablecoin licensees, Cap. 615 dealing/custody amendment bill, OFAC <code>sdn.csv</code> 1,000-char truncation vs. <code>sdn.xml</code>, and passed <strong>67/67</strong> ETH/BTC/TRX/USDT cryptographic checks.</p>
+      <img src="assets/sfc_vatp_and_stablecoin_snapshot.png" alt="HK SFC VATP and Stablecoin Perimeter" style="max-width:780px" />
+      <h3>HKDAP Mainnet Contract Probe Output</h3>
+      <pre><code>{
+  &quot;probed_at_utc&quot;: &quot;2026-12-04T04:44:49Z&quot;,
+  &quot;rpc_endpoint&quot;: &quot;https://ethereum-rpc.publicnode.com&quot;,
+  &quot;contract_address&quot;: &quot;0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA&quot;,
+  &quot;latest_block&quot;: 26554484,
+  &quot;is_deployed_contract&quot;: true,
+  &quot;bytecode_bytes&quot;: 1945,
+  &quot;erc20_name&quot;: &quot;HKD At Par&quot;,
+  &quot;erc20_symbol&quot;: &quot;HKDAP&quot;,
+  &quot;erc20_decimals&quot;: 6,
+  &quot;total_supply_tokens&quot;: 68104053.91,
+  &quot;lookback_blocks&quot;: 2000,
+  &quot;transfer_activity_in_window&quot;: {
+    &quot;total_events&quot;: 0,
+    &quot;mint_events&quot;: 0,
+    &quot;burn_events&quot;: 0,
+    &quot;p2p_transfer_events&quot;: 0,
+    &quot;total_minted_tokens_in_window&quot;: 0.0,
+    &quot;unique_non_zero_addresses&quot;: 0
+  }
+}</code></pre>
+      <div class="btn-row">
+        <a class="btn" href="assets/01_HK_Virtual_Asset_Ecosystem_Brief.pdf" target="_blank">PDF: HK Ecosystem Brief</a>
+        <a class="btn" href="assets/02_HK_Regulatory_BiWeekly_Digest.pdf" target="_blank">PDF: Cap. 615 Bi-Weekly Digest</a>
+        <a class="btn" href="assets/03_Data_Verification_Note.pdf" target="_blank">PDF: Data Verification Note (67/67)</a>
+      </div>
+    </section>
+
+    <section id="custody">
+      <h2>5. Institutional Custody Discovery &amp; Brokerage Sales Enablement</h2>
+      <p>12-account institutional pipeline workbook (PivotTables, VLOOKUP CRM handoff guards), competitive Hex Trust vs. OSL brokerage custody brief (1-second cold signing, US$25M cover, sub-account policy controls, bundled Chainalysis KYT/Travel Rule), and 30-min withdrawal reconciliation demo.</p>
+      <div class="btn-row">
+        <a class="btn" href="assets/Institutional-Custody-Sales-Brief_v2.pdf" target="_blank">PDF: Custody Discovery Brief</a>
+        <a class="btn" href="assets/Brokerage-Custody-Demo-Agenda.pdf" target="_blank">PDF: Brokerage Demo Agenda</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

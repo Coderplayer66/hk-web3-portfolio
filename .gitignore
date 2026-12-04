@@ -1,0 +1,23 @@
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+*.tmp
+
+# Keep personal resumes (phone/email) local-only for direct PDF applications
+resumes_by_role/
+track3_hex_trust_sales_support/*Resume*
+track3_hex_trust_sales_support/generate_v2_docs.py
+track3_hex_trust_sales_support/*Sales-Support*.pdf
+track3_hex_trust_sales_support/*Sales-Support*.docx
+track3_hex_trust_sales_support/*Projects-First*
+track3_hex_trust_sales_support/Portfolio-Review.md
+
+# Keep frozen v8 archive and internal iteration logs local-only
+track2_hk_regulatory_v8/v8/
+track2_hk_regulatory_v8/三个Web3项目样板_v8.zip
+track2_hk_regulatory_v8/v9/交接文件.md
+track2_hk_regulatory_v8/v9/任务日志_本版副本.md
+track2_hk_regulatory_v8/v9/prior-hex-trust-sales-support/
