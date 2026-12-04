@@ -1,5 +1,8 @@
 # 🌐 Unified Web3 Internship Portfolio — Zhikang Xu (PolyU)
 
+- **Live Portfolio Showcase (GitHub Pages):** https://coderplayer66.github.io/hk-web3-portfolio/
+- **GitHub Repository:** https://github.com/Coderplayer66/hk-web3-portfolio
+
 All three Web3 project tracks are consolidated under `/Users/liuxingdeyun/HKSMC/CV/web3_portfolio/`:
 
 ```text
