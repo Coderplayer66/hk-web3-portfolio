@@ -263,6 +263,7 @@ def main() -> None:
         <a href="#hk-reg">4. HK Regulatory &amp; Forensics (v9)</a>
         <a href="#custody">5. Custody Sales Enablement</a>
         <a href="#data-verification">6. Data Verification (数据核对)</a>
+        <a href="#dd-agent">7. Due Diligence Agent</a>
       </nav>
     </div>
   </header>
@@ -340,6 +341,16 @@ def main() -> None:
       {reconcile_table}
       <h3>6.3 哪些地址用途无法确认（Unconfirmable Address Roles）</h3>
       {unconfirmable_table}
+    </section>
+
+    <section id="dd-agent">
+      <h2>7. Due Diligence Agent — Multi-Agent Company Research App</h2>
+      <p>DeepAgents + LangChain + DeepSeek + Gradio app (May 2026): an orchestrator dispatches 5 parallel Phase-1 research subagents (corporate profile, financial health, litigation / regulatory, news / reputation, competitive landscape), fans out to 3 direct competitors, and synthesizes a cited, confidence-rated bilingual (ZH/EN) report with WeasyPrint PDF export. Tavily search with Parallel fallback, 240s timeout guardrails, background jobs with ~5s polling, and 100-run report history.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://coderplayer66.github.io/due-diligence-agent/" target="_blank">Project Showcase</a>
+        <a class="btn" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank">GitHub Source</a>
+        <a class="btn" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank">Hugging Face Space</a>
+      </div>
     </section>
   </main>
 </body>

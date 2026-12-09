@@ -52,6 +52,7 @@
         <a href="#hk-reg">4. HK Regulatory &amp; Forensics (v9)</a>
         <a href="#custody">5. Custody Sales Enablement</a>
         <a href="#data-verification">6. Data Verification (数据核对)</a>
+        <a href="#dd-agent">7. Due Diligence Agent</a>
       </nav>
     </div>
   </header>
@@ -520,6 +521,16 @@ ORDER BY month DESC, total_volume_usd DESC;
       <div class='table-wrap'><table><thead><tr><th>对账层级</th><th>校验方法 / 工具</th><th>核心用途</th><th>偏差原因与排查口径</th></tr></thead><tbody><tr><td>Layer A：合约直读</td><td>JSON-RPC 调用 totalSupply() 与 decimals()</td><td>权威总供应量锚点</td><td>实测区块 #26,554,484 · totalSupply = 68,104,053.91 HKDAP · 6 decimals · 1945 B 字节码 · 近 2,000 区块 Mint:0 / Burn:0 / P2P:0</td></tr><tr><td>Layer B1：铸销累积</td><td>DuneSQL 01：SUM(Mint) - SUM(Burn)</td><td>追踪按日新增铸造与赎回流向</td><td>SQL 截断自 2024-01-01 起算；早于 2024 年部署代币（OUSG/CFG/MPL）需叠加期初余额才可对平。</td></tr><tr><td>Layer B2：余额聚合</td><td>DuneSQL 02：SUM(Received - Sent)</td><td>核对四档持仓分层与 Top-10 集中度</td><td>过滤 balance &gt; 0.01 粉尘地址，因此聚合值会略低于 Layer A 合约 totalSupply()。</td></tr><tr><td>Layer C：TVL 交叉验证</td><td>DefiLlama API vs. 链上供应量 × 价格</td><td>协议整体量级与增长趋势交叉比对</td><td>当前看板 DefiLlama 总追踪 TVL = $1.73B；受多链部署、NAV 延迟与治理代币排除影响，仅作量级对照。</td></tr></tbody></table></div>
       <h3>6.3 哪些地址用途无法确认（Unconfirmable Address Roles）</h3>
       <div class='table-wrap'><table><thead><tr><th>无法确认的地址类别</th><th>链上可观测状态</th><th>为何无法单凭链上确认</th><th>处理边界与规范</th></tr></thead><tbody><tr><td>1. 无公开标签的普通 EOA</td><td>仅可见公钥地址与转账金额</td><td>03 SQL 依赖 labels.addresses；未上榜对手方归为 Unlabeled Peer，无法区分个人大户、OTC 或机构钱包。</td><td>保留原始统计，不主观贴标签。</td></tr><tr><td>2. 未披露地址清单的 HK VATP</td><td>仅见SFC持牌名录，缺少官方地址白皮书</td><td>SFC 公示 13 家持牌 VATP 但多数未披露全部冷/热/归集地址，无法仅靠资金往来推断。</td><td>只跟踪官方或可信公开标签已证实的实体。</td></tr><tr><td>3. 未声明用途的多签与托管金库</td><td>可见 Safe / Proxy / Vault 合约码</td><td>若无公告、审计报告或签名证明，无法区分发行商储备、客户隔离资产或做市库存。</td><td>标为“合约托管待核验”，不归入单一用途。</td></tr><tr><td>4. 私有/联盟链内部账本（FRS02 等）</td><td>公链上无对应区块浏览数据</td><td>permissioned DLT 不对外公开内部节点与账户余额。</td><td>在报告中显式区隔公链（FRS01）与私有链（FRS02）。</td></tr><tr><td>5. CEX 内部撮合与跨链桥中继</td><td>链上仅见 Bridge/Router 中继或零交互</td><td>交易所内部账本划转不上链；中继合约不能直接穿透识别最终受益人（UBO）。</td><td>仅记录合约中继交互，不推断线下受益人。</td></tr></tbody></table></div>
+    </section>
+
+    <section id="dd-agent">
+      <h2>7. Due Diligence Agent — Multi-Agent Company Research App</h2>
+      <p>DeepAgents + LangChain + DeepSeek + Gradio app (May 2026): an orchestrator dispatches 5 parallel Phase-1 research subagents (corporate profile, financial health, litigation / regulatory, news / reputation, competitive landscape), fans out to 3 direct competitors, and synthesizes a cited, confidence-rated bilingual (ZH/EN) report with WeasyPrint PDF export. Tavily search with Parallel fallback, 240s timeout guardrails, background jobs with ~5s polling, and 100-run report history.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://coderplayer66.github.io/due-diligence-agent/" target="_blank">Project Showcase</a>
+        <a class="btn" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank">GitHub Source</a>
+        <a class="btn" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank">Hugging Face Space</a>
+      </div>
     </section>
   </main>
 </body>
