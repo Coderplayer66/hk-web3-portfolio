@@ -1,9 +1,0 @@
-table: /Users/liuxingdeyun/HKSMC/CV/web3_portfolio/track2_hk_regulatory_v8/v9/03_公开来源钱包标签与证据包/csv/07_地址校验结果.csv
-total rows: 67
-
-  ETH: 16 verified
-  TRX: 3 verified
-  USDT: 1 verified
-  XBT: 47 verified
-
-SUMMARY  total_checked=67  failures=0

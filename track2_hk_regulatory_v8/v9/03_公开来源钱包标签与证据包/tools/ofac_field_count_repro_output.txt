@@ -1,9 +1,0 @@
-extract: /workspace/web3_projects/samples/v4/03_公开来源钱包标签与证据包/evidence/2026-12-02_ofac_sdn_three_entities.json
-publish: {'Publish_Date': '12/02/2026', 'Record_Count': '19630'}
-
-uid	name	field_count	unique_addresses	notes
-27307	LAZARUS GROUP	8	8	
-36025	GARANTEX EUROPE OU	12	12	
-37070	BLENDER.IO	46	45	duplicate(s): 3F6bbvS1krsc1qR8FsbTDfYQyvkMm3QvmR; 3F6bbvS1krsc1qR8FsbTDfYQyvkMm3QvmR field uids 151501, 151507
-
-SUMMARY  counts match the published 8/8, 12/12, 46/45 table

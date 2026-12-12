@@ -1,5 +1,0 @@
-token,scenario,terminal_circulating_b,cliff_m12_overhang_pct,peak_overhang_pct,terminal_p10_usd,terminal_median_usd,terminal_p90_usd,prob_below_tge_price_pct
-ARB,Base Case (Balanced Adoption),7.18,104.41,104.41,0.285,0.894,2.971,64.0
-ARB,Bull Market (High Fee Demand & Staking),7.32,139.56,139.56,0.773,3.364,15.752,20.6
-ARB,Bear / Risk-Off (Low Absorption & Heavy Unlocks),7.6,79.39,79.39,0.025,0.125,0.695,97.0
-ARB,Black Swan (Liquidity Shock + Cliff Overhang),7.88,70.26,70.26,0.01,0.02,0.187,98.8
