@@ -7,17 +7,17 @@ This portfolio brings together three Web3 project tracks covering on-chain real-
 
 ## Projects
 
-### Track 1: On-Chain RWA, Research & Tokenomics (`track1_rwa_and_tokenomics/`)
+### Track 1: On-Chain RWA, Research & Tokenomics (`rwa-tokenomics/`)
 
 - **HK RWA Dune Tracker** (`01_hk_rwa_dune_tracker/`) — DuneSQL queries, DefiLlama ETL, and a Streamlit dashboard.
 - **HK RWA Research Report** (`02_hk_rwa_research_report/`) — “From Factory Floor to Blockchain” research report.
 - **Arbitrum Tokenomics Simulator** (`03_tokensim_arbitrum/`) — Arbitrum (ARB) tokenomics and Monte Carlo simulation.
 
-### Track 2: HK Regulatory & Forensic Data Samples (`track2_hk_regulatory_v8/`)
+### Track 2: HK Regulatory & Forensic Data Samples (`hk-regulatory-research/`)
 
 Hong Kong virtual-asset regulatory research and forensic data samples, including multi-chain checks and RPC probing.
 
-### Track 3: Institutional Custody Sales Support Samples (`track3_hex_trust_sales_support/`)
+### Track 3: Institutional Custody Sales Support Samples (`custody-sales-support/`)
 
 Institutional custody sales-support materials, including a sales workbook, a custody sales brief, and a brokerage-custody demo agenda.
 

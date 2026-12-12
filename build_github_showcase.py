@@ -19,11 +19,11 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
 ASSETS = DOCS / "assets"
 
-T1_P1 = ROOT / "track1_rwa_and_tokenomics" / "01_hk_rwa_dune_tracker"
-T1_P2 = ROOT / "track1_rwa_and_tokenomics" / "02_hk_rwa_research_report"
-T1_P3 = ROOT / "track1_rwa_and_tokenomics" / "03_tokensim_arbitrum"
-T2_V9 = ROOT / "track2_hk_regulatory_v8" / "v9"
-T3_HT = ROOT / "track3_hex_trust_sales_support"
+T1_P1 = ROOT / "rwa-tokenomics" / "01_hk_rwa_dune_tracker"
+T1_P2 = ROOT / "rwa-tokenomics" / "02_hk_rwa_research_report"
+T1_P3 = ROOT / "rwa-tokenomics" / "03_tokensim_arbitrum"
+T2_V9 = ROOT / "hk-regulatory-research"
+T3_HT = ROOT / "custody-sales-support"
 
 
 def _read_json(path: Path) -> dict:

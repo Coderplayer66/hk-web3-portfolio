@@ -14,10 +14,10 @@ local/
 *Resume*
 *.zip
 prior-*/
-track2_hk_regulatory_v8/v8/
+hk-regulatory-research/old-versions/
 
 # Generated local variants
-track3_hex_trust_sales_support/generate_v2_docs.py
-track3_hex_trust_sales_support/*Sales-Support*.pdf
-track3_hex_trust_sales_support/*Sales-Support*.docx
-track3_hex_trust_sales_support/*Projects-First*
+custody-sales-support/generate_v2_docs.py
+custody-sales-support/*Sales-Support*.pdf
+custody-sales-support/*Sales-Support*.docx
+custody-sales-support/*Projects-First*
