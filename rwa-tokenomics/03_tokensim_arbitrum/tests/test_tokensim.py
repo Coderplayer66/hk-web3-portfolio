@@ -1,4 +1,4 @@
-"""Unit tests for TokenSim Multi-Token (ARB & ONDO) simulation engine."""
+"""Unit tests for TokenSim Multi-Token (ARB & ONDO) simulation."""
 
 from __future__ import annotations
 

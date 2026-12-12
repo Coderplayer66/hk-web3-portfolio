@@ -1,4 +1,4 @@
-# 🌐 Hong Kong Web3 Research Portfolio
+# Hong Kong Web3 Research Portfolio
 
 - **Live site (GitHub Pages):** https://coderplayer66.github.io/hk-web3-portfolio/
 - **GitHub Repository:** https://github.com/Coderplayer66/hk-web3-portfolio
@@ -21,7 +21,7 @@ Hong Kong virtual-asset regulatory research and forensic data samples, including
 
 Institutional custody sales-support materials, including a sales workbook, a custody sales brief, and a brokerage-custody demo agenda.
 
-## Tools & Technologies
+## Tools
 
 - DuneSQL, DefiLlama, and Streamlit
 - Python and Monte Carlo simulation

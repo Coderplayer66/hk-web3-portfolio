@@ -1,17 +1,17 @@
-# 📝 From Factory Floor to Blockchain: Hong Kong's RWA Tokenization Landscape (2026–2027)
+# From Factory Floor to Blockchain: Hong Kong's RWA Tokenization Landscape (2026–2027)
 
-An institutional-grade Web3 research report combining **Hong Kong regulatory analysis (HKMA Project Ensemble, Cap. 656 stablecoins, SFC tokenized funds, Dec 2026 Cap. 615 Bill)** with an **industrial supply-chain & materials engineering perspective** (including a HK\$5M GBA titanium-alloy receivable unit economics model).
+A Web3 research report combining **Hong Kong regulatory analysis (HKMA Project Ensemble, Cap. 656 stablecoins, SFC tokenized funds, Dec 2026 Cap. 615 Bill)** with an **industrial supply-chain & materials engineering perspective** (including a HK\$5M GBA titanium-alloy receivable unit economics model).
 
 ---
 
-## 📁 Files
+## Files
 - [`report_en.md`](report_en.md) — Full ~4,500-word English research report
 - [`report_zh_summary.md`](report_zh_summary.md) — Chinese executive summary and key points
 - `charts/` — Rendered visual diagrams (`hk_rwa_architecture_stack.png`, `rwa_vertical_positioning_matrix.png`, `gba_receivable_unit_economics.png`)
 
 ---
 
-## 🚀 Publishing Checklist (Replacing Discontinued Mirror.xyz)
+## Publishing Checklist (Replacing Discontinued Mirror.xyz)
 
 > **2026 Platform Note:** Standalone `Mirror.xyz` login has been wound down following Mirror's acquisition and integration into **Paragraph (`paragraph.com`)**.
 

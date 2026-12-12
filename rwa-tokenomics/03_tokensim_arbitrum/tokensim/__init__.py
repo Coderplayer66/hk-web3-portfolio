@@ -1,4 +1,4 @@
-"""TokenSim Package — Multi-Token (ARB & ONDO) Tokenomics Simulation Engine."""
+"""TokenSim Package — Multi-Token (ARB & ONDO) Tokenomics Simulation."""
 
 from tokensim.model import (
     ALLOCATIONS,

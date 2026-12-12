@@ -1,10 +1,10 @@
-# 🏛️ Hong Kong RWA Tokenization Tracker (DuneSQL + Python Companion)
+# Hong Kong RWA Tokenization Tracker (DuneSQL + Python Companion)
 
-An on-chain analytics project tracking institutional **Real-World Asset (RWA)** tokenization protocols and APAC/Hong Kong-relevant stablecoin settlement flows. It demonstrates on-chain data literacy, SQL proficiency, and institutional RWA market understanding in Hong Kong.
+Tracks institutional real-world asset (RWA) tokenization protocols and APAC/Hong Kong-relevant stablecoin settlement flows, using DuneSQL (Trino SQL) queries and a Python DefiLlama ETL script.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 01_hk_rwa_dune_tracker/
@@ -24,7 +24,7 @@ An on-chain analytics project tracking institutional **Real-World Asset (RWA)** 
 
 ---
 
-## 🔍 Tracked Ethereum Mainnet Contracts
+## Tracked Ethereum Mainnet Contracts
 
 | Token | Protocol | Asset / Role | Contract Address |
 |---|---|---|---|
@@ -36,9 +36,9 @@ An on-chain analytics project tracking institutional **Real-World Asset (RWA)** 
 
 ---
 
-## 🚀 How to Run & Publish
+## How to Run & Publish
 
-> **2026 Platform Note:** Dune Analytics' Free Tier is now view-only (0 recurring query credits). Instead of paying for Dune Analyst credits, this project hosts the audited **DuneSQL (Trino) query suite** directly on GitHub alongside live Python ETL outputs from **DefiLlama**, an interactive **Streamlit** app, and a static **GitHub Pages** site (`../../docs/index.html`).
+> **2026 Platform Note:** Dune Analytics' Free Tier is now view-only (0 recurring query credits). Instead of paying for Dune Analyst credits, this project hosts the **DuneSQL (Trino) query suite** directly on GitHub alongside live Python ETL outputs from **DefiLlama**, an interactive **Streamlit** app, and a static **GitHub Pages** site (`../../docs/index.html`).
 
 ### 1. Run the Live DefiLlama Python ETL & Chart Generator
 ```bash

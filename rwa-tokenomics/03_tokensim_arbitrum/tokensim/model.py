@@ -1,4 +1,4 @@
-"""Multi-Token Supply, Vesting & Differential Demand Simulation Engine (`ARB` & `ONDO`).
+"""Multi-Token Supply, Vesting & Differential Demand Simulation (`ARB` & `ONDO`).
 
 Models verified published tokenomics for:
 1. Arbitrum (`ARB`):

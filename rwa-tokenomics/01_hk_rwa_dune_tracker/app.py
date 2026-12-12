@@ -158,7 +158,7 @@ def render_overview_page(filtered_df: pd.DataFrame, result: Any) -> None:
 
 def render_data_verification_page(result: Any, hkdap_probe: dict[str, Any]) -> None:
     """Render Page 2: On-chain event classification, supply reconciliation, and attribution limits."""
-    st.header("🔍 数据核对与审计边界 (Data Verification & Reconciliation)")
+    st.header("数据核对与审计边界 (Data Verification & Reconciliation)")
     st.caption(
         "面向合规审计的方法论说明：基于 DuneSQL 01–03 查询、DefiLlama API 与以太坊 JSON-RPC 实测探针口径。"
     )
@@ -222,7 +222,7 @@ def render_data_verification_page(result: Any, hkdap_probe: dict[str, Any]) -> N
             st.json(hkdap_probe)
 
 
-st.title("🏛️ Hong Kong RWA Tokenization Tracker")
+st.title("Hong Kong RWA Tokenization Tracker")
 st.caption(
     "Companion Python/Streamlit explorer paired with DuneSQL queries for tracking "
     "institutional RWA protocols (Ondo, Centrifuge, Maple, OpenEden, Backed)."

@@ -77,7 +77,7 @@ Launched by the HKMA, **Project Ensemble** serves as the wholesale interbank set
 
 Two architectural properties of Project Ensemble matter directly for RWA issuers:
 1. **24/7 Tokenized Central Bank Money (CeBM) Settlement:** Supporting round-the-clock interbank settlement of tokenized deposits eliminates the weekend and cut-off-time gaps of legacy RTGS rails, enabling true **atomic Delivery-versus-Payment (DvP)** when tokenized funds trade against tokenized cash.
-2. **Interoperability Across Tokenized Bonds and Deposits:** Hong Kong's multi-currency digital bond issuances have tested seamless settlement links between tokenized bank deposits, digital bonds, and CBDC rails (`e-HKD` / `e-CNY`), lowering cross-border settlement friction for regional corporate treasuries.
+2. **Interoperability Across Tokenized Bonds and Deposits:** Hong Kong's multi-currency digital bond issuances have tested direct settlement links between tokenized bank deposits, digital bonds, and CBDC rails (`e-HKD` / `e-CNY`), lowering cross-border settlement friction for regional corporate treasuries.
 
 ### 3.2 Stablecoin Issuer Licensing (Cap. 656 FRS Regime) & Divergent Architectures
 Under Hong Kong's *Stablecoins Ordinance* (Cap. 656), issuers of **Fiat-Referenced Stablecoins (FRS)** must obtain licensing from the HKMA, meeting strict reserve-backing, redemption-at-par, segregation, and governance standards. Verified HKMA register disclosures (revised 23 April 2026; checked 2 December 2026) confirm **two licensees** out of **36** first-window applications, both effective **10 April 2026**:

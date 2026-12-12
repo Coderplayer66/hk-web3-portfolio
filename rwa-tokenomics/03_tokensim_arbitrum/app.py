@@ -25,7 +25,7 @@ st.set_page_config(
     layout="wide",
 )
 
-st.title("🪙 TokenSim — Token Economics & Unlock Stress-Test Engine")
+st.title("TokenSim — Token Economics & Unlock Stress-Test Engine")
 st.caption(
     "Comparing supply schedules, differential insider vs. DAO sell overhang, ETH-relative unlock "
     "backtests, and Monte Carlo price absorption across Arbitrum (ARB) and Ondo Finance (ONDO)."
