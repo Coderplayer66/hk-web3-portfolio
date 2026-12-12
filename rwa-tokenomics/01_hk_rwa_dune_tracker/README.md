@@ -1,6 +1,6 @@
 # 🏛️ Hong Kong RWA Tokenization Tracker (DuneSQL + Python Companion)
 
-An on-chain analytics project tracking institutional **Real-World Asset (RWA)** tokenization protocols and APAC/Hong Kong-relevant stablecoin settlement flows. Built specifically to demonstrate on-chain data literacy, SQL proficiency, and institutional RWA market understanding for **Web3 Research Analyst** roles in Hong Kong.
+An on-chain analytics project tracking institutional **Real-World Asset (RWA)** tokenization protocols and APAC/Hong Kong-relevant stablecoin settlement flows. It demonstrates on-chain data literacy, SQL proficiency, and institutional RWA market understanding in Hong Kong.
 
 ---
 

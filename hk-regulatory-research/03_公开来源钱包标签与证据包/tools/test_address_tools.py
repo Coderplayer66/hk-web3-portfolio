@@ -1,4 +1,4 @@
-"""Unit tests for v9 Project 3 multi-chain address check & RPC probe tools."""
+"""Unit tests for the address-check tools multi-chain address check & RPC probe tools."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from address_check import classify_eth, to_eip55, verify_non_eth  # noqa: E402
 from onchain_contract_probe import run_self_test  # noqa: E402
 
 
-class TestV9Tools(unittest.TestCase):
+class TestAddressTools(unittest.TestCase):
     def test_eip55_matches_hkdap_and_ofac(self) -> None:
         hkdap = "0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA"
         self.assertEqual(to_eip55(hkdap.lower()), hkdap)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-chain cryptographic address validator for v9 evidence pack.
+"""Multi-chain cryptographic address validator for the evidence pack.
 
 Supports:
   - Ethereum (ETH): EIP-55 mixed-case checksum validation. Uses `eth_utils`
@@ -274,7 +274,7 @@ def run_table(path: Path, update_csv: bool = False) -> int:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Multi-chain cryptographic address validation for v9.")
+    parser = argparse.ArgumentParser(description="Multi-chain cryptographic address validation.")
     parser.add_argument("addresses", nargs="*", help="Optional raw ETH/BTC/TRX addresses to check.")
     parser.add_argument("--csv", dest="csv_path", help="Path to 07_地址校验结果.csv")
     parser.add_argument("--update-csv", action="store_true", help="Write verified multi-chain results back to CSV.")

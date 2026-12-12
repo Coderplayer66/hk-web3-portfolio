@@ -1,4 +1,4 @@
-table: /Users/liuxingdeyun/HKSMC/CV/web3_portfolio/hk-regulatory-research/03_公开来源钱包标签与证据包/csv/07_地址校验结果.csv
+table: hk-regulatory-research/03_公开来源钱包标签与证据包/csv/07_地址校验结果.csv
 total rows: 67
 
   ETH: 16 verified
