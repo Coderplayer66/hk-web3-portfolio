@@ -38,7 +38,7 @@ An on-chain analytics project tracking institutional **Real-World Asset (RWA)** 
 
 ## 🚀 How to Run & Publish
 
-> **2026 Platform Note:** Dune Analytics' Free Tier is now view-only (0 recurring query credits). Instead of paying for Dune Analyst credits, this project hosts the audited **DuneSQL (Trino) query suite** directly on GitHub alongside live Python ETL outputs from **DefiLlama**, an interactive **Streamlit** app, and a static **GitHub Pages** showcase (`../../docs/index.html`).
+> **2026 Platform Note:** Dune Analytics' Free Tier is now view-only (0 recurring query credits). Instead of paying for Dune Analyst credits, this project hosts the audited **DuneSQL (Trino) query suite** directly on GitHub alongside live Python ETL outputs from **DefiLlama**, an interactive **Streamlit** app, and a static **GitHub Pages** site (`../../docs/index.html`).
 
 ### 1. Run the Live DefiLlama Python ETL & Chart Generator
 ```bash
