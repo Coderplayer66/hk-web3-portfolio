@@ -7,7 +7,6 @@ An institutional-grade Web3 research report combining **Hong Kong regulatory ana
 ## 📁 Files
 - [`report_en.md`](report_en.md) — Full ~4,500-word English research report
 - [`report_zh_summary.md`](report_zh_summary.md) — Chinese executive summary and key points
-- [`scripts/generate_report_charts.py`](scripts/generate_report_charts.py) — Python script generating high-resolution report diagrams
 - `charts/` — Rendered visual diagrams (`hk_rwa_architecture_stack.png`, `rwa_vertical_positioning_matrix.png`, `gba_receivable_unit_economics.png`)
 
 ---

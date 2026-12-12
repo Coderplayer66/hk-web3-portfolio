@@ -18,7 +18,7 @@ OFAC `sdn.csv` truncates remark strings at 1,000 characters, cutting off trailin
 | BLENDER.IO | 37070 | 46 | 45 | 46 XBT fields; `3F6bbvS1krsc1qR8FsbTDfYQyvkMm3QvmR` appears twice (UIDs 151501 & 151507) |
 
 - Round 1 parsing of `sdn.csv` yielded truncated counts (Garantex 10, Blender.io 11), confirming why XML ingestion is mandatory for compliance screening pipelines.
-- Sources: `https://www.treasury.gov/ofac/downloads/sdn.csv` (`Last-Modified` 14:33:19 GMT) and `https://www.treasury.gov/ofac/downloads/sdn.xml` (`Last-Modified` 14:33:16 GMT). Reproducible via `tools/ofac_field_count.py`.
+- Sources: `https://www.treasury.gov/ofac/downloads/sdn.csv` (`Last-Modified` 14:33:19 GMT) and `https://www.treasury.gov/ofac/downloads/sdn.xml` (`Last-Modified` 14:33:16 GMT).
 
 ---
 

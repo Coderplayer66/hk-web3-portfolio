@@ -7,7 +7,7 @@
 
 ## 1. 官方 OFAC SDN「字段条数」与「不重复地址」
 - `sdn.csv` 备注栏截断于 1,000 字符；同一期 `sdn.xml`（`Publish_Date` 12/02/2026，`Record_Count` 19630）保留完整独立字段。
-- 三实体字段数 / 不重复地址数：LAZARUS GROUP `8/8`、GARANTEX EUROPE OU `12/12`、BLENDER.IO `46/45`（`3F6bbvS1krsc1qR8FsbTDfYQyvkMm3QvmR` 出现两次，UID 151501 与 151507）。可用 `tools/ofac_field_count.py` 复现。
+- 三实体字段数 / 不重复地址数：LAZARUS GROUP `8/8`、GARANTEX EUROPE OU `12/12`、BLENDER.IO `46/45`（`3F6bbvS1krsc1qR8FsbTDfYQyvkMm3QvmR` 出现两次，UID 151501 与 151507）。
 
 ## 2. 证监会 13 家正式持牌 VATP 发牌年份分布
 - `2020`: 1（OSL）；`2022`: 1（HashKey）；`2024`: 5（HKVAX, HKbitEX, Accumulus, DFX Labs, EX.IO）；`2025`: 4（PantherTrade, YAX, Bullish, BGE）；`2026`: 2（VDX, Bixin.com）。合计 **13** 家。
