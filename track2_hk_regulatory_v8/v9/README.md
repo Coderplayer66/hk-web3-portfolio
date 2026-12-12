@@ -1,16 +1,42 @@
-# 三个 Web3 项目样板 — 第九版（v9，升级版）
+# Hong Kong Virtual Asset Regulatory Research
 
-**编制人：** 徐志康（Zhikang Xu）  
-**说明：** 本目录以冻结快照 `v8` 为起点新建（`v1`–`v8` 保持原样未改写），重点围绕技术穿透力、商业可读性与对外投递洁净度完成 4 项实质升级：
+**Author:** Zhikang Xu (徐志康)
 
-1. **项目三多链密码学全校验（67/67 通过）**：重写 `03_公开来源钱包标签与证据包/tools/address_check.py`，在 `eth_utils` / 纯 Python Keccak-256（16 条 ETH EIP-55）基础上新增 Base58Check 双 SHA-256 与版本字节校验（覆盖 47 条 XBT、1 条 Omni USDT、3 条 TRX），全表 67 条地址校验 `failures=0`。
-2. **新增以太坊合约链上探测脚本**：`03_公开来源钱包标签与证据包/tools/onchain_contract_probe.py`，支持通过 JSON-RPC 读取 `HKDAP` 合约（`0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA`）的字节码、`totalSupply()` 与 `Transfer` 日志（已含 `--self-test` 离线测试与 `test_v9_tools.py` 单元测试）。
-3. **项目一可视化图表 + 精简对外一页简报**：新增 `01_香港虚拟资产公开生态图/charts/sfc_vatp_and_stablecoin_snapshot.png` 及 6 家核心持牌 VATP 出入金公开页核查模板（`csv/13_持牌VATP产品与出入金核查模板.csv`），重排 `一页英文摘要.pdf`，去除内部迭代过程用语。
-4. **项目二双周连载 + 四类主体商业影响矩阵**：在 `02_香港虚拟资产监管公开动态摘要/周报_2026-12-02.pdf` 补入 `2026-11-20` 刊宪周回溯与《2026 年虚拟资产服务法例（修订）条例草案》对持牌 VATP、独立托管商、本地 OTC、持牌银行/SVF 的影响对比表。
+This track presents research on Hong Kong's virtual asset regulatory landscape, built entirely from public sources. It maps the licensed virtual asset trading platform (VATP) ecosystem, summarizes recent regulatory developments, and documents a reproducible data-verification workflow for public wallet and contract data.
 
-## 对外投递洁净包：`submission_pack/`
+## Contents
 
-对外发送简历附件时，直接选用 `v9/submission_pack/` 中的三份干净 PDF（不含 `交接文件.md` 与 `任务日志`）：
-- `01_HK_Virtual_Asset_Ecosystem_Brief.pdf`
-- `02_HK_Regulatory_BiWeekly_Digest.pdf`
-- `03_Data_Verification_Note.pdf`
+### Reports
+
+The `reports/` folder contains three PDF briefs:
+
+- [`01_HK_Virtual_Asset_Ecosystem_Brief.pdf`](reports/01_HK_Virtual_Asset_Ecosystem_Brief.pdf) — overview of Hong Kong's licensed virtual asset ecosystem
+- [`02_HK_Regulatory_BiWeekly_Digest.pdf`](reports/02_HK_Regulatory_BiWeekly_Digest.pdf) — digest of recent Hong Kong virtual asset regulatory developments
+- [`03_Data_Verification_Note.pdf`](reports/03_Data_Verification_Note.pdf) — note on the data sources and verification methods used
+
+### Research modules
+
+- `01_香港虚拟资产公开生态图/` — Hong Kong virtual asset public ecosystem map: licensed VATP and stablecoin snapshot charts, and deposit/withdrawal verification templates for core licensed platforms.
+- `02_香港虚拟资产监管公开动态摘要/` — summaries of public regulatory developments, including biweekly digests and a commercial-impact comparison across licensed VATPs, independent custodians, local OTC desks, and banks / stored value facility (SVF) licensees.
+- `03_公开来源钱包标签与证据包/` — public-source wallet labels and evidence pack, with Python tools for multi-chain address validation (`tools/address_check.py`, covering EIP-55, Base58Check and related checks) and Ethereum contract probing over JSON-RPC (`tools/onchain_contract_probe.py`), plus offline tests.
+
+## Sources
+
+Research is based on public materials from official and primary sources, including:
+
+- Securities and Futures Commission (SFC) public register of licensed virtual asset trading platforms
+- Hong Kong Monetary Authority (HKMA) materials on the Faster Payment System (FPS) and stored value facilities
+- Hong Kong Interbank Clearing Limited (HKICL) FPS documentation
+- Hong Kong Legislative Council bills and gazettes (info.gov.hk)
+- Anchorpoint Financial public FAQs
+- U.S. Office of Foreign Assets Control (OFAC) SDN list
+
+## Open-source credits
+
+- [eth-utils](https://github.com/ethereum/eth-utils) (MIT License) — Ethereum address utility functions; license text included in the tools folder
+- [openpyxl](https://openpyxl.readthedocs.io/) — Excel workbook generation
+- [ReportLab](https://www.reportlab.com/) — PDF generation
+
+## Notes
+
+All information comes from public sources and is provided for research purposes only. It is not legal, regulatory, or investment advice. Regulatory status can change; readers should verify current information with the relevant authorities.
