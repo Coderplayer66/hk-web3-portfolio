@@ -1,0 +1,9 @@
+﻿来源,类型,URL,访问日期,HTTP 状态,页面标题,本包存档文件,用途与说明
+Anchorpoint FAQ,发行人官方页面,https://anchorpoint.hk/faqs/,2026-12-02,200,Anchorpoint | FAQs,03_公开来源钱包标签与证据包/evidence/2026-12-02_anchorpoint_faqs.html,HKDAP 合约主键源。取回时间约 23:29（Asia/Shanghai）。
+HKMA stablecoin register,监管纪录册，用于确认 FRS01/FRS02 持牌状态，不提供合约,https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/,2026-12-02,,,,交叉核验主体，不作为地址主键源。本版未把纪录册页另存进包内。
+HSBC RedCoin page,发行人官方页面,https://www.hsbc.com.hk/stablecoins/,2026-12-02,,,,覆盖缺口主键源。本版未把该页另存进包内。
+HSBC RedCoin launch release,发行人官方新闻稿,https://www.about.hsbc.com.hk/news-and-media/hsbc-redcoin-launches-today,2026-12-02,,,,发行启动与牌照编号。本版未把该页另存进包内。
+SFC VATP lists,监管名单,https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms,2026-12-02,,,,确定先查哪些主体；名单本身不公布钱包。本版未把名单页另存进包内。
+OFAC SDN XML,美国官方制裁名单 XML（完整 Digital Currency Address 字段）,https://www.treasury.gov/ofac/downloads/sdn.xml,2026-12-02,200,,03_公开来源钱包标签与证据包/evidence/2026-12-02_ofac_sdn_three_entities.json,完整官方文件过大，不放入样品包。Last-Modified 2026-12-02 14:33:16 GMT。练习表主键源。
+OFAC SDN CSV,美国官方制裁名单 CSV（备注栏 1000 字符，部分地址被截断）,https://www.treasury.gov/ofac/downloads/sdn.csv,2026-12-02,200,,,交叉索引。最终 200 响应 Last-Modified 2026-12-02 14:33:19 GMT（合 2026-12-02 22:33:19 CST），取自该次响应的 Last-Modified 头字段。完整 CSV 不放入样品包。
+OFAC SDN list page,美国官方名单说明页,https://ofac.treasury.gov/specially-designated-nationals-and-blocked-persons-list-sdn-human-readable-lists,2026-12-02,,,,名单入口。本版未把说明页另存进包内。

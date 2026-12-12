@@ -1,0 +1,9 @@
+{
+  "generated_at_utc": "2026-12-04T04:46:48Z",
+  "data_mode": "LIVE_DEFILLAMA",
+  "tracked_protocols": 2,
+  "total_tracked_tvl_usd": 1732692895.0,
+  "tokenized_treasuries_share_pct": 0.03,
+  "top_protocol": "Maple Finance",
+  "top_protocol_share_pct": 99.97
+}
