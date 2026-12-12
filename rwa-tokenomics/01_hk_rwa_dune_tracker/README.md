@@ -36,7 +36,7 @@ An on-chain analytics project tracking institutional **Real-World Asset (RWA)** 
 
 ---
 
-## 🚀 How to Run & Publish (Zero-Cost GitHub Showcase)
+## 🚀 How to Run & Publish
 
 > **2026 Platform Note:** Dune Analytics' Free Tier is now view-only (0 recurring query credits). Instead of paying for Dune Analyst credits, this project hosts the audited **DuneSQL (Trino) query suite** directly on GitHub alongside live Python ETL outputs from **DefiLlama**, an interactive **Streamlit** app, and a static **GitHub Pages** showcase (`../../docs/index.html`).
 
@@ -52,7 +52,7 @@ python3 scripts/fetch_rwa_metrics.py --demo
 ### 2. Publish via GitHub Pages (Free Interactive Web Dashboard)
 ```bash
 cd ../..
-python3 build_github_showcase.py
+# The project site source is in docs/ and is published via GitHub Pages
 # Push to GitHub and enable Settings -> Pages -> Deploy from branch: main /docs
 ```
 

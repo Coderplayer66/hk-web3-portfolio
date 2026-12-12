@@ -17,5 +17,5 @@ An institutional-grade Web3 research report combining **Hong Kong regulatory ana
 > **2026 Platform Note:** Standalone `Mirror.xyz` login has been wound down following Mirror's acquisition and integration into **Paragraph (`paragraph.com`)**.
 
 1. **Primary Web3 Publishing — Paragraph (`paragraph.com`):** Sign in with email or wallet on [paragraph.com](https://paragraph.com), paste `report_en.md`, and upload the 3 PNG charts from `charts/`.
-2. **Zero-Login Portfolio Mirror — GitHub + GitHub Pages:** Push `web3_portfolio/` to GitHub and enable **GitHub Pages (`/docs`)** via `../../build_github_showcase.py`, making the full report & charts readable in 1 click without any account gate.
+2. **Zero-Login Portfolio Mirror — GitHub + GitHub Pages:** Push `web3_portfolio/` to GitHub and enable **GitHub Pages (`/docs`)**, making the full report & charts readable in 1 click without any account gate.
 3. **Distribution:** Share a 5-point summary post on **LinkedIn** / **X** tagging `#RWA`, `#HongKongWeb3`, `#ProjectEnsemble`.

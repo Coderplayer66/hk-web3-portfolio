@@ -1,4 +1,4 @@
-# Data Check Note (v9)
+# Data Check Note
 
 **Prepared by:** Zhikang Xu  
 **Access Dates:** 2 December 2026 (OFAC SDN & SFC/HKMA Lists) | 3 December 2026 (SFC Public Register & Multi-Chain Verification Run)

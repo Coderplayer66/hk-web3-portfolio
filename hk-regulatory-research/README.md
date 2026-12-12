@@ -2,7 +2,7 @@
 
 **Author:** Zhikang Xu (徐志康)
 
-This track presents research on Hong Kong's virtual asset regulatory landscape, built entirely from public sources. It maps the licensed virtual asset trading platform (VATP) ecosystem, summarizes recent regulatory developments, and documents a reproducible data-verification workflow for public wallet and contract data.
+This section presents research on Hong Kong's virtual asset regulatory landscape, built entirely from public sources. It maps the licensed virtual asset trading platform (VATP) ecosystem, summarizes recent regulatory developments, and documents a reproducible data-verification workflow for public wallet and contract data.
 
 ## Contents
 
