@@ -1,7 +1,6 @@
 -- ============================================================================
 -- Query 1: RWA & HK Regulated Stablecoin On-Chain Supply / Mint-Burn Flows
 -- Target Platform: Dune Analytics (DuneSQL / Trino)
--- Author: Zhikang Xu (Hong Kong Web3 Research Portfolio)
 -- Description:
 --   Tracks daily net mint/burn volume, cumulative circulating supply, and
 --   estimated USD value for institutional RWA tokens & HKMA-licensed FRS01
