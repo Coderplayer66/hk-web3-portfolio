@@ -160,7 +160,7 @@ def render_data_verification_page(result: Any, hkdap_probe: dict[str, Any]) -> N
     """Render Page 2: On-chain event classification, supply reconciliation, and attribution limits."""
     st.header("🔍 数据核对与审计边界 (Data Verification & Reconciliation)")
     st.caption(
-        "面向面试追问与合规审计的方法论说明：基于 DuneSQL 01–03 查询、DefiLlama API 与以太坊 JSON-RPC 实测探针口径。"
+        "面向合规审计的方法论说明：基于 DuneSQL 01–03 查询、DefiLlama API 与以太坊 JSON-RPC 实测探针口径。"
     )
 
     st.subheader("1. 如何区分铸造 / 销毁（Mint / Burn）与普通转账（Normal Transfer）")
