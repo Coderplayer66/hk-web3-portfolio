@@ -3,77 +3,153 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hong Kong Web3 Research Portfolio</title>
+  <title>Hong Kong Web3 Research Portfolio — RWA, Tokenomics &amp; Regulatory Analytics</title>
   <style>
-    :root { --bg:#f8fafc; --card:#ffffff; --text:#1a202c; --muted:#4a5568; --accent:#0f4c3a; --navy:#1a365d; --border:#e2e8f0; }
+    :root {
+      --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9;
+      --ink:#0f172a; --muted:#475569; --faint:#64748b;
+      --accent:#0f766e; --accent-dark:#115e59; --accent-soft:#ccfbf1;
+      --navy:#0f172a; --border:#e2e8f0;
+      --pos:#15803d; --neg:#b91c1c;
+      --shadow:0 1px 3px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.04);
+    }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    header { background:linear-gradient(135deg, #1a365d, #0f4c3a); color:#fff; padding:2.5rem 1.5rem; }
-    .wrap { max-width:1100px; margin:0 auto; padding:0 1rem; }
-    h1 { margin:0 0 .4rem; font-size:1.9rem; }
-    .subtitle { opacity:.92; font-size:1rem; max-width:800px; }
-    nav { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.2rem; }
-    nav a { background:rgba(255,255,255,.15); color:#fff; text-decoration:none; padding:.45rem .9rem; border-radius:6px; font-size:.9rem; font-weight:600; }
-    nav a:hover { background:rgba(255,255,255,.28); }
-    main { padding:2rem 0 4rem; }
-    section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.5rem; margin-bottom:1.6rem; box-shadow:0 1px 3px rgba(0,0,0,.04); }
-    h2 { margin-top:0; color:var(--navy); border-bottom:2px solid var(--border); padding-bottom:.5rem; font-size:1.3rem; }
-    h3 { color:var(--accent); font-size:1.05rem; margin-top:1.2rem; }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1rem; margin:1rem 0; }
-    .kpi { background:#f1f5f9; padding:.9rem 1rem; border-radius:8px; border-left:4px solid var(--accent); }
-    .kpi .lbl { font-size:.78rem; color:var(--muted); text-transform:uppercase; font-weight:600; }
-    .kpi .val { font-size:1.35rem; font-weight:700; color:var(--text); margin-top:.2rem; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    a { color:var(--accent-dark); }
+
+    /* Sticky Navbar (Shared Portfolio Design System) */
+    .topbar { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+    .topbar-inner { max-width:1160px; margin:0 auto; padding:.65rem 1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; }
+    .brand { font-weight:700; color:var(--ink); text-decoration:none; font-size:.95rem; display:flex; align-items:center; gap:.5rem; }
+    .brand-dot { width:9px; height:9px; border-radius:50%; background:var(--accent); display:inline-block; }
+    .nav-links { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; }
+    .nav-pill { text-decoration:none; color:var(--muted); font-size:.84rem; font-weight:600; padding:.36rem .75rem; border-radius:7px; transition:all .15s; }
+    .nav-pill:hover { background:var(--subtle); color:var(--ink); }
+    .nav-pill.current { background:var(--accent-soft); color:var(--accent-dark); }
+    .nav-cta { background:var(--ink); color:#fff; text-decoration:none; font-size:.82rem; font-weight:600; padding:.38rem .85rem; border-radius:7px; }
+    .nav-cta:hover { opacity:.9; }
+
+    .wrap { max-width:1160px; margin:0 auto; padding:0 1.25rem; }
+
+    /* Modern Light Hero */
+    .hero { padding:2.5rem 0 2rem; }
+    .eyebrow { display:inline-block; font-size:.76rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-dark); background:var(--accent-soft); padding:.26rem .7rem; border-radius:999px; margin-bottom:.75rem; }
+    h1 { margin:0 0 .6rem; font-size:2.2rem; line-height:1.15; letter-spacing:-.02em; }
+    .subtitle { color:var(--muted); font-size:1.02rem; max-width:72ch; margin:0 0 1.15rem; }
+    .jump-nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.35rem; }
+    .jump-nav a { background:var(--surface); border:1px solid var(--border); color:var(--muted); text-decoration:none; padding:.38rem .8rem; border-radius:8px; font-size:.83rem; font-weight:600; transition:all .15s; }
+    .jump-nav a:hover { border-color:var(--accent); color:var(--accent-dark); background:var(--accent-soft); }
+    .hero-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; }
+    @media (max-width:720px) { .hero-kpis { grid-template-columns:repeat(2,1fr); } }
+    .hkpi { background:var(--surface); border:1px solid var(--border); border-radius:11px; padding:.8rem 1rem; box-shadow:var(--shadow); }
+    .hkpi .n { font-size:1.3rem; font-weight:800; color:var(--ink); }
+    .hkpi .l { font-size:.75rem; color:var(--faint); font-weight:600; margin-top:.1rem; }
+
+    /* Sections */
+    main { padding:0 0 2rem; }
+    section { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.75rem; margin-bottom:1.6rem; box-shadow:var(--shadow); }
+    h2 { margin:0 0 .9rem; color:var(--ink); border-bottom:1px solid var(--border); padding-bottom:.6rem; font-size:1.3rem; letter-spacing:-.01em; }
+    h3 { color:var(--accent-dark); font-size:1.02rem; margin:1.25rem 0 .5rem; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.85rem; margin:1rem 0; }
+    .kpi { background:var(--subtle); padding:.85rem 1rem; border-radius:10px; border-left:4px solid var(--accent); }
+    .kpi .lbl { font-size:.74rem; color:var(--faint); text-transform:uppercase; font-weight:700; letter-spacing:.03em; }
+    .kpi .val { font-size:1.28rem; font-weight:800; color:var(--ink); margin-top:.18rem; }
     .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin:1rem 0; }
-    img { width:100%; height:auto; border:1px solid var(--border); border-radius:6px; }
-    .table-wrap { overflow-x:auto; margin:.8rem 0; }
-    table { width:100%; border-collapse:collapse; font-size:.86rem; }
-    th, td { border:1px solid var(--border); padding:.5rem .65rem; text-align:left; }
-    th { background:var(--navy); color:#fff; }
+    img { width:100%; height:auto; border:1px solid var(--border); border-radius:8px; display:block; }
+    .table-wrap { overflow-x:auto; margin:.8rem 0; border:1px solid var(--border); border-radius:10px; }
+    table { width:100%; border-collapse:collapse; font-size:.85rem; }
+    th, td { border-bottom:1px solid var(--border); padding:.52rem .7rem; text-align:left; }
+    th { background:var(--ink); color:#fff; font-weight:600; font-size:.8rem; }
+    tr:last-child td { border-bottom:none; }
     tr:nth-child(even) { background:#f8fafc; }
-    details { margin:.6rem 0; border:1px solid var(--border); border-radius:6px; padding:.5rem .8rem; background:#f8fafc; }
-    summary { cursor:pointer; font-weight:600; color:var(--navy); }
-    pre { overflow-x:auto; background:#0f172a; color:#e2e8f0; padding:.9rem; border-radius:6px; font-size:.8rem; }
-    .btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.8rem; }
-    .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:.45rem .85rem; border-radius:6px; font-size:.86rem; font-weight:600; }
+    td.num { font-variant-numeric:tabular-nums; }
+    td.pos { color:var(--pos); font-weight:600; font-variant-numeric:tabular-nums; }
+    td.neg { color:var(--neg); font-weight:600; font-variant-numeric:tabular-nums; }
+    details { margin:.6rem 0; border:1px solid var(--border); border-radius:8px; padding:.55rem .85rem; background:var(--subtle); }
+    summary { cursor:pointer; font-weight:600; color:var(--ink); font-size:.88rem; }
+    code { background:#e2e8f0; padding:.06rem .28rem; border-radius:4px; font-size:.84em; }
+    pre { overflow-x:auto; background:#0f172a; color:#e2e8f0; padding:1rem; border-radius:8px; font-size:.8rem; margin:.6rem 0 0; }
+    pre code { background:none; color:inherit; padding:0; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.9rem; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:.48rem .95rem; border-radius:8px; font-size:.85rem; font-weight:600; }
+    .btn:hover { background:var(--accent-dark); }
+    .btn-ghost { display:inline-block; background:var(--surface); color:var(--ink); border:1px solid var(--border); text-decoration:none; padding:.46rem .9rem; border-radius:8px; font-size:.85rem; font-weight:600; }
+    .btn-ghost:hover { background:var(--subtle); }
     .muted { color:var(--muted); font-size:.88rem; }
+
+    /* Companion Engineering Projects Grid */
+    .comp-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    @media (max-width:860px) { .comp-grid { grid-template-columns:1fr; } }
+    .comp-card { background:var(--subtle); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.2rem; display:flex; flex-direction:column; }
+    .comp-kicker { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-dark); margin-bottom:.25rem; }
+    .comp-card h3 { margin:.1rem 0 .45rem; color:var(--ink); font-size:1.05rem; }
+    .comp-card p { margin:0 0 .9rem; font-size:.85rem; color:var(--muted); flex:1; }
+    footer { text-align:center; color:var(--faint); font-size:.84rem; padding:1rem 0 2.5rem; }
+    footer a { color:var(--accent-dark); text-decoration:none; font-weight:600; }
+    footer a:hover { text-decoration:underline; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>Hong Kong Web3 Research Portfolio</h1>
-      <div class="subtitle">
-        On-Chain RWA Tokenization, Tokenomics Modeling, Regulatory Verification &amp; Custody Analytics
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#"><span class="brand-dot"></span>Kent_XU · Portfolio</a>
+      <div class="nav-links">
+        <a class="nav-pill current" href="#">Web3 &amp; RWA Hub</a>
+        <a class="nav-pill" href="https://coderplayer66.github.io/due-diligence-agent/">Due Diligence Agent</a>
+        <a class="nav-pill" href="https://coderplayer66.github.io/industrial-vision-qc/">Industrial Vision QC</a>
+        <a class="nav-pill" href="https://github.com/Coderplayer66/ticket-agent" target="_blank">Ticket Agent</a>
+        <a class="nav-cta" href="https://github.com/Coderplayer66/hk-web3-portfolio" target="_blank">GitHub Repo ↗</a>
       </div>
-      <nav>
-        <a href="#rwa-tracker">1. RWA &amp; HKDAP Analytics</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">On-Chain Research · RWA, Tokenomics &amp; HK Regulation</div>
+      <h1>Hong Kong Web3 Research Portfolio</h1>
+      <p class="subtitle">On-chain RWA tokenization tracking, multi-token vesting &amp; Monte Carlo modeling, Hong Kong regulatory verification, and institutional custody analytics.</p>
+      <div class="jump-nav">
+        <a href="#rwa-tracker">1. RWA &amp; HKDAP Tracker</a>
         <a href="#rwa-report">2. HK RWA &amp; GBA Report</a>
         <a href="#tokensim">3. TokenSim (ARB vs ONDO)</a>
         <a href="#hk-reg">4. HK Regulatory &amp; Forensics</a>
-        <a href="#custody">5. Custody Sales Enablement</a>
+        <a href="#custody">5. Custody Enablement</a>
         <a href="#data-verification">6. Data Verification (数据核对)</a>
-        <a href="#dd-agent">7. Due Diligence Agent</a>
-        <a href="#vision-qc">8. Industrial Vision QC</a>
-      </nav>
-    </div>
-  </header>
+        <a href="#companion-projects">7. Companion Projects</a>
+      </div>
+      <div class="hero-kpis">
+        <div class="hkpi"><div class="n">$2.84B</div><div class="l">Live DefiLlama RWA TVL (6 Protocols)</div></div>
+        <div class="hkpi"><div class="n">67 / 67</div><div class="l">Multi-Chain Crypto Checks</div></div>
+        <div class="hkpi"><div class="n">13 VATP + 2 FRS</div><div class="l">HK Regulatory Perimeter</div></div>
+        <div class="hkpi"><div class="n">500 Paths</div><div class="l">TokenSim Monte Carlo / Regime</div></div>
+      </div>
+    </header>
 
-  <main class="wrap">
-    <section id="rwa-tracker">
-      <h2>1. Hong Kong RWA &amp; Stablecoin On-Chain Tracker (DefiLlama ETL + DuneSQL)</h2>
-      <p class="muted">Mode: <strong>LIVE_DEFILLAMA</strong> · Generated: 2026-12-14T05:33:44Z · Exact-slug DefiLlama ETL (6 active RWA/credit protocols; tokenized T-bill wrappers such as OUSG/USDY/HKDAP whose legacy DefiLlama TVL returns empty are tracked directly on Ethereum via DuneSQL &amp; JSON-RPC).</p>
-      <div class="kpis">
-        <div class="kpi"><div class="lbl">Tracked RWA TVL</div><div class="val">$2.84B</div></div>
-        <div class="kpi"><div class="lbl">Protocols Tracked</div><div class="val">6</div></div>
-        <div class="kpi"><div class="lbl">Leading Protocol</div><div class="val">Maple Finance</div></div>
-        <div class="kpi"><div class="lbl">HKDAP Contract</div><div class="val" style="font-size:.95rem">0x8762...6cA (FRS01)</div></div>
-      </div>
-      <div class='table-wrap'><table><thead><tr><th>protocol</th><th>vertical</th><th>latest_date</th><th>latest_tvl_usd</th><th>change_30d_pct</th><th>change_90d_pct</th><th>change_period_pct</th><th>market_share_pct</th></tr></thead><tbody><tr><td>Maple Finance</td><td>Institutional Credit</td><td>2026-12-14</td><td>1801408719.0</td><td>-23.84</td><td>-36.93</td><td>-35.65</td><td>63.54</td></tr><tr><td>Huma Finance</td><td>PayFi &amp; Receivables Credit</td><td>2026-12-14</td><td>372033203.0</td><td>0.94</td><td>16.22</td><td>121.99</td><td>13.12</td></tr><tr><td>Ethena USDtb</td><td>Tokenized Treasuries</td><td>2026-12-14</td><td>350565792.0</td><td>10.28</td><td>-27.37</td><td>-58.84</td><td>12.36</td></tr><tr><td>RealT</td><td>Tokenized Real Estate</td><td>2026-12-14</td><td>155068847.0</td><td>0.02</td><td>-0.02</td><td>-0.41</td><td>5.47</td></tr><tr><td>Frax USD</td><td>Tokenized Treasuries</td><td>2026-12-14</td><td>85971015.0</td><td>-8.99</td><td>-16.86</td><td>6.06</td><td>3.03</td></tr><tr><td>Sky RWA</td><td>Tokenized Treasuries</td><td>2026-12-14</td><td>70100247.0</td><td>14.34</td><td>-2.95</td><td>-24.35</td><td>2.47</td></tr></tbody></table></div>
-      <div class="grid-2">
-        <img src="assets/rwa_tvl_growth.png" alt="RWA TVL Growth" />
-        <img src="assets/rwa_protocol_share.png" alt="RWA Protocol Share" />
-      </div>
-      <h3>DuneSQL (Trino) Query Suite</h3>
+    <main>
+      <section id="rwa-tracker">
+        <h2>1. Hong Kong RWA &amp; Stablecoin On-Chain Tracker (DefiLlama ETL + DuneSQL)</h2>
+        <p class="muted">Mode: <strong>LIVE_DEFILLAMA</strong> · Generated: 2026-12-14T05:33:44Z · Exact-slug DefiLlama ETL across 6 active RWA/credit protocols; tokenized T-bill wrappers (OUSG/USDY/HKDAP) whose legacy DefiLlama TVL returns empty are tracked directly on Ethereum via DuneSQL &amp; JSON-RPC.</p>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">Tracked RWA TVL</div><div class="val">$2.84B</div></div>
+          <div class="kpi"><div class="lbl">Protocols Tracked</div><div class="val">6</div></div>
+          <div class="kpi"><div class="lbl">Leading Protocol</div><div class="val">Maple Finance</div></div>
+          <div class="kpi"><div class="lbl">HKDAP Contract</div><div class="val" style="font-size:.95rem">0x8762...6cA (FRS01)</div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Protocol</th><th>Vertical</th><th>As Of</th><th>TVL (USD)</th><th>30d</th><th>90d</th><th>Period</th><th>Share</th></tr>
+            </thead>
+            <tbody><tr><td><strong>Maple Finance</strong></td><td>Institutional Credit</td><td>2026-12-14</td><td class="num"><strong>$1,801.4M</strong></td><td class="neg">-23.84%</td><td class="neg">-36.93%</td><td class="neg">-35.65%</td><td class="num">63.54%</td></tr><tr><td><strong>Huma Finance</strong></td><td>PayFi &amp; Receivables Credit</td><td>2026-12-14</td><td class="num"><strong>$372.0M</strong></td><td class="pos">+0.94%</td><td class="pos">+16.22%</td><td class="pos">+121.99%</td><td class="num">13.12%</td></tr><tr><td><strong>Ethena USDtb</strong></td><td>Tokenized Treasuries</td><td>2026-12-14</td><td class="num"><strong>$350.6M</strong></td><td class="pos">+10.28%</td><td class="neg">-27.37%</td><td class="neg">-58.84%</td><td class="num">12.36%</td></tr><tr><td><strong>RealT</strong></td><td>Tokenized Real Estate</td><td>2026-12-14</td><td class="num"><strong>$155.1M</strong></td><td class="pos">+0.02%</td><td class="neg">-0.02%</td><td class="neg">-0.41%</td><td class="num">5.47%</td></tr><tr><td><strong>Frax USD</strong></td><td>Tokenized Treasuries</td><td>2026-12-14</td><td class="num"><strong>$86.0M</strong></td><td class="neg">-8.99%</td><td class="neg">-16.86%</td><td class="pos">+6.06%</td><td class="num">3.03%</td></tr><tr><td><strong>Sky RWA</strong></td><td>Tokenized Treasuries</td><td>2026-12-14</td><td class="num"><strong>$70.1M</strong></td><td class="pos">+14.34%</td><td class="neg">-2.95%</td><td class="neg">-24.35%</td><td class="num">2.47%</td></tr></tbody>
+          </table>
+        </div>
+        <div class="grid-2">
+          <img src="assets/rwa_tvl_growth.png" alt="RWA TVL Growth" />
+          <img src="assets/rwa_protocol_share.png" alt="RWA Protocol Share" />
+        </div>
+        <h3>DuneSQL (Trino) Query Suite</h3>
       <details><summary>01_rwa_token_supply_tvl.sql</summary><pre><code>-- ============================================================================
 -- Query 1: RWA &amp; HK Regulated Stablecoin On-Chain Supply / Mint-Burn Flows
 -- Target Platform: Dune Analytics (DuneSQL / Trino)
@@ -445,18 +521,19 @@ FROM tx_enriched
 GROUP BY 1, 2, 3
 ORDER BY month DESC, total_volume_usd DESC;
 </code></pre></details>
-    </section>
+    
+      </section>
 
-    <section id="rwa-report">
-      <h2>2. "From Factory Floor to Blockchain": Hong Kong's RWA Landscape (2026–2027)</h2>
-      <p>Institutional research report (~4,500 words) combining HKMA Project Ensemble (<code>EnsembleTX</code> 24/7 CeBM DvP), Cap. 656 stablecoins (<code>FRS01</code> Anchorpoint public ETH vs. <code>FRS02</code> HSBC private DLT), SFC 24/7 digital public funds, and an engineering-finance <strong>HK$5M GBA titanium-alloy receivable</strong> unit economics model (~155 bps modeled cost reduction, 10–14d → T+0–1d).</p>
-      <div class="grid-2">
-        <img src="assets/hk_rwa_architecture_stack.png" alt="HK Tokenized Architecture Stack" />
-        <img src="assets/gba_receivable_unit_economics.png" alt="GBA Receivable Unit Economics" />
-      </div>
-    </section>
+      <section id="rwa-report">
+        <h2>2. &ldquo;From Factory Floor to Blockchain&rdquo;: Hong Kong&#39;s RWA Landscape (2026–2027)</h2>
+        <p>Research report (~4,500 words) combining HKMA Project Ensemble (<code>EnsembleTX</code> 24/7 CeBM DvP), Cap. 656 stablecoins (<code>FRS01</code> Anchorpoint public ETH vs. <code>FRS02</code> HSBC private DLT), SFC 24/7 digital public funds, and an engineering-finance <strong>HK$5M GBA titanium-alloy receivable</strong> unit economics model (~155 bps modeled cost reduction, 10–14d → T+0–1d).</p>
+        <div class="grid-2">
+          <img src="assets/hk_rwa_architecture_stack.png" alt="HK Tokenized Architecture Stack" />
+          <img src="assets/gba_receivable_unit_economics.png" alt="GBA Receivable Unit Economics" />
+        </div>
+      </section>
 
-    <section id="tokensim">
+      <section id="tokensim">
       <h2>3. TokenSim — Multi-Token (ARB &amp; ONDO) Tokenomics &amp; Monte Carlo Engine</h2>
       <p class="muted">Event Study Mode: <strong>LIVE_MARKET_ETH_ADJUSTED</strong> · Differential sell weights: Insider <code>0.70</code> vs. DAO/Ecosystem <code>0.30</code> · 500 Monte Carlo paths per regime.</p>
       <h3>ARB (Linear Post-Cliff) vs. ONDO (Annual Step Cliffs)</h3>
@@ -470,7 +547,7 @@ ORDER BY month DESC, total_volume_usd DESC;
       </div>
     </section>
 
-    <section id="hk-reg">
+      <section id="hk-reg">
       <h2>4. Hong Kong Regulatory Perimeter, OFAC Audit &amp; 67/67 Multi-Chain Validation</h2>
       <p>Audited 13 SFC-licensed VATPs (cross-checked against SFC Public Register SFO vs. AMLO dates), 2 HKMA Cap. 656 stablecoin licensees, Cap. 615 dealing/custody amendment bill, OFAC <code>sdn.csv</code> 1,000-char truncation vs. <code>sdn.xml</code>, and passed <strong>67/67</strong> ETH/BTC/TRX/USDT cryptographic checks.</p>
       <img src="assets/sfc_vatp_and_stablecoin_snapshot.png" alt="HK SFC VATP and Stablecoin Perimeter" style="max-width:780px" />
@@ -503,7 +580,7 @@ ORDER BY month DESC, total_volume_usd DESC;
       </div>
     </section>
 
-    <section id="custody">
+      <section id="custody">
       <h2>5. Institutional Custody Discovery &amp; Brokerage Sales Enablement</h2>
       <p>12-account institutional pipeline workbook (PivotTables, VLOOKUP CRM handoff guards), competitive Hex Trust vs. OSL brokerage custody brief (1-second cold signing, US$25M cover, sub-account policy controls, bundled Chainalysis KYT/Travel Rule), and 30-min withdrawal reconciliation demo.</p>
       <div class="btn-row">
@@ -512,7 +589,7 @@ ORDER BY month DESC, total_volume_usd DESC;
       </div>
     </section>
 
-    <section id="data-verification">
+      <section id="data-verification">
       <h2>6. 数据核对与审计边界 (Data Verification &amp; Reconciliation)</h2>
       <p class="muted">本页系统说明看板在计算代币净供应、跨源对账及地址归因时的可验证边界，避免把普通归集误判为增发、把多链口径差异误判为账本错误，或对未公开地址做无依据猜测。</p>
       <h3>6.1 如何区分铸造 / 销毁（Mint / Burn）与普通转账</h3>
@@ -523,24 +600,43 @@ ORDER BY month DESC, total_volume_usd DESC;
       <div class='table-wrap'><table><thead><tr><th>无法确认的地址类别</th><th>链上可观测状态</th><th>为何无法单凭链上确认</th><th>处理边界与规范</th></tr></thead><tbody><tr><td>1. 无公开标签的普通 EOA</td><td>仅可见公钥地址与转账金额</td><td>03 SQL 依赖 labels.addresses；未上榜对手方归为 Unlabeled Peer，无法区分个人大户、OTC 或机构钱包。</td><td>保留原始统计，不主观贴标签。</td></tr><tr><td>2. 未披露地址清单的 HK VATP</td><td>仅见SFC持牌名录，缺少官方地址白皮书</td><td>SFC 公示 13 家持牌 VATP 但多数未披露全部冷/热/归集地址，无法仅靠资金往来推断。</td><td>只跟踪官方或可信公开标签已证实的实体。</td></tr><tr><td>3. 未声明用途的多签与托管金库</td><td>可见 Safe / Proxy / Vault 合约码</td><td>若无公告、审计报告或签名证明，无法区分发行商储备、客户隔离资产或做市库存。</td><td>标为“合约托管待核验”，不归入单一用途。</td></tr><tr><td>4. 私有/联盟链内部账本（FRS02 等）</td><td>公链上无对应区块浏览数据</td><td>permissioned DLT 不对外公开内部节点与账户余额。</td><td>在报告中显式区隔公链（FRS01）与私有链（FRS02）。</td></tr><tr><td>5. CEX 内部撮合与跨链桥中继</td><td>链上仅见 Bridge/Router 中继或零交互</td><td>交易所内部账本划转不上链；中继合约不能直接穿透识别最终受益人（UBO）。</td><td>仅记录合约中继交互，不推断线下受益人。</td></tr></tbody></table></div>
     </section>
 
-    <section id="dd-agent">
-      <h2>7. Due Diligence Agent — Multi-Agent Company Research App</h2>
-      <p>DeepAgents + LangChain + DeepSeek + Gradio app (May 2026): an orchestrator dispatches 5 parallel Phase-1 research subagents (corporate profile, financial health, litigation / regulatory, news / reputation, competitive landscape), fans out to 3 direct competitors, and synthesizes a cited, confidence-rated bilingual (ZH/EN) report with WeasyPrint PDF export. Tavily search with Parallel fallback, 240s timeout guardrails, background jobs with ~5s polling, and 100-run report history.</p>
-      <div class="btn-row">
-        <a class="btn" href="https://coderplayer66.github.io/due-diligence-agent/" target="_blank">Project Site</a>
-        <a class="btn" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank">GitHub Source</a>
-        <a class="btn" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank">Hugging Face Space</a>
-      </div>
-    </section>
+      <section id="companion-projects">
+        <h2>7. Companion AI &amp; Computer Vision Projects</h2>
+        <div class="comp-grid">
+          <div class="comp-card" id="dd-agent">
+            <div class="comp-kicker">Multi-Agent · DeepAgents + Gradio</div>
+            <h3>Due Diligence Agent</h3>
+            <p>Dispatches 5 parallel Phase-1 research subagents, fans out to 3 direct competitors, and compiles cited bilingual (ZH/EN) reports with WeasyPrint PDF export, Tavily/Parallel fallback, 240s timeout guardrails, and 7/7 offline unit tests.</p>
+            <div class="btn-row">
+              <a class="btn" href="https://coderplayer66.github.io/due-diligence-agent/">Project Site</a>
+              <a class="btn-ghost" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank">GitHub</a>
+              <a class="btn-ghost" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank">HF Space</a>
+            </div>
+          </div>
 
-    <section id="vision-qc">
-      <h2>8. OpenCV Industrial Vision Inspection Prototype (<code>industrial-vision-qc</code>)</h2>
-      <p>Smart Manufacturing machine vision QC pipeline (Python, OpenCV, NumPy, Pandas, PyYAML, Streamlit, 5 passing unit tests): contour-based part localization (<code>minAreaRect</code>), pixel-to-mm geometry measurement (<code>10.0 px/mm</code>), rule-based detection for black spots, scratches (<code>HoughLinesP</code>), and edge chips (convex hull deficit), achieving <strong>24/24 (12 PASS, 12 FAIL)</strong> on a 24-sample synthetic batch with documented subtype and calibration boundaries.</p>
-      <div class="btn-row">
-        <a class="btn" href="https://coderplayer66.github.io/industrial-vision-qc/" target="_blank">Project Site</a>
-        <a class="btn" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank">GitHub Source</a>
-      </div>
-    </section>
-  </main>
+          <div class="comp-card" id="vision-qc">
+            <div class="comp-kicker">Computer Vision · OpenCV + Streamlit</div>
+            <h3>Industrial Vision QC</h3>
+            <p>Rule-based manufacturing inspection pipeline with <code>RETR_CCOMP</code> contour &amp; inner-hole masking, <code>10.0 px/mm</code> measurement, black spot/scratch/edge-chip detection, 24/24 synthetic accuracy, and 6/6 unit tests.</p>
+            <div class="btn-row">
+              <a class="btn" href="https://coderplayer66.github.io/industrial-vision-qc/">Project Site</a>
+              <a class="btn-ghost" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank">GitHub</a>
+            </div>
+          </div>
+
+          <div class="comp-card" id="ticket-agent">
+            <div class="comp-kicker">Workflow Agent · FastAPI + Redis + YAML Policy</div>
+            <h3>Ticket Agent</h3>
+            <p>Policy-gated support triage agent with rule + LLM extraction, pre-LLM PII redaction, bilingual reply guardrails, SQLite persistence, arq/Redis worker queue, and full CI eval gate.</p>
+            <div class="btn-row">
+              <a class="btn" href="https://github.com/Coderplayer66/ticket-agent" target="_blank">GitHub Repo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer><a href="https://github.com/Coderplayer66/hk-web3-portfolio" target="_blank">GitHub Source</a> · <a href="https://coderplayer66.github.io/due-diligence-agent/">Due Diligence Agent</a> · <a href="https://coderplayer66.github.io/industrial-vision-qc/">Industrial Vision QC</a> · <a href="https://github.com/Coderplayer66/ticket-agent" target="_blank">Ticket Agent</a></footer>
+  </div>
 </body>
 </html>
