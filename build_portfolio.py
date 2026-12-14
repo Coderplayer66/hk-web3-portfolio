@@ -42,8 +42,8 @@ SHARED_CSS = """/* Restrained editorial card design system — Web3 / FinTech Da
   --surface: #ffffff;
   --subtle: #f1f5f9;
   --ink: #0f172a;
-  --muted: #475569;
-  --faint: #64748b;
+  --muted: #334155;
+  --faint: #475569;
   --accent: #0369a1;
   --accent-dark: #0c4a6e;
   --accent-soft: #e0f2fe;
@@ -52,7 +52,7 @@ SHARED_CSS = """/* Restrained editorial card design system — Web3 / FinTech Da
   --amber-bg: #fffbeb;
   --amber-border: #d97706;
   --amber-ink: #78350f;
-  --pos: #15803d;
+  --pos: #166534;
   --neg: #b91c1c;
 }
 * { box-sizing: border-box; }
@@ -554,7 +554,10 @@ def build_f1_page(summary: dict) -> str:
       <div class="nav-links">
         <a class="nav-link" href="../index.html">Portfolio</a>
         <a class="nav-link active" href="funding-basis.html">F1 Funding &amp; Basis</a>
-        <a class="nav-link" href="../index.html#flagships">All Flagships</a>
+        <a class="nav-link" href="hk-rwa-onchain.html">F2 HK RWA</a>
+        <a class="nav-link" href="ofac-compliance.html">F3 OFAC Screening</a>
+        <a class="nav-link" href="industrial-vision-qc.html">F4 Vision QC</a>
+        <a class="nav-link" href="../index.html#index">Index</a>
         <a class="nav-link" href="{code_url}" target="_blank" rel="noopener">View Code</a>
       </div>
     </div>
@@ -755,12 +758,16 @@ python3 -m unittest discover -s tests -v                        # verifies 5/5 a
 """
 
 
-def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
+def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summary: dict) -> str:
     q_meta = quant_summary["metadata"]
     q_oos = quant_summary["base_oos"]
     btc_oos = quant_summary["btc_oos"]
     rwa_tvl_b = rwa_kpis["total_tracked_tvl_usd"] / 1e9
     rwa_date = rwa_kpis["generated_at_utc"][:10]
+    hkdap_row = next(r for r in rwa_rpc["contracts"] if r["erc20_symbol"] == "HKDAP")
+    hkdap_m = hkdap_row["total_supply_tokens"] / 1e6
+    rpc_date = rwa_rpc["probed_at_utc"][:10]
+    fn_rate = ofac_summary["overall_csv_truncation_fn_rate_pct"]
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -811,20 +818,20 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
           <div class="kpi-lbl">8h Funding Settlements</div>
           <div class="kpi-meta">Binance Vision · {q_meta['date_start']} to {q_meta['date_end']}</div>
         </a>
-        <a class="kpi-card" href="{REPO_WEB3}/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">
+        <a class="kpi-card" href="projects/hk-rwa-onchain.html#results">
           <div class="kpi-val">${rwa_tvl_b:.2f}B</div>
           <div class="kpi-lbl">Tracked RWA Protocol TVL</div>
-          <div class="kpi-meta">DefiLlama exact-slug ETL (6 protocols) · {rwa_date}</div>
+          <div class="kpi-meta">DefiLlama + 6 ETH RPC contracts · {rwa_date}</div>
         </a>
-        <a class="kpi-card" href="{REPO_WEB3}/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">
-          <div class="kpi-val">67 / 67</div>
-          <div class="kpi-lbl">Multi-Chain Crypto Checks</div>
-          <div class="kpi-meta">OFAC SDN XML + HKDAP · as of 2026-12-02</div>
+        <a class="kpi-card" href="projects/ofac-compliance.html#results">
+          <div class="kpi-val">{fn_rate:.1f}% FN Caught</div>
+          <div class="kpi-lbl">OFAC CSV Truncation Audit</div>
+          <div class="kpi-meta">67/67 multi-chain checks · 2026-12-02</div>
         </a>
-        <a class="kpi-card" href="{SITE_VISION}#benchmark" target="_blank" rel="noopener">
+        <a class="kpi-card" href="projects/industrial-vision-qc.html#results">
           <div class="kpi-val">90.2% F1</div>
           <div class="kpi-lbl">Real Casting Vision AOI</div>
-          <div class="kpi-meta">800 unseen castings · 12.4 ms CPU</div>
+          <div class="kpi-meta">800 unseen castings · ~10–12 ms CPU</div>
         </a>
       </div>
     </header>
@@ -871,11 +878,11 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
             </div>
             <h3>Hong Kong RWA &amp; On-Chain Supply Tracker</h3>
             <p><strong>Question:</strong> How can tokenized credit, Treasury wrappers, and HKMA-licensed stablecoins be reconciled transparently across API and RPC layers?</p>
-            <p><strong>Method:</strong> Built an exact-slug DefiLlama ETL, Ethereum JSON-RPC contract probe (HKDAP <code>FRS01</code>), 4 Trino DuneSQL templates, and a 3-layer supply audit framework.</p>
+            <p><strong>Method:</strong> Built an exact-slug DefiLlama ETL, live Ethereum JSON-RPC probe across 6 contracts (incl. HKDAP <code>FRS01</code>), 4 Trino DuneSQL queries, and 3-layer supply rules.</p>
             <div class="metric-row">
-              <div class="mitem"><div class="mv">${rwa_tvl_b:.2f}B</div><div class="ml">Live TVL, 6 protocols ({rwa_date})</div></div>
-              <div class="mitem"><div class="mv">68.10M HKDAP</div><div class="ml">RPC totalSupply (Block #26,554,484)</div></div>
-              <div class="mitem"><div class="mv">4/4 Tests</div><div class="ml">ETL &amp; schema validation passing</div></div>
+              <div class="mitem"><div class="mv">${rwa_tvl_b:.2f}B · 4,407</div><div class="ml">TVL &amp; HHI, 6 protocols ({rwa_date})</div></div>
+              <div class="mitem"><div class="mv">{hkdap_m:.2f}M HKDAP</div><div class="ml">Live ETH RPC supply ({rpc_date})</div></div>
+              <div class="mitem"><div class="mv">6 / 6 Tests</div><div class="ml">Mint/Burn, dEaD &amp; ABI checks</div></div>
             </div>
             <div class="stack-row">
               <span class="pill">Python ETL</span>
@@ -884,34 +891,34 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
               <span class="pill">DefiLlama API</span>
             </div>
             <div class="fcard-actions">
-              <a class="btn btn-primary" href="{REPO_WEB3}/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Code &amp; SQL</a>
-              <a class="btn btn-secondary" href="{REPO_WEB3}/blob/main/rwa-tokenomics/01_hk_rwa_dune_tracker/data/rwa_protocol_summary.csv" target="_blank" rel="noopener">Inspect Data CSV</a>
+              <a class="btn btn-primary" href="projects/hk-rwa-onchain.html">Read Research Page</a>
+              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Code &amp; SQL</a>
             </div>
           </article>
 
           <!-- F3 -->
           <article class="fcard" id="flagship-f3">
             <div class="fcard-top">
-              <span class="fcard-id">F3 · COMPLIANCE &amp; FORENSICS</span>
+              <span class="fcard-id">F3 · COMPLIANCE &amp; SANCTIONS DATA</span>
               <span class="fcard-scope">Personal Project</span>
             </div>
-            <h3>OFAC SDN Screening &amp; Hong Kong Compliance Audit</h3>
-            <p><strong>Question:</strong> Where do standard sanctions CSV feeds drop sanctioned crypto addresses, and what address attribution boundaries hold under HK regulation?</p>
-            <p><strong>Method:</strong> Audited official Treasury <code>sdn.csv</code> 1,000-character truncation against full <code>sdn.xml</code>, built a zero-dependency Keccak-256 / Base58Check validator, and mapped HK SFC VATPs.</p>
+            <h3>OFAC SDN Screening &amp; Multi-Chain Compliance Audit</h3>
+            <p><strong>Question:</strong> How many sanctioned crypto addresses are silently dropped by OFAC's 1,000-character CSV feed, and how do canonical/fuzzy matchers perform?</p>
+            <p><strong>Method:</strong> Audited <code>sdn.csv</code> truncation vs. <code>sdn.xml</code> (19,630 records), built a zero-dependency Keccak-256 / Base58Check screener, and swept 5 fuzzy name thresholds.</p>
             <div class="metric-row">
-              <div class="mitem"><div class="mv">67 / 67</div><div class="ml">ETH/BTC/TRX/USDT checks (2026-12-02)</div></div>
-              <div class="mitem"><div class="mv">19,630 XML</div><div class="ml">OFAC SDN records vs 1,000-char CSV</div></div>
-              <div class="mitem"><div class="mv">13 VATP + 2 FRS</div><div class="ml">SFC &amp; HKMA registers verified</div></div>
+              <div class="mitem"><div class="mv">{fn_rate:.1f}% CSV FN</div><div class="ml">37/65 unique addrs dropped (2026-12-02)</div></div>
+              <div class="mitem"><div class="mv">100% / 0 FP</div><div class="ml">XML + canonical recall (100 queries)</div></div>
+              <div class="mitem"><div class="mv">67/67 · 7 Tests</div><div class="ml">ETH/BTC/TRX/USDT verified</div></div>
             </div>
             <div class="stack-row">
               <span class="pill">Python</span>
               <span class="pill">Keccak-256 / EIP-55</span>
               <span class="pill">Base58Check</span>
-              <span class="pill">OFAC XML / SFC</span>
+              <span class="pill">OFAC XML / Fuzzy Match</span>
             </div>
             <div class="fcard-actions">
-              <a class="btn btn-primary" href="{REPO_WEB3}/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">View Code &amp; Evidence</a>
-              <a class="btn btn-secondary" href="{REPO_WEB3}/blob/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/tools/address_check.py" target="_blank" rel="noopener">Validator Source</a>
+              <a class="btn btn-primary" href="projects/ofac-compliance.html">Read Research Page</a>
+              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/tools" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
 
@@ -922,12 +929,12 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
               <span class="fcard-scope">Personal Project</span>
             </div>
             <h3>Industrial Vision QC — Real Metal Casting AOI</h3>
-            <p><strong>Question:</strong> Can classical, explainable OpenCV metrology detect real factory blowholes and rim burrs on metal castings at line speed without neural weights?</p>
-            <p><strong>Method:</strong> Built dual-center parallax-corrected localization and polar rotational-median residual filtering evaluated out-of-sample on 800 unseen factory impeller photos.</p>
+            <p><strong>Question:</strong> Can explainable OpenCV polar metrology detect real factory blowholes and rim burrs on metal castings at line speed without neural weights?</p>
+            <p><strong>Method:</strong> Built dual-center parallax-corrected localization and polar rotational-median residual filtering evaluated out-of-sample across 5 configs on 800 unseen castings.</p>
             <div class="metric-row">
-              <div class="mitem"><div class="mv">86.9% / 90.2%</div><div class="ml">Unseen Acc / F1 (n = 800 castings)</div></div>
-              <div class="mitem"><div class="mv">12.4 ms / img</div><div class="ml">~80 FPS CPU · Zero neural nets</div></div>
-              <div class="mitem"><div class="mv">7 / 7 Tests</div><div class="ml">Real casting fixtures + Streamlit UI</div></div>
+              <div class="mitem"><div class="mv">86.9% / 90.2%</div><div class="ml">Unseen Acc / F1 (n = 800, 2026-12-14)</div></div>
+              <div class="mitem"><div class="mv">~10–12 ms</div><div class="ml">~80–95 FPS CPU · +13.4 pp rim lift</div></div>
+              <div class="mitem"><div class="mv">5 Configs · 7/7</div><div class="ml">Sensitivity grid &amp; unit tests</div></div>
             </div>
             <div class="stack-row">
               <span class="pill">Python</span>
@@ -936,7 +943,8 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
               <span class="pill">Streamlit</span>
             </div>
             <div class="fcard-actions">
-              <a class="btn btn-primary" href="{SITE_VISION}" target="_blank" rel="noopener">Live Project Showcase</a>
+              <a class="btn btn-primary" href="projects/industrial-vision-qc.html">Read Research Page</a>
+              <a class="btn btn-secondary" href="{SITE_VISION}" target="_blank" rel="noopener">Live Showcase</a>
               <a class="btn btn-secondary" href="{REPO_VISION}" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
@@ -970,6 +978,7 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
               </div>
             </div>
             <div class="index-links">
+              <a class="btn btn-primary" href="projects/tokensim-unlock.html">Read Page</a>
               <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/rwa-tokenomics/03_tokensim_arbitrum" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
@@ -981,12 +990,13 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
               <p><strong>Method:</strong> Compiled 13 SFC-licensed VATPs, 2 HKMA stablecoin licensees, and 14 regulatory milestones with primary source URLs and schema dictionaries (as of 2026-12-02).</p>
               <div class="index-meta">
                 <span class="pill">Regulatory Data</span>
-                <span class="pill">CSV / Primary Registers</span>
+                <span class="pill">25 CSV Tables / Registers</span>
                 <span class="pill">Personal Project</span>
               </div>
             </div>
             <div class="index-links">
-              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View Data &amp; Code</a>
+              <a class="btn btn-primary" href="projects/hk-regulatory-register.html">Read Register</a>
+              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View CSVs</a>
             </div>
           </article>
 
@@ -1002,8 +1012,8 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
               </div>
             </div>
             <div class="index-links">
-              <a class="btn btn-primary" href="{HF_DD}" target="_blank" rel="noopener">Live Space</a>
-              <a class="btn btn-secondary" href="{SITE_DD}" target="_blank" rel="noopener">Project Page</a>
+              <a class="btn btn-primary" href="projects/due-diligence-agent.html">Read Page</a>
+              <a class="btn btn-secondary" href="{HF_DD}" target="_blank" rel="noopener">Live Space</a>
               <a class="btn btn-secondary" href="{REPO_DD}" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
@@ -1038,7 +1048,7 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
       <section class="section-block" id="contact">
         <div class="sec-head">
           <h2>Contact</h2>
-          <span class="sec-sub">Open to Web3 &amp; FinTech Data Analyst, Quantitative Research, and Technical roles in Hong Kong</span>
+          <span class="sec-sub">Direct channels for data engineering, quantitative research, and technical inquiries</span>
         </div>
         <div class="contact-box">
           <div>
@@ -1075,25 +1085,51 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
 
 
 def main() -> None:
+    from portfolio_pages_extra import (
+        build_dd_agent_page,
+        build_f2_page,
+        build_f3_page,
+        build_f4_page,
+        build_reg_register_page,
+        build_tokensim_page,
+    )
+
     DOCS.mkdir(parents=True, exist_ok=True)
     PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Remove legacy PDFs from docs/assets/ (all content migrated to web pages)
-    for old_pdf in ASSETS_DIR.glob("*.pdf"):
+    # Remove any legacy PDFs from docs/ (all content migrated to native HTML pages)
+    for old_pdf in DOCS.rglob("*.pdf"):
         old_pdf.unlink()
 
     quant_summary = json.loads((QUANT_OUT / "analysis_summary.json").read_text(encoding="utf-8"))
     rwa_kpis = json.loads((RWA_DATA / "rwa_kpis.json").read_text(encoding="utf-8"))
+    rwa_rpc = json.loads((RWA_DATA / "onchain_erc20_supply.json").read_text(encoding="utf-8"))
+    ofac_summary = json.loads(
+        (ROOT / "hk-regulatory-research" / "03_公开来源钱包标签与证据包" / "outputs" / "screening_summary.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+    pages = {
+        DOCS / "index.html": build_homepage(quant_summary, rwa_kpis, rwa_rpc, ofac_summary),
+        PROJECTS_DIR / "funding-basis.html": build_f1_page(quant_summary),
+        PROJECTS_DIR / "hk-rwa-onchain.html": build_f2_page(),
+        PROJECTS_DIR / "ofac-compliance.html": build_f3_page(),
+        PROJECTS_DIR / "industrial-vision-qc.html": build_f4_page(),
+        PROJECTS_DIR / "tokensim-unlock.html": build_tokensim_page(),
+        PROJECTS_DIR / "hk-regulatory-register.html": build_reg_register_page(),
+        PROJECTS_DIR / "due-diligence-agent.html": build_dd_agent_page(),
+    }
 
     (ASSETS_DIR / "style.css").write_text(SHARED_CSS, encoding="utf-8")
-    (DOCS / "index.html").write_text(build_homepage(quant_summary, rwa_kpis), encoding="utf-8")
-    (PROJECTS_DIR / "funding-basis.html").write_text(build_f1_page(quant_summary), encoding="utf-8")
+    for path, content in pages.items():
+        path.write_text(content, encoding="utf-8")
 
-    print("Built portfolio site:")
+    print("Built complete portfolio site:")
     print(" ", ASSETS_DIR / "style.css")
-    print(" ", DOCS / "index.html")
-    print(" ", PROJECTS_DIR / "funding-basis.html")
+    for path in pages:
+        print(" ", path)
 
 
 if __name__ == "__main__":

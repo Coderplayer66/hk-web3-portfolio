@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenSim — ARB vs. ONDO Unlock Event Study &amp; Supply Simulator | Zhikang Xu</title>
+  <meta name="description" content="Empirical 43-window ETH-adjusted ARB token unlock event study paired with a 48-month, 500-path Monte Carlo vesting overhang simulator comparing ARB linear vesting against ONDO step cliffs." />
+  <meta property="og:title" content="TokenSim — ARB vs. ONDO Unlock Event Study &amp; Supply Simulator — Zhikang Xu" />
+  <meta property="og:description" content="Empirical 43-window ETH-adjusted ARB token unlock event study paired with a 48-month, 500-path Monte Carlo vesting overhang simulator comparing ARB linear vesting against ONDO step cliffs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/tokensim-unlock.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Portfolio</a><a class="nav-link" href="funding-basis.html">F1 Funding &amp; Basis</a><a class="nav-link" href="hk-rwa-onchain.html">F2 HK RWA</a><a class="nav-link" href="ofac-compliance.html">F3 OFAC Screening</a><a class="nav-link" href="industrial-vision-qc.html">F4 Vision QC</a><a class="nav-link" href="../index.html#index">Index</a><a class="nav-link" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/03_tokensim_arbitrum" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Project Index · Quantitative Tokenomics · Personal Project</div>
+      <h1>TokenSim — ARB vs. ONDO Unlock Event Study &amp; Supply Model</h1>
+      <p class="lead">Testing whether scheduled token unlocks cause post-unlock negative excess returns across 43 realized ARB events, paired with a 500-path Monte Carlo overhang model comparing linear vs. annual step-cliff vesting.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/03_tokensim_arbitrum" target="_blank" rel="noopener">View Source Code</a><a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/03_tokensim_arbitrum/data" target="_blank" rel="noopener">Inspect Event-Study CSVs</a><a class="btn btn-secondary" href="../index.html#index">Back to Index</a>
+      </div>
+      <div class="kpi-strip">
+        
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">43 Unlocks</div>
+          <div class="kpi-lbl">Real ARB Event Windows</div>
+          <div class="kpi-meta">ETH-adjusted excess -0.64%</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">r = -0.0797</div>
+          <div class="kpi-lbl">Overhang vs Excess Return</div>
+          <div class="kpi-meta">Weak linear effect (pre-hedged)</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">104.4%</div>
+          <div class="kpi-lbl">Month-12 Cliff Overhang</div>
+          <div class="kpi-meta">1.14B ARB (71.98% weighted)</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">4 Scenarios / 5 Tests</div>
+          <div class="kpi-lbl">500-Path Monte Carlo</div>
+          <div class="kpi-meta">ARB vs ONDO comparison</div>
+        </a>
+      </div>
+    </header>
+    <main>
+
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Research question:</strong> Do scheduled cliff and linear token unlocks systematically depress post-unlock excess returns relative to ETH, and how differently do linear post-cliff schedules (Arbitrum <code>ARB</code>) behave versus discrete annual step-cliffs (Ondo <code>ONDO</code>) under stress liquidity regimes?</p>
+        <p><strong>Why it matters:</strong> Low-float, high-FDV token launches dominate crypto market structure. Treasury teams, market makers, and tokenomics researchers need empirical event-study evidence — separated clearly from parametric supply simulations — to size hedging windows around major cliffs.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <div class="callout"><strong>Research disclaimer:</strong> Combines an empirical historical event study (43 realized ARB unlock dates adjusted against ETH) with a parametric Monte Carlo supply-absorption model. Parametric price fan charts illustrate structural supply sensitivity, not price forecasts.</div>
+        <ul>
+          <li><strong>Honest empirical finding — scheduled unlocks are largely priced in ahead of settlement:</strong> Across <strong>43 realized ARB unlock windows</strong>, average raw 7-day forward return was <strong>-3.01%</strong> (average window MaxDD <strong>-12.37%</strong>), but after subtracting contemporaneous ETH beta, average 7-day excess return shrank to <strong>-0.64%</strong>, and linear correlation between overhang size and ETH-adjusted return was near zero (<strong>r = -0.0797</strong>). Publicly known unlock calendars are pre-hedged via perpetual shorts days to weeks before the cliff date.</li>
+          <li><strong>Structural overhang contrast (ARB vs. ONDO):</strong> ARB's March 2024 Month-12 cliff released <strong>1.142B ARB</strong> (<strong>104.41%</strong> raw float overhang / <strong>71.98%</strong> propensity-weighted overhang) followed by <strong>92.65M ARB/month</strong> steady linear dilution (~2–4% monthly overhang). By contrast, ONDO's annual step-cliff architecture concentrates dilution into four discrete spikes (<strong>209.75%</strong> raw / <strong>110.46%</strong> weighted at Month 12; <strong>82.50%</strong> raw at Month 24).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Definitions</h2>
+        <ul>
+          <li><strong>Historical market series:</strong> Daily ARB and ETH USD close prices (March 2023 TGE through late 2026, <code>n = 43</code> monthly unlock evaluation dates archived in <code>data/arb_historical_event_study.csv</code>).</li>
+          <li><strong>Vesting schedule parameters:</strong> Official Arbitrum Foundation &amp; Ondo token allocation disclosures (10.0B max supply each; ARB 12.75% TGE float, 12-month cliff + 36-month monthly linear vesting for Team [26.94%] and Investors [17.53%]; ONDO 14.20% TGE float with annual step releases at M12, M24, M36, M48).</li>
+          <li><strong>Key metric definitions:</strong>
+            <ul>
+              <li><code>Raw Overhang (%)</code>: <code>Newly_Unlocked_Tokens_t / Prior_Liquid_Float_(t-1) &times; 100</code>.</li>
+              <li><code>Weighted Sell Overhang (%)</code>: Applies cohort sell-propensity weights (Early Investors &gt; Team/Advisors &gt; Ecosystem DAO Treasury) net of staking/lockup sinks.</li>
+              <li><code>7d Excess Return vs. ETH</code>: <code>Return_ARB[t, t+7] - Return_ETH[t, t+7]</code>, isolating idiosyncratic unlock pressure from L1/L2 market beta.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology</h2>
+        <ul>
+          <li><strong>Two-track separation (Empirical vs. Parametric):</strong> Explicitly separates historical event-study regressions on realized CoinGecko market data (<code>LIVE_MARKET_ETH_ADJUSTED</code>) from the 48-month, 500-path geometric Brownian + order-book depth impact simulator (<code>tokensim/model.py</code>).</li>
+          <li><strong>Four macro liquidity regimes (<code>tokensim/scenarios.py</code>):</strong> Evaluates identical vesting schedules under <em>Base Case</em>, <em>Bull Market</em> (high L2 fee burn/staking sink &amp; deep order books), <em>Bear / Risk-Off</em> (thin depth &amp; elevated investor sell propensity), and <em>Black Swan</em> liquidity shock.</li>
+          <li><strong>Rejected alternatives:</strong> Rejected constant-percentage price-impact multipliers that ignore time-varying liquid float; rejected reporting raw unadjusted token returns as "unlock impact" without stripping out ETH market beta.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        <svg viewBox="0 0 820 136" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TokenSim Unlock Event Study &amp; Monte Carlo Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="134" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="18" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="86" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">1. INGESTION</text>
+  <text x="86" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">ARB/ETH + Schedules</text>
+  <text x="86" y="83" text-anchor="middle" fill="#334155" font-size="9">CoinGecko historical</text>
+  <text x="86" y="98" text-anchor="middle" fill="#475569" font-size="8.5">48m vesting tranches</text>
+  <rect x="180" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="248" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">2. COHORT MODEL</text>
+  <text x="248" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Sell-Propensity Weights</text>
+  <text x="248" y="83" text-anchor="middle" fill="#334155" font-size="9">Investor vs DAO vs Team</text>
+  <text x="248" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Staking sink dynamics</text>
+  <rect x="342" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="410" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">3. SIMULATION</text>
+  <text x="410" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Event Study + 500 MC</text>
+  <text x="410" y="83" text-anchor="middle" fill="#334155" font-size="9">43 unlock windows</text>
+  <text x="410" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Order-book absorption</text>
+  <rect x="504" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="572" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">4. VALIDATION</text>
+  <text x="572" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">4 Macro Scenarios</text>
+  <text x="572" y="83" text-anchor="middle" fill="#334155" font-size="9">Supply conservation</text>
+  <text x="572" y="98" text-anchor="middle" fill="#475569" font-size="8.5">5/5 unit tests passing</text>
+  <rect x="666" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="734" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">5. PRESENTATION</text>
+  <text x="734" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Charts + Streamlit</text>
+  <text x="734" y="83" text-anchor="middle" fill="#334155" font-size="9">Fan &amp; overhang PNGs</text>
+  <text x="734" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Static research page</text>
+  <line x1="154" y1="68" x2="178" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="316" y1="68" x2="340" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="478" y1="68" x2="502" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="68" x2="664" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results</h2>
+
+        <h3>6.1 ARB 48-Month Monte Carlo Supply-Absorption Fan Chart</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Under the Base Case (500 paths), the Month-12 cliff creates a visible step-down in the deterministic drift baseline and widens the P10–P90 dispersion band ($0.285 to $2.971 terminal range; 64.0% of paths finish below the $1.25 TGE reference price).</div>
+        <figure>
+          <img src="../assets/arb_monte_carlo_fan.png" alt="500-path Monte Carlo simulated ARB price absorption fan chart from 2023 to 2027 showing Month-12 cliff step-down and P10 to P90 bands" loading="lazy" />
+          <figcaption>Source: run_simulation.py (500 Monte Carlo paths, 48-month horizon, Base Case balanced adoption parameters).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ARB Scenario (500 Paths Each)</th><th class="num">Terminal Float</th><th class="num">M12 Raw Overhang</th><th class="num">Terminal P10</th><th class="num">Terminal Median</th><th class="num">Terminal P90</th><th class="num">Prob(&lt; TGE $1.25)</th></tr>
+            </thead>
+            <tbody><tr><td><strong>Base Case (Balanced Adoption)</strong></td><td class='num'>7.18B</td><td class='num'>104.41%</td><td class='num'>$0.285</td><td class='num'><strong>$0.894</strong></td><td class='num'>$2.971</td><td class='num'>64.0%</td></tr><tr><td><strong>Bull Market (High Fee Demand &amp; Staking)</strong></td><td class='num'>7.32B</td><td class='num'>139.56%</td><td class='num'>$0.773</td><td class='num'><strong>$3.364</strong></td><td class='num'>$15.752</td><td class='num'>20.6%</td></tr><tr><td><strong>Bear / Risk-Off (Low Absorption &amp; Heavy Unlocks)</strong></td><td class='num'>7.60B</td><td class='num'>79.39%</td><td class='num'>$0.025</td><td class='num'><strong>$0.125</strong></td><td class='num'>$0.695</td><td class='num'>97.0%</td></tr><tr><td><strong>Black Swan (Liquidity Shock + Cliff Overhang)</strong></td><td class='num'>7.88B</td><td class='num'>70.26%</td><td class='num'>$0.010</td><td class='num'><strong>$0.020</strong></td><td class='num'>$0.187</td><td class='num'>98.8%</td></tr></tbody>
+          </table>
+        </div>
+
+        <h3>6.2 Vesting Architecture Comparison: ARB (Linear) vs. ONDO (Annual Step Cliffs)</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> ARB concentrates acute overhang into a single Month-12 event (72.0% weighted) followed by low ~2–4% monthly linear releases, whereas ONDO repeats discrete 19–110% weighted overhang shocks every 12 months through Month 48.</div>
+        <figure>
+          <img src="../assets/arb_vs_ondo_overhang.png" alt="Line chart comparing weighted sell overhang percentage over 48 months post-TGE for ARB linear vesting versus ONDO annual step tranches" loading="lazy" />
+          <figcaption>Source: arb_vs_ondo_comparison.csv generated by run_simulation.py (48 months post-TGE).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Token</th><th>TGE Date</th><th class="num">TGE Float</th><th class="num">M12 Raw Overhang</th><th class="num">M24 Raw Overhang</th><th class="num">Peak Weighted Overhang</th><th class="num">M48 Float</th><th class="num">Base Median vs TGE</th></tr>
+            </thead>
+            <tbody><tr><td><strong>ARB</strong></td><td>2023-03-23</td><td class='num'>12.75%</td><td class='num'>104.41%</td><td class='num'>4.41%</td><td class='num'>71.98%</td><td class='num'>71.78%</td><td class='num neg'>-28.5%</td></tr><tr><td><strong>ONDO</strong></td><td>2024-01-18</td><td class='num'>14.20%</td><td class='num'>209.75%</td><td class='num'>82.50%</td><td class='num'>110.46%</td><td class='num'>97.50%</td><td class='num neg'>-30.2%</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation, Sensitivity &amp; Test Coverage</h2>
+        <ul>
+          <li><strong>4-Scenario stress grid:</strong> Reports full P10 / P50 / P90 distributions across <em>Base</em>, <em>Bull</em>, <em>Bear</em>, and <em>Black Swan</em> assumptions (Table 6.1) rather than cherry-picking a single trajectory.</li>
+          <li><strong>Automated unit tests (<code>tests/test_tokensim.py</code> — 5/5 passing):</strong> Verifies strict 10.0B supply cap conservation across all 48 months, exact Month-12 cliff jump math, monotonic sell-pressure price impact, deterministic RNG seed reproducibility, and event-study excess-return calculation.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Pre-unlock derivatives front-running:</strong> Measuring spot returns on `[t, t+7]` after the unlock date misses anticipation drawdowns occurring `[t-30, t-1]` via OTC forwards and perpetual funding compression.</li>
+          <li><strong>Unobservable OTC &amp; market-maker loans:</strong> Cohort sell-propensity weights are calibrated priors; actual VC distribution schedules often route through private OTC blocks or structured call-option market-making agreements that dampen immediate spot book impact.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Tested on Python 3.12 with <code>numpy&gt;=1.26</code>, <code>pandas&gt;=2.2</code>, <code>matplotlib&gt;=3.9</code>, and optional <code>streamlit&gt;=1.38</code>.</p>
+<pre><code>cd rwa-tokenomics/03_tokensim_arbitrum
+python3 run_simulation.py                             # runs 43-window event study + 500-path MC &amp; exports CSVs/PNGs
+python3 -m unittest discover -s tests -v              # runs 5/5 supply-conservation &amp; simulation unit tests
+streamlit run app.py                                  # optional: interactive cohort propensity &amp; cliff simulator</code></pre>
+        <p>Expected output: JSON summary (<code>event_count: 43, cliff_month12_raw_overhang_pct: 104.41</code>), 6 CSV tables in <code>data/</code>, 4 PNG charts in <code>charts/</code>, and <code>Ran 5 tests ... OK</code>.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Source Code &amp; Deliverables</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/03_tokensim_arbitrum" target="_blank" rel="noopener">View TokenSim Source</a>
+          <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/03_tokensim_arbitrum/data" target="_blank" rel="noopener">Download Event-Study &amp; Scenario CSVs</a>
+          <a class="btn btn-secondary" href="../index.html#index">Return to Project Index</a>
+        </div>
+      </section>
+
+    </main>
+    <footer>
+      Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

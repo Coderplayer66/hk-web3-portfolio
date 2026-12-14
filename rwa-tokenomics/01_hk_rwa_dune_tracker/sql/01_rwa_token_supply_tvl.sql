@@ -5,7 +5,7 @@
 --   Tracks daily net mint/burn volume, cumulative circulating supply, and
 --   estimated USD value for institutional RWA tokens & HKMA-licensed FRS01
 --   stablecoin on Ethereum Mainnet:
---     - Ondo OUSG (Short-Term US Treasuries): 0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa
+--     - Ondo OUSG (Short-Term US Treasuries): 0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92
 --     - Ondo USDY (US Dollar Yield - Accumulating): 0x96F6eF951840721AdBF46Ac996b59E0235CB985C
 --     - Ondo rUSDY (US Dollar Yield - Rebasing): 0xaf37c1167910ebC994e266949387d2c7C326b879
 --     - Centrifuge CFG (Ecosystem / Governance): 0xcccCCCcCCC33D538DBC2EE4fEab0a7A1FF4e8A94
@@ -18,7 +18,7 @@ WITH rwa_tokens_base AS (
     SELECT contract_address, symbol, fallback_decimals, category, fallback_usd_price
     FROM (
         VALUES
-            (0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa, 'OUSG',  18, 'Tokenized Treasury',           105.0),
+            (0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92, 'OUSG',  18, 'Tokenized Treasury',           105.0),
             (0x96F6eF951840721AdBF46Ac996b59E0235CB985C, 'USDY',  18, 'Tokenized Treasury',             1.05),
             (0xaf37c1167910ebC994e266949387d2c7C326b879, 'rUSDY', 18, 'Tokenized Treasury',             1.00),
             (0xcccCCCcCCC33D538DBC2EE4fEab0a7A1FF4e8A94, 'CFG',   18, 'Private Credit / RWA Infra',     0.40),

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F4: Industrial Vision QC — Real Metal Casting AOI | Zhikang Xu</title>
+  <meta name="description" content="Explainable OpenCV polar rotational-median defect detection benchmarked on 800 unseen real submersible pump impeller castings (90.21% F1, 86.88% Accuracy, ~10-12 ms CPU latency, 5-config sensitivity &amp; rim ablation)." />
+  <meta property="og:title" content="F4: Industrial Vision QC — Real Metal Casting AOI — Zhikang Xu" />
+  <meta property="og:description" content="Explainable OpenCV polar rotational-median defect detection benchmarked on 800 unseen real submersible pump impeller castings (90.21% F1, 86.88% Accuracy, ~10-12 ms CPU latency, 5-config sensitivity &amp; rim ablation)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/industrial-vision-qc.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Portfolio</a><a class="nav-link" href="funding-basis.html">F1 Funding &amp; Basis</a><a class="nav-link" href="hk-rwa-onchain.html">F2 HK RWA</a><a class="nav-link" href="ofac-compliance.html">F3 OFAC Screening</a><a class="nav-link active" href="industrial-vision-qc.html">F4 Vision QC</a><a class="nav-link" href="../index.html#index">Index</a><a class="nav-link" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Flagship F4 · Computer Vision &amp; Industrial AOI · Personal Project</div>
+      <h1>Industrial Vision QC — Real Metal Casting AOI</h1>
+      <p class="lead">Dual-center parallax-corrected localization and polar rotational-median filtering for real machined metal pump impellers — benchmarked out-of-sample on 800 unseen factory castings at ~10–12 ms per frame on CPU.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://coderplayer66.github.io/industrial-vision-qc/" target="_blank" rel="noopener">Open Interactive Showcase</a><a class="btn btn-secondary" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">View Source Repository</a><a class="btn btn-secondary" href="../index.html">Back to Portfolio</a>
+      </div>
+      <div class="kpi-strip">
+        
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">90.21% F1</div>
+          <div class="kpi-lbl">800 Unseen Real Castings</div>
+          <div class="kpi-meta">Acc 86.88% · Prec 89.30% · Rec 91.15%</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">+13.37 pp</div>
+          <div class="kpi-lbl">Rim-Detector Recall Lift</div>
+          <div class="kpi-meta">77.78% &rarr; 91.15% (+71 defects)</div>
+        </a>
+        <a class="kpi-card" href="#methodology">
+          <div class="kpi-val">~10–12 ms</div>
+          <div class="kpi-lbl">CPU Latency per 512&times;512</div>
+          <div class="kpi-meta">~80–95 FPS · Zero GPU / neural weights</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">5 Configs / 7 Tests</div>
+          <div class="kpi-lbl">Sensitivity &amp; Unit Suite</div>
+          <div class="kpi-meta">60 real JPEGs committed in Git</div>
+        </a>
+      </div>
+    </header>
+    <main>
+
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Engineering question:</strong> Can a purely geometric, rule-based OpenCV pipeline reliably localize surface blowholes, inner-lip cavities, and outer-rim casting flash on real machined metal pump impellers — separating true casting defects from concentric lathe-turning marks at &gt;80 FPS on a single CPU core without labeled deep-learning training sets?</p>
+        <p><strong>Why it matters:</strong> On early production runs or high-mix foundry lines, thousands of labeled defect images are rarely available on day one, and quality engineers require deterministic, physically interpretable reject criteria (millimeter tolerances, contrast residuals, and defect pixel areas) rather than opaque black-box scores.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <ul>
+          <li><strong>Out-of-sample benchmark on 800 unseen factory castings (benchmark run 2026-12-14):</strong> Evaluated strictly on the held-out split (<code>269 ok_front</code> + <code>531 def_front</code>) of the Pilot Technocast submersible pump impeller dataset, the balanced production configuration (<code>C2</code>) achieved <strong>86.88% Accuracy</strong>, <strong>89.30% Precision</strong>, <strong>91.15% Recall</strong>, and <strong>90.21% F1</strong> (<code>TP=484, TN=211, FP=58, FN=47</code>) at <strong>~10.2–12.4 ms per 512&times;512 image</strong> on CPU.</li>
+          <li><strong>Why polar rotational-median filtering works:</strong> Unwrapping circular castings into polar coordinates (<code>&theta; &times; r</code>) turns circular lathe grooves and radial lighting falloff into vertical columns that an outlier-clipped angular filter subtracts cleanly, exposing localized blowholes and rim burrs.</li>
+          <li><strong>Honest trade-off &amp; ablation finding:</strong> Disabling the outer-rim burr detector (<code>A1</code> ablation) boosts precision to <strong>97.18%</strong> (cutting false positives from 58 down to 12) but drops recall by <strong>13.37 percentage points</strong> (<code>91.15% &rarr; 77.78%</code>, missing 71 edge-flash/chip castings). Unlike a supervised CNN (which can exceed 98% accuracy on this fixed dataset once trained on hundreds of labeled samples), zero-training classical AOI trades ~21.6% false-alarm review on high-chatter finishes for immediate day-one explainability.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Definitions</h2>
+        <ul>
+          <li><strong>Primary dataset:</strong> <em>Casting Product Image Data for Quality Inspection</em> (Ravirajsinh Dabhi / Pilot Technocast, Kaggle CC0 / Open Data) — real top-down factory photographs (<code>512 &times; 512</code> grayscale/RGB JPEGs) of machined submersible pump impellers after sand-casting and face-turning (1,300 raw front-view images: 519 <code>ok_front</code>, 781 <code>def_front</code>).</li>
+          <li><strong>Strict development vs. held-out split:</strong> Parameters in <code>config/config.yaml</code> were tuned exclusively on the first 250 images per class (500 tuning images). All headline metrics and sensitivity tables are computed on the remaining <strong>800 unseen held-out castings</strong> (<code>269 ok_front</code> = 33.6%, <code>531 def_front</code> = 66.4%). Additionally, <strong>60 stride-sampled held-out JPEGs</strong> (30 <code>ok</code>, 30 <code>def</code>, 1.6 MB) are committed directly in <code>data/test/</code> with full attribution (<code>data/ATTRIBUTION.md</code>) for instant repository reproduction.</li>
+          <li><strong>Physical &amp; diagnostic definitions:</strong>
+            <ul>
+              <li><code>pixel_per_mm = 4.0</code>: Approximate fixture scale (~100 mm outer flange &asymp; 400 px), converting pixel radii into millimeter outer-flange and inner-cavity diameters.</li>
+              <li><code>pit_peak</code> / <code>lip_peak</code>: Maximum positive dark-cavity intensity residual (0–255 scale) above the circular angular background inside a &ge;4 px (flange) or &ge;5 px (inner step) connected contour.</li>
+              <li><code>rim_area_px</code> / <code>rim_roughness_px</code>: Total contour area of high-residual blobs and pixel count of high angular Sobel gradients (<code>|&part;I/&part;&theta;| &gt; 95</code>) along the outer machined rim.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology</h2>
+        <ul>
+          <li><strong>Dual-center parallax-corrected localization (<code>src/localization.py</code>):</strong> Because the recessed inner vane cavity sits physically lower than the raised machined flange, off-axis camera viewing creates a 2–8 px perspective offset between their centers. Fitting an ellipse to the inner cavity hull <code>(cx_in, cy_in)</code> and separately refining the outer machined rim <code>(cx_out, cy_out)</code> via 2-iteration first-harmonic polar gradient centering prevents inner-edge shadows from leaking into the flange mask.</li>
+          <li><strong>Two-pass outlier-clipped angular background (<code>src/defect_detection.py</code>):</strong> In polar space (<code>360&deg; &times; max_r</code>), a standard Gaussian mean smears bright/dark blowholes along <code>&theta;</code>. Clipping pixels deviating by <code>&gt;18</code> gray levels on pass 1 before smoothing with a <code>35&deg;</code> circularly wrapped kernel on pass 2 preserves sharp pit contrast while erasing 360&deg; concentric lathe rings.</li>
+          <li><strong>Rejected alternatives:</strong> (1) Rejected global Otsu / Canny contour thresholding in Cartesian space because circular machining grooves triggered hundreds of false contours per part; (2) rejected synthetic geometric test shapes (deleted <code>synthetic_data.py</code> entirely) because synthetic circles fail to test specular metal glare and 3D cavity parallax.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        <svg viewBox="0 0 820 136" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F4 Real Metal Casting Polar AOI Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="134" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="18" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="86" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">1. ACQUISITION</text>
+  <text x="86" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">512x512 Grayscale</text>
+  <text x="86" y="83" text-anchor="middle" fill="#334155" font-size="9">Pilot Technocast data</text>
+  <text x="86" y="98" text-anchor="middle" fill="#475569" font-size="8.5">CLAHE + Gaussian blur</text>
+  <rect x="180" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="248" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">2. LOCALIZATION</text>
+  <text x="248" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Dual-Center Fit</text>
+  <text x="248" y="83" text-anchor="middle" fill="#334155" font-size="9">Ellipse cavity center</text>
+  <text x="248" y="98" text-anchor="middle" fill="#475569" font-size="8.5">1st-harmonic outer rim</text>
+  <rect x="342" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="410" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">3. POLAR AOI</text>
+  <text x="410" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">360xR Unwrap</text>
+  <text x="410" y="83" text-anchor="middle" fill="#334155" font-size="9">Outlier-clipped bg</text>
+  <text x="410" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Pinhole + lip + rim</text>
+  <rect x="504" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="572" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">4. VALIDATION</text>
+  <text x="572" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">800 Held-Out Split</text>
+  <text x="572" y="83" text-anchor="middle" fill="#334155" font-size="9">5 threshold configs</text>
+  <text x="572" y="98" text-anchor="middle" fill="#475569" font-size="8.5">7/7 real-image tests</text>
+  <rect x="666" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="734" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">5. PRESENTATION</text>
+  <text x="734" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">PASS/FAIL + UI</text>
+  <text x="734" y="83" text-anchor="middle" fill="#334155" font-size="9">CSV metrology report</text>
+  <text x="734" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Streamlit + Pages demo</text>
+  <line x1="154" y1="68" x2="178" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="316" y1="68" x2="340" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="478" y1="68" x2="502" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="68" x2="664" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results</h2>
+
+        <h3>6.1 Four-Stage Polar AOI Inspection on Real Impeller Casting</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Unwrapping cast_def_0_4026.jpeg into dual-center polar space flattens concentric machining rings into vertical bands (Panel 2); subtracting the outlier-clipped angular background isolates four true edge and inner-lip cavities in amber (Panel 3) and maps exact bounding boxes back onto the Cartesian part (Panel 4).</div>
+        <figure>
+          <img src="../assets/vision/fig1_real_casting_aoi_pipeline.png" alt="Four-panel progression showing raw 512x512 metal impeller casting, dual-center polar unwrap, angular residual mask with lathe marks removed, and final FAIL bounding boxes" loading="lazy" />
+          <figcaption>Source: benchmark_sensitivity.py on real held-out impeller casting cast_def_0_4026.jpeg from data/test/ (Pilot Technocast dataset).</figcaption>
+        </figure>
+
+        <h3>6.2 Held-Out Confusion Matrix (n = 800) &amp; Threshold / Ablation Sensitivity</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Left: On 800 unseen castings, C2 Default catches 484 of 531 defective parts (91.15% recall) with 58 false alarms on rough lathe finishes. Right: Tightening thresholds (C3, C4) raises precision above 92% at the cost of missing hairline pinholes, while disabling the outer-rim detector (A1) proves rim inspection contributes +13.37 percentage points of defect recall.</div>
+        <figure>
+          <img src="../assets/vision/fig2_casting_sensitivity_and_confusion.png" alt="Left panel shows 800-image held-out confusion matrix with TP 484, FN 47, FP 58, TN 211; right panel compares recall, precision, and F1 across 5 threshold and ablation configs" loading="lazy" />
+          <figcaption>Source: sensitivity_800_heldout.csv evaluated on 800 unseen castings (269 ok_front, 531 def_front; benchmarked 2026-12-14).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Configuration</th><th class="num">Pit / Lip Thresh</th><th class="num">Rim Area / Grad</th><th class="num">TP</th><th class="num">TN</th><th class="num">FP</th><th class="num">FN</th><th class="num">Acc</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th></tr>
+            </thead>
+            <tbody><tr><td>C1. High Recall (Safety-First)</td><td class='num'>58.0 / 68.0</td><td class='num'>11 / 90</td><td class='num'>494</td><td class='num'>203</td><td class='num'>66</td><td class='num'>37</td><td class='num'>87.12%</td><td class='num'>88.21%</td><td class='num'>93.03%</td><td class='num'>90.56%</td></tr><tr><td><strong>C2. Balanced Default (Production)</strong></td><td class='num'>68.0 / 78.0</td><td class='num'>15 / 110</td><td class='num'>484</td><td class='num'>211</td><td class='num'>58</td><td class='num'>47</td><td class='num'>86.88%</td><td class='num'>89.30%</td><td class='num'>91.15%</td><td class='num'><strong>90.21%</strong></td></tr><tr><td>C3. High Precision (Low Chatter FP)</td><td class='num'>78.0 / 88.0</td><td class='num'>22 / 135</td><td class='num'>459</td><td class='num'>224</td><td class='num'>45</td><td class='num'>72</td><td class='num'>85.38%</td><td class='num'>91.07%</td><td class='num'>86.44%</td><td class='num'>88.70%</td></tr><tr><td>C4. Strict (Severe Cavities Only)</td><td class='num'>90.0 / 98.0</td><td class='num'>32 / 165</td><td class='num'>427</td><td class='num'>233</td><td class='num'>36</td><td class='num'>104</td><td class='num'>82.50%</td><td class='num'>92.22%</td><td class='num'>80.41%</td><td class='num'>85.92%</td></tr><tr><td>A1. Ablation: Flange + Lip Only (No Rim)</td><td class='num'>68.0 / 78.0</td><td class='num'>Disabled / Disabled</td><td class='num'>413</td><td class='num'>257</td><td class='num'>12</td><td class='num'>118</td><td class='num'>83.75%</td><td class='num'>97.18%</td><td class='num'>77.78%</td><td class='num'>86.40%</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation, Sensitivity &amp; Test Coverage</h2>
+        <ul>
+          <li><strong>Strict unseen held-out evaluation:</strong> 800 castings untouched during threshold selection, reported across 4 monotonic sensitivity tiers (<code>C1..C4</code>) plus 1 structural ablation (<code>A1</code>).</li>
+          <li><strong>Automated unit tests on real castings (<code>tests/test_qc_pipeline.py</code> — 7/7 passing in 0.16s):</strong>
+            <ul>
+              <li>Verifies clean casting <code>cast_ok_0_661.jpeg</code> passes dimensional &amp; surface checks with 0 false defects.</li>
+              <li>Verifies flange blowhole detection (<code>cast_def_0_4708.jpeg</code>), combined pinhole + rim-burr detection (<code>cast_def_0_4971.jpeg</code>), and inner-lip cavity localization (<code>cast_def_0_4026.jpeg</code>).</li>
+              <li>Verifies dual-center concentricity offset bounds (<code>&le;3.0 mm</code> on <code>cast_ok_0_8079.jpeg</code>), polar diagnostic tensor shapes, and graceful <code>part_not_localized</code> FAIL handling on empty frames.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Rotational-symmetry assumption:</strong> Polar angular background subtraction relies on the inspected surface being approximately circular (impellers, bearings, flanges, valve seats). Non-axisymmetric brackets or rectangular housings require template registration instead of <code>warpPolar</code>.</li>
+          <li><strong>Rim shadow &amp; chamfer false positives (21.56% FPR on <code>ok_front</code>):</strong> Out of 58 false positives in <code>C2</code>, 46 originate in the outer-rim detector due to uneven side-lighting and bevel-chamfer glare. Production deployment would pair coaxial ring lighting with a lightweight second-stage CNN crop classifier on flagged ROIs.</li>
+          <li><strong>Unverified physical camera intrinsics:</strong> Because Pilot Technocast published pixel images without a checkerboard calibration target, <code>pixel_per_mm = 4.0</code> is a nominal scale factor; physical metrology deployment requires a NIST-traceable gauge ring calibration.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Tested on Python 3.12 with <code>opencv-python-headless&gt;=4.10</code>, <code>numpy&gt;=1.26</code>, <code>pandas&gt;=2.2</code>, <code>pyyaml&gt;=6.0</code>, and <code>streamlit&gt;=1.38</code>. Clone <code>industrial-vision-qc</code> (includes 60 real test castings in <code>data/test/</code>):</p>
+<pre><code>git clone https://github.com/Coderplayer66/industrial-vision-qc.git
+cd industrial-vision-qc
+python3 -m src.main                      # inspects 60 real castings -> outputs/reports/inspection_report.csv
+python3 src/benchmark_sensitivity.py     # runs 5-config sensitivity grid &amp; renders diagnostic PNGs
+python3 tests/test_qc_pipeline.py        # runs 7/7 unit tests on real casting fixtures
+streamlit run app.py                     # optional: launches interactive threshold &amp; ROI inspector</code></pre>
+        <p>Expected output: 60 annotated real casting PNGs in <code>outputs/images/</code>, CSV metrology log in <code>outputs/reports/inspection_report.csv</code>, and <code>Ran 7 tests in 0.16s ... OK</code>.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Source Code &amp; Live Showcase</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="https://coderplayer66.github.io/industrial-vision-qc/" target="_blank" rel="noopener">Open Interactive Visual Showcase</a>
+          <a class="btn btn-secondary" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">View GitHub Repository</a>
+          <a class="btn btn-secondary" href="../index.html">Return to Portfolio</a>
+        </div>
+      </section>
+
+    </main>
+    <footer>
+      Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

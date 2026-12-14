@@ -17,11 +17,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl_cache")
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -277,71 +279,134 @@ def analyze_rwa_metrics(raw_df: pd.DataFrame, is_demo: bool) -> PipelineResult:
     )
 
 
+# Strict 3-color colorblind-safe editorial palette (Okabe-Ito / Slate aligned)
+PALETTE_3 = {
+    "Private & PayFi Credit": "#0f172a",      # Slate Navy
+    "Tokenized Treasuries": "#0284c7",        # Sky Blue
+    "Tokenized Real Estate": "#d97706",       # Warm Amber
+}
+
+
+def _canonical_vertical(v: str) -> str:
+    if "Credit" in v or "PayFi" in v:
+        return "Private & PayFi Credit"
+    if "Treasur" in v:
+        return "Tokenized Treasuries"
+    return "Tokenized Real Estate"
+
+
 def render_charts(result: PipelineResult, chart_dir: Path) -> list[Path]:
-    """Render stacked area TVL chart and vertical market-share bar chart."""
+    """Render 3-color colorblind-safe stacked vertical TVL chart and protocol concentration bar chart."""
     chart_dir.mkdir(parents=True, exist_ok=True)
-    suffix = " [DEMO SYNTHETIC DATA]" if result.is_demo else " (Source: DefiLlama)"
+    as_of = str(result.summary_table["latest_date"].max()) if not result.summary_table.empty else "N/A"
+    suffix = " [DEMO SYNTHETIC DATA]" if result.is_demo else f" (DefiLlama API, as of {as_of})"
     saved_paths: list[Path] = []
 
-    pivot = result.tvl_timeseries.pivot_table(
-        index="date", columns="protocol", values="tvl_usd", aggfunc="last"
-    ).ffill().fillna(0.0)
-    ordered_cols = list(result.summary_table["protocol"])
-    pivot = pivot[[c for c in ordered_cols if c in pivot.columns]]
-
-    fig, ax = plt.subplots(figsize=(10.5, 5.5), dpi=150)
-    ax.stackplot(
-        pivot.index,
-        [pivot[col].values / 1e6 for col in pivot.columns],
-        labels=pivot.columns,
-        alpha=0.88,
+    plt.rcParams.update(
+        {
+            "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+            "axes.edgecolor": "#cbd5e1",
+            "axes.linewidth": 0.8,
+        }
     )
-    ax.set_title(f"Tracked RWA Protocol TVL Growth{suffix}", fontsize=13, fontweight="bold", pad=12)
-    ax.set_ylabel("Total Value Locked (USD Millions)", fontsize=10)
-    ax.set_xlabel("Date", fontsize=10)
-    ax.grid(axis="y", linestyle="--", alpha=0.4)
-    ax.legend(loc="upper left", frameon=True, fontsize=9)
+
+    df_v = result.tvl_timeseries.copy()
+    df_v["macro_vertical"] = df_v["vertical"].map(_canonical_vertical)
+    pivot_v = (
+        df_v.pivot_table(index="date", columns="macro_vertical", values="tvl_usd", aggfunc="sum")
+        .ffill()
+        .fillna(0.0)
+    )
+    ordered_v = [k for k in PALETTE_3 if k in pivot_v.columns]
+    pivot_v = pivot_v[ordered_v]
+
+    fig, ax = plt.subplots(figsize=(10.5, 5.2), dpi=180)
+    fig.patch.set_facecolor("#ffffff")
+    ax.set_facecolor("#ffffff")
+    ax.stackplot(
+        pivot_v.index,
+        [pivot_v[col].values / 1e9 for col in ordered_v],
+        labels=ordered_v,
+        colors=[PALETTE_3[col] for col in ordered_v],
+        alpha=0.90,
+    )
+    ax.set_title(f"Tracked RWA TVL by Asset Vertical{suffix}", fontsize=12.5, fontweight="bold", color="#0f172a", loc="left", pad=12)
+    ax.set_ylabel("Total Value Locked (USD Billions)", fontsize=10, color="#334155")
+    ax.set_xlabel("Date (UTC)", fontsize=10, color="#334155")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(axis="y", linestyle="--", color="#e2e8f0", alpha=0.8)
+    ax.legend(loc="upper left", frameon=True, facecolor="#ffffff", edgecolor="#e2e8f0", fontsize=9.5)
     fig.autofmt_xdate()
     fig.tight_layout()
 
     p1 = chart_dir / "rwa_tvl_growth.png"
-    fig.savefig(p1)
+    fig.savefig(p1, dpi=180)
     plt.close(fig)
     saved_paths.append(p1)
 
-    fig, ax = plt.subplots(figsize=(9.5, 4.5), dpi=150)
-    summ = result.summary_table.sort_values("latest_tvl_usd", ascending=True)
-    bars = ax.barh(summ["protocol"], summ["latest_tvl_usd"] / 1e6, color="#2b6cb0", alpha=0.9)
+    summ = result.summary_table.copy()
+    summ["macro_vertical"] = summ["vertical"].map(_canonical_vertical)
+    summ = summ.sort_values("latest_tvl_usd", ascending=True)
+    hhi_info = compute_hhi_and_top_share(summ["latest_tvl_usd"].tolist(), top_n=2)
+
+    fig, ax = plt.subplots(figsize=(10.5, 4.8), dpi=180)
+    fig.patch.set_facecolor("#ffffff")
+    ax.set_facecolor("#ffffff")
+    bar_colors = [PALETTE_3[v] for v in summ["macro_vertical"]]
+    bars = ax.barh(summ["protocol"], summ["latest_tvl_usd"] / 1e6, color=bar_colors, alpha=0.92, height=0.62)
     for bar, share in zip(bars, summ["market_share_pct"]):
         width = bar.get_width()
         ax.text(
-            width * 1.01,
+            width + (summ["latest_tvl_usd"].max() / 1e6) * 0.015,
             bar.get_y() + bar.get_height() / 2,
-            f"${width:,.1f}M ({share:.1f}%)",
+            f"${width:,.1f}M  ({share:.1f}%)",
             va="center",
-            fontsize=9,
+            fontsize=9.5,
+            color="#0f172a",
+            fontweight="medium",
         )
-    ax.set_xlim(0, (summ["latest_tvl_usd"].max() / 1e6) * 1.25 if not summ.empty else 1)
-    ax.set_title(f"RWA Protocol TVL & Market Share Snapshot{suffix}", fontsize=13, fontweight="bold", pad=12)
-    ax.set_xlabel("TVL (USD Millions)", fontsize=10)
-    ax.grid(axis="x", linestyle="--", alpha=0.4)
+    ax.set_xlim(0, (summ["latest_tvl_usd"].max() / 1e6) * 1.28 if not summ.empty else 1)
+    ax.set_title(
+        f"Protocol Concentration — HHI {hhi_info['hhi']:,.0f} | Top-2 Share {hhi_info['top_n_share_pct']:.1f}%{suffix}",
+        fontsize=11.0,
+        fontweight="bold",
+        color="#0f172a",
+        loc="left",
+        pad=12,
+    )
+    ax.set_xlabel("TVL (USD Millions)", fontsize=10, color="#334155")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.grid(axis="x", linestyle="--", color="#e2e8f0", alpha=0.8)
+
+    from matplotlib.patches import Patch
+    legend_handles = [Patch(facecolor=col, label=lbl) for lbl, col in PALETTE_3.items()]
+    ax.legend(handles=legend_handles, loc="lower right", frameon=True, facecolor="#ffffff", edgecolor="#e2e8f0", fontsize=9)
     fig.tight_layout()
 
     p2 = chart_dir / "rwa_protocol_share.png"
-    fig.savefig(p2)
+    fig.savefig(p2, dpi=180)
     plt.close(fig)
     saved_paths.append(p2)
 
     return saved_paths
 
 
-def run_pipeline(demo: bool = False, days: int = 365) -> PipelineResult:
-    """Execute full ETL + analytics + export pipeline."""
+def run_pipeline(demo: bool = False, days: int = 365, render_cached: bool = False) -> PipelineResult:
+    """Execute full ETL + analytics + export pipeline (or re-render from cached CSV)."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    cached_csv = DATA_DIR / "rwa_tvl_timeseries.csv"
+    if render_cached and cached_csv.exists():
+        raw_df = pd.read_csv(cached_csv)
+        result = analyze_rwa_metrics(raw_df, is_demo=False)
+        render_charts(result, CHART_DIR)
+        return result
+
     raw_df = generate_demo_rwa_data(days=days) if demo else fetch_live_rwa_data(days=days)
     result = analyze_rwa_metrics(raw_df, is_demo=demo)
 
-    result.tvl_timeseries.to_csv(DATA_DIR / "rwa_tvl_timeseries.csv", index=False)
+    result.tvl_timeseries.to_csv(cached_csv, index=False)
     result.summary_table.to_csv(DATA_DIR / "rwa_protocol_summary.csv", index=False)
     with open(DATA_DIR / "rwa_kpis.json", "w", encoding="utf-8") as f:
         json.dump(result.kpis, f, indent=2)
@@ -353,10 +418,11 @@ def run_pipeline(demo: bool = False, days: int = 365) -> PipelineResult:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch and analyze RWA protocol TVL metrics.")
     parser.add_argument("--demo", action="store_true", help="Use offline synthetic demo data instead of DefiLlama API.")
+    parser.add_argument("--render-cached", action="store_true", help="Re-render charts from cached CSV without network.")
     parser.add_argument("--days", type=int, default=365, help="Lookback window in days (default: 365).")
     args = parser.parse_args()
 
-    res = run_pipeline(demo=args.demo, days=args.days)
+    res = run_pipeline(demo=args.demo, days=args.days, render_cached=args.render_cached)
     print(json.dumps(res.kpis, indent=2))
     print("\nProtocol Summary:")
     print(res.summary_table.to_string(index=False))

@@ -1,28 +1,60 @@
-# Hong Kong Web3 Research Portfolio
+# Web3 & FinTech Data Engineering, Quantitative Research & AI Portfolio
 
-- **Live site (GitHub Pages):** https://coderplayer66.github.io/hk-web3-portfolio/
-- **GitHub Repository:** https://github.com/Coderplayer66/hk-web3-portfolio
+**Live Portfolio:** https://coderplayer66.github.io/hk-web3-portfolio/  
+**Author:** Zhikang Xu ([GitHub](https://github.com/Coderplayer66) · [LinkedIn](https://www.linkedin.com/in/zhikang-xu))
 
-This portfolio brings together three Web3 project areas covering on-chain real-world assets (RWA) and tokenomics, Hong Kong virtual-asset regulatory and forensic data, and institutional custody sales support.
+Reproducible static portfolio and analytical codebase covering quantitative crypto derivatives research, Hong Kong RWA & stablecoin on-chain reconciliation, OFAC SDN sanctions screening audits, and explainable industrial computer vision. Every headline figure is backed by primary data files, explicit as-of timestamps, out-of-sample or sensitivity checks, and automated unit tests.
 
-## Projects
+---
 
-### On-Chain RWA, Research & Tokenomics (`rwa-tokenomics/`)
+## Repository Structure & Modules
 
-- **HK RWA Dune Tracker** (`01_hk_rwa_dune_tracker/`) — DuneSQL queries, DefiLlama ETL, and a Streamlit dashboard.
-- **HK RWA Research Report** (`02_hk_rwa_research_report/`) — “From Factory Floor to Blockchain” research report.
-- **Arbitrum Tokenomics Simulator** (`03_tokensim_arbitrum/`) — Arbitrum (ARB) tokenomics and Monte Carlo simulation.
+| Module | Standalone Page | Core Artifacts & Verification |
+|---|---|---|
+| [`quant-funding-basis/`](quant-funding-basis/) | `docs/projects/funding-basis.html` | **F1:** 35 months of Binance Vision USD-M 8h funding (`19,170` settlements) & spot-futures basis across 6 contracts (`2024-01-01` to `2026-11-30`), Crowding Risk Index (`CRI`), `shift(1)` anti-lookahead carry backtest (`24 bps` RT cost), 5-config sensitivity grid, `5/5` unit tests. |
+| [`rwa-tokenomics/01_hk_rwa_dune_tracker/`](rwa-tokenomics/01_hk_rwa_dune_tracker/) | `docs/projects/hk-rwa-onchain.html` | **F2:** Exact-slug DefiLlama RWA TVL pipeline (`$2.84B` across 6 protocols, `HHI = 4,407`), keyless Ethereum Mainnet JSON-RPC probe across 6 ERC-20 contracts (incl. Anchorpoint `HKDAP` HKMA `FRS01`, `95.52M` live supply), 4 Trino DuneSQL templates, 3-layer supply audit rules, `6/6` unit tests. |
+| [`hk-regulatory-research/`](hk-regulatory-research/) | `docs/projects/ofac-compliance.html` | **F3:** Empirical audit of OFAC `sdn.csv` 1,000-character remarks truncation (`56.92%` silent false-negative address loss vs. `sdn.xml`), zero-dependency Keccak-256 (EIP-55) & Base58Check validator (`67/67` verified), 100-query multi-chain pipeline benchmark, 40-entity fuzzy name threshold sweep, `7/7` unit tests. |
+| [`industrial-vision-qc`](https://github.com/Coderplayer66/industrial-vision-qc) *(companion repo)* | `docs/projects/industrial-vision-qc.html` | **F4:** Dual-center parallax-corrected OpenCV polar rotational-median AOI benchmarked on `800` unseen real metal pump impeller castings (`86.88%` Acc, `90.21%` F1, `~10–12 ms/img` CPU), 5-config threshold & rim-ablation sensitivity, `7/7` real-casting unit tests. |
+| [`rwa-tokenomics/03_tokensim_arbitrum/`](rwa-tokenomics/03_tokensim_arbitrum/) | `docs/projects/tokensim-unlock.html` | **Index 1:** `43`-window ETH-adjusted historical ARB unlock event study (`-0.64%` avg 7d excess return, `r = -0.0797`) + 48-month, 500-path Monte Carlo overhang comparison (`ARB` linear vs. `ONDO` annual step cliffs), `5/5` unit tests. |
+| [`hk-regulatory-research/`](hk-regulatory-research/) | `docs/projects/hk-regulatory-register.html` | **Index 2:** Machine-readable primary CSV registers covering all `13` SFC-licensed VATPs, `2` HKMA Cap. 656 stablecoin licensees (`FRS01`, `FRS02`), and `14` verified Cap. 615 statutory milestones through December 2026. |
+| [`due-diligence-agent`](https://github.com/Coderplayer66/due-diligence-agent) *(companion repo)* | `docs/projects/due-diligence-agent.html` | **Index 3:** Two-phase parallel multi-agent company research system (`5` domain specialists + `3` peer benchmarks) with Tavily/Parallel search failover, `240s` per-agent timeout guardrails, `7/7` offline unit tests, and live Hugging Face Space. |
 
-### HK Regulatory & Forensic Data Samples (`hk-regulatory-research/`)
+---
 
-Hong Kong virtual-asset regulatory research and forensic data samples, including multi-chain checks and RPC probing.
+## Reproducible Build & Test Commands
 
-### Institutional Custody Sales Support Samples (`custody-sales-support/`)
+Requires **Python 3.12+** with `numpy>=1.26`, `pandas>=2.2`, `matplotlib>=3.9`, and `requests>=2.32`.
 
-Institutional custody sales-support materials, including a sales workbook, a custody sales brief, and a brokerage-custody demo agenda.
+```bash
+# 1. Run all local unit test suites (23 unit tests across 5 test files — zero API keys needed)
+python3 -m unittest discover -s quant-funding-basis/tests -v
+python3 rwa-tokenomics/01_hk_rwa_dune_tracker/tests/test_rwa_tracker.py
+python3 -m unittest discover -s rwa-tokenomics/03_tokensim_arbitrum/tests -v
+python3 hk-regulatory-research/03_*/tools/test_address_tools.py
+python3 hk-regulatory-research/03_*/tools/test_sdn_screener.py
 
-## Tools
+# 2. Re-run analytical pipelines & regenerate colorblind-safe PNG charts
+python3 quant-funding-basis/run_analysis.py
+python3 rwa-tokenomics/01_hk_rwa_dune_tracker/scripts/fetch_rwa_metrics.py --render-cached
+python3 hk-regulatory-research/03_*/tools/sdn_screener.py
 
-- DuneSQL, DefiLlama, and Streamlit
-- Python and Monte Carlo simulation
-- On-chain data analysis, RWA research, and tokenomics modeling
+# 3. Rebuild complete static portfolio site (docs/index.html + 7 docs/projects/*.html)
+python3 build_portfolio.py
+```
+
+### Optional Live Network Data Refresh (Keyless Public Endpoints)
+
+```bash
+# Refresh 35-month Binance Vision funding & kline panel from public AWS S3 archives
+python3 quant-funding-basis/fetch_binance_vision.py --start 2024-01 --end 2026-11
+
+# Refresh live DefiLlama RWA TVL & live Ethereum Mainnet ERC-20 contract state
+python3 rwa-tokenomics/01_hk_rwa_dune_tracker/scripts/fetch_rwa_metrics.py
+python3 rwa-tokenomics/01_hk_rwa_dune_tracker/scripts/probe_rwa_contracts.py
+```
+
+---
+
+## License
+
+MIT License — see [`LICENSE`](LICENSE). All quantitative studies represent personal historical research, not financial or legal advice.

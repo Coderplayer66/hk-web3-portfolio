@@ -47,20 +47,20 @@
           <div class="kpi-lbl">8h Funding Settlements</div>
           <div class="kpi-meta">Binance Vision · 2024-01-01 to 2026-11-30</div>
         </a>
-        <a class="kpi-card" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">
+        <a class="kpi-card" href="projects/hk-rwa-onchain.html#results">
           <div class="kpi-val">$2.84B</div>
           <div class="kpi-lbl">Tracked RWA Protocol TVL</div>
-          <div class="kpi-meta">DefiLlama exact-slug ETL (6 protocols) · 2026-12-14</div>
+          <div class="kpi-meta">DefiLlama + 6 ETH RPC contracts · 2026-12-14</div>
         </a>
-        <a class="kpi-card" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">
-          <div class="kpi-val">67 / 67</div>
-          <div class="kpi-lbl">Multi-Chain Crypto Checks</div>
-          <div class="kpi-meta">OFAC SDN XML + HKDAP · as of 2026-12-02</div>
+        <a class="kpi-card" href="projects/ofac-compliance.html#results">
+          <div class="kpi-val">56.9% FN Caught</div>
+          <div class="kpi-lbl">OFAC CSV Truncation Audit</div>
+          <div class="kpi-meta">67/67 multi-chain checks · 2026-12-02</div>
         </a>
-        <a class="kpi-card" href="https://coderplayer66.github.io/industrial-vision-qc/#benchmark" target="_blank" rel="noopener">
+        <a class="kpi-card" href="projects/industrial-vision-qc.html#results">
           <div class="kpi-val">90.2% F1</div>
           <div class="kpi-lbl">Real Casting Vision AOI</div>
-          <div class="kpi-meta">800 unseen castings · 12.4 ms CPU</div>
+          <div class="kpi-meta">800 unseen castings · ~10–12 ms CPU</div>
         </a>
       </div>
     </header>
@@ -107,11 +107,11 @@
             </div>
             <h3>Hong Kong RWA &amp; On-Chain Supply Tracker</h3>
             <p><strong>Question:</strong> How can tokenized credit, Treasury wrappers, and HKMA-licensed stablecoins be reconciled transparently across API and RPC layers?</p>
-            <p><strong>Method:</strong> Built an exact-slug DefiLlama ETL, Ethereum JSON-RPC contract probe (HKDAP <code>FRS01</code>), 4 Trino DuneSQL templates, and a 3-layer supply audit framework.</p>
+            <p><strong>Method:</strong> Built an exact-slug DefiLlama ETL, live Ethereum JSON-RPC probe across 6 contracts (incl. HKDAP <code>FRS01</code>), 4 Trino DuneSQL queries, and 3-layer supply rules.</p>
             <div class="metric-row">
-              <div class="mitem"><div class="mv">$2.84B</div><div class="ml">Live TVL, 6 protocols (2026-12-14)</div></div>
-              <div class="mitem"><div class="mv">68.10M HKDAP</div><div class="ml">RPC totalSupply (Block #26,554,484)</div></div>
-              <div class="mitem"><div class="mv">4/4 Tests</div><div class="ml">ETL &amp; schema validation passing</div></div>
+              <div class="mitem"><div class="mv">$2.84B · 4,407</div><div class="ml">TVL &amp; HHI, 6 protocols (2026-12-14)</div></div>
+              <div class="mitem"><div class="mv">95.52M HKDAP</div><div class="ml">Live ETH RPC supply (2026-12-14)</div></div>
+              <div class="mitem"><div class="mv">6 / 6 Tests</div><div class="ml">Mint/Burn, dEaD &amp; ABI checks</div></div>
             </div>
             <div class="stack-row">
               <span class="pill">Python ETL</span>
@@ -120,34 +120,34 @@
               <span class="pill">DefiLlama API</span>
             </div>
             <div class="fcard-actions">
-              <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Code &amp; SQL</a>
-              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/blob/main/rwa-tokenomics/01_hk_rwa_dune_tracker/data/rwa_protocol_summary.csv" target="_blank" rel="noopener">Inspect Data CSV</a>
+              <a class="btn btn-primary" href="projects/hk-rwa-onchain.html">Read Research Page</a>
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Code &amp; SQL</a>
             </div>
           </article>
 
           <!-- F3 -->
           <article class="fcard" id="flagship-f3">
             <div class="fcard-top">
-              <span class="fcard-id">F3 · COMPLIANCE &amp; FORENSICS</span>
+              <span class="fcard-id">F3 · COMPLIANCE &amp; SANCTIONS DATA</span>
               <span class="fcard-scope">Personal Project</span>
             </div>
-            <h3>OFAC SDN Screening &amp; Hong Kong Compliance Audit</h3>
-            <p><strong>Question:</strong> Where do standard sanctions CSV feeds drop sanctioned crypto addresses, and what address attribution boundaries hold under HK regulation?</p>
-            <p><strong>Method:</strong> Audited official Treasury <code>sdn.csv</code> 1,000-character truncation against full <code>sdn.xml</code>, built a zero-dependency Keccak-256 / Base58Check validator, and mapped HK SFC VATPs.</p>
+            <h3>OFAC SDN Screening &amp; Multi-Chain Compliance Audit</h3>
+            <p><strong>Question:</strong> How many sanctioned crypto addresses are silently dropped by OFAC's 1,000-character CSV feed, and how do canonical/fuzzy matchers perform?</p>
+            <p><strong>Method:</strong> Audited <code>sdn.csv</code> truncation vs. <code>sdn.xml</code> (19,630 records), built a zero-dependency Keccak-256 / Base58Check screener, and swept 5 fuzzy name thresholds.</p>
             <div class="metric-row">
-              <div class="mitem"><div class="mv">67 / 67</div><div class="ml">ETH/BTC/TRX/USDT checks (2026-12-02)</div></div>
-              <div class="mitem"><div class="mv">19,630 XML</div><div class="ml">OFAC SDN records vs 1,000-char CSV</div></div>
-              <div class="mitem"><div class="mv">13 VATP + 2 FRS</div><div class="ml">SFC &amp; HKMA registers verified</div></div>
+              <div class="mitem"><div class="mv">56.9% CSV FN</div><div class="ml">37/65 unique addrs dropped (2026-12-02)</div></div>
+              <div class="mitem"><div class="mv">100% / 0 FP</div><div class="ml">XML + canonical recall (100 queries)</div></div>
+              <div class="mitem"><div class="mv">67/67 · 7 Tests</div><div class="ml">ETH/BTC/TRX/USDT verified</div></div>
             </div>
             <div class="stack-row">
               <span class="pill">Python</span>
               <span class="pill">Keccak-256 / EIP-55</span>
               <span class="pill">Base58Check</span>
-              <span class="pill">OFAC XML / SFC</span>
+              <span class="pill">OFAC XML / Fuzzy Match</span>
             </div>
             <div class="fcard-actions">
-              <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">View Code &amp; Evidence</a>
-              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/blob/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/tools/address_check.py" target="_blank" rel="noopener">Validator Source</a>
+              <a class="btn btn-primary" href="projects/ofac-compliance.html">Read Research Page</a>
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/tools" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
 
@@ -158,12 +158,12 @@
               <span class="fcard-scope">Personal Project</span>
             </div>
             <h3>Industrial Vision QC — Real Metal Casting AOI</h3>
-            <p><strong>Question:</strong> Can classical, explainable OpenCV metrology detect real factory blowholes and rim burrs on metal castings at line speed without neural weights?</p>
-            <p><strong>Method:</strong> Built dual-center parallax-corrected localization and polar rotational-median residual filtering evaluated out-of-sample on 800 unseen factory impeller photos.</p>
+            <p><strong>Question:</strong> Can explainable OpenCV polar metrology detect real factory blowholes and rim burrs on metal castings at line speed without neural weights?</p>
+            <p><strong>Method:</strong> Built dual-center parallax-corrected localization and polar rotational-median residual filtering evaluated out-of-sample across 5 configs on 800 unseen castings.</p>
             <div class="metric-row">
-              <div class="mitem"><div class="mv">86.9% / 90.2%</div><div class="ml">Unseen Acc / F1 (n = 800 castings)</div></div>
-              <div class="mitem"><div class="mv">12.4 ms / img</div><div class="ml">~80 FPS CPU · Zero neural nets</div></div>
-              <div class="mitem"><div class="mv">7 / 7 Tests</div><div class="ml">Real casting fixtures + Streamlit UI</div></div>
+              <div class="mitem"><div class="mv">86.9% / 90.2%</div><div class="ml">Unseen Acc / F1 (n = 800, 2026-12-14)</div></div>
+              <div class="mitem"><div class="mv">~10–12 ms</div><div class="ml">~80–95 FPS CPU · +13.4 pp rim lift</div></div>
+              <div class="mitem"><div class="mv">5 Configs · 7/7</div><div class="ml">Sensitivity grid &amp; unit tests</div></div>
             </div>
             <div class="stack-row">
               <span class="pill">Python</span>
@@ -172,7 +172,8 @@
               <span class="pill">Streamlit</span>
             </div>
             <div class="fcard-actions">
-              <a class="btn btn-primary" href="https://coderplayer66.github.io/industrial-vision-qc/" target="_blank" rel="noopener">Live Project Showcase</a>
+              <a class="btn btn-primary" href="projects/industrial-vision-qc.html">Read Research Page</a>
+              <a class="btn btn-secondary" href="https://coderplayer66.github.io/industrial-vision-qc/" target="_blank" rel="noopener">Live Showcase</a>
               <a class="btn btn-secondary" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
@@ -206,6 +207,7 @@
               </div>
             </div>
             <div class="index-links">
+              <a class="btn btn-primary" href="projects/tokensim-unlock.html">Read Page</a>
               <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/03_tokensim_arbitrum" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
@@ -217,12 +219,13 @@
               <p><strong>Method:</strong> Compiled 13 SFC-licensed VATPs, 2 HKMA stablecoin licensees, and 14 regulatory milestones with primary source URLs and schema dictionaries (as of 2026-12-02).</p>
               <div class="index-meta">
                 <span class="pill">Regulatory Data</span>
-                <span class="pill">CSV / Primary Registers</span>
+                <span class="pill">25 CSV Tables / Registers</span>
                 <span class="pill">Personal Project</span>
               </div>
             </div>
             <div class="index-links">
-              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View Data &amp; Code</a>
+              <a class="btn btn-primary" href="projects/hk-regulatory-register.html">Read Register</a>
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View CSVs</a>
             </div>
           </article>
 
@@ -238,8 +241,8 @@
               </div>
             </div>
             <div class="index-links">
-              <a class="btn btn-primary" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank" rel="noopener">Live Space</a>
-              <a class="btn btn-secondary" href="https://coderplayer66.github.io/due-diligence-agent/" target="_blank" rel="noopener">Project Page</a>
+              <a class="btn btn-primary" href="projects/due-diligence-agent.html">Read Page</a>
+              <a class="btn btn-secondary" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank" rel="noopener">Live Space</a>
               <a class="btn btn-secondary" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
@@ -274,7 +277,7 @@
       <section class="section-block" id="contact">
         <div class="sec-head">
           <h2>Contact</h2>
-          <span class="sec-sub">Open to Web3 &amp; FinTech Data Analyst, Quantitative Research, and Technical roles in Hong Kong</span>
+          <span class="sec-sub">Direct channels for data engineering, quantitative research, and technical inquiries</span>
         </div>
         <div class="contact-box">
           <div>

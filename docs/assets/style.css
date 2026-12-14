@@ -4,8 +4,8 @@
   --surface: #ffffff;
   --subtle: #f1f5f9;
   --ink: #0f172a;
-  --muted: #475569;
-  --faint: #64748b;
+  --muted: #334155;
+  --faint: #475569;
   --accent: #0369a1;
   --accent-dark: #0c4a6e;
   --accent-soft: #e0f2fe;
@@ -14,7 +14,7 @@
   --amber-bg: #fffbeb;
   --amber-border: #d97706;
   --amber-ink: #78350f;
-  --pos: #15803d;
+  --pos: #166534;
   --neg: #b91c1c;
 }
 * { box-sizing: border-box; }

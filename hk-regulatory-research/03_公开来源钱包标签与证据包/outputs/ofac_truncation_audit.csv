@@ -1,0 +1,4 @@
+sdn_uid,entity_name,programs,xml_field_count,xml_unique_addresses,full_remarks_char_len,sdn_csv_retained_fields,sdn_csv_retained_unique,sdn_csv_dropped_unique,csv_truncation_fn_rate_pct
+27307,LAZARUS GROUP,DPRK3,8,8,599,8,8,0,0.0
+36025,GARANTEX EUROPE OU,"CYBER4, RUSSIA-EO14024",12,12,860,10,10,2,16.67
+37070,BLENDER.IO,CYBER2,46,45,3081,11,10,35,77.78

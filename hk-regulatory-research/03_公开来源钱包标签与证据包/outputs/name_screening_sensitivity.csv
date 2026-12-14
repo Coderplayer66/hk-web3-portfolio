@@ -1,0 +1,6 @@
+configuration,threshold,tp,fn,fp,tn,recall_pct,precision_pct,f1_pct,false_positive_rate_pct,review_alert_rate_pct
+Exact Uppercase String Match,Exact,5,11,0,24,31.25,100.0,47.62,0.0,12.5
+Fuzzy Token-Composite >= 0.65 (Loose),0.65,16,0,3,21,100.0,84.21,91.43,12.5,47.5
+Fuzzy Token-Composite >= 0.75 (Balanced),0.75,13,3,1,23,81.25,92.86,86.67,4.17,35.0
+Fuzzy Token-Composite >= 0.82 (Production Default),0.82,13,3,0,24,81.25,100.0,89.66,0.0,32.5
+Fuzzy Token-Composite >= 0.90 (Strict),0.90,13,3,0,24,81.25,100.0,89.66,0.0,32.5

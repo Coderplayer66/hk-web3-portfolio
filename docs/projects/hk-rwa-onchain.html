@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F2: Hong Kong RWA &amp; On-Chain Supply Reconciliation Tracker | Zhikang Xu</title>
+  <meta name="description" content="Exact-slug DefiLlama RWA TVL pipeline ($2.84B across 6 protocols), live Ethereum Mainnet JSON-RPC contract probe (Anchorpoint HKDAP FRS01 95.52M supply), Trino DuneSQL suite, and 3-layer supply reconciliation." />
+  <meta property="og:title" content="F2: Hong Kong RWA &amp; On-Chain Supply Reconciliation Tracker — Zhikang Xu" />
+  <meta property="og:description" content="Exact-slug DefiLlama RWA TVL pipeline ($2.84B across 6 protocols), live Ethereum Mainnet JSON-RPC contract probe (Anchorpoint HKDAP FRS01 95.52M supply), Trino DuneSQL suite, and 3-layer supply reconciliation." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/hk-rwa-onchain.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Portfolio</a><a class="nav-link" href="funding-basis.html">F1 Funding &amp; Basis</a><a class="nav-link active" href="hk-rwa-onchain.html">F2 HK RWA</a><a class="nav-link" href="ofac-compliance.html">F3 OFAC Screening</a><a class="nav-link" href="industrial-vision-qc.html">F4 Vision QC</a><a class="nav-link" href="../index.html#index">Index</a><a class="nav-link" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Flagship F2 · On-Chain &amp; RWA Data · Personal Project</div>
+      <h1>Hong Kong RWA &amp; On-Chain Supply Reconciliation Tracker</h1>
+      <p class="lead">Reconciling $2.84B in protocol TVL with live Ethereum Mainnet ERC-20 state across tokenized credit, US Treasury wrappers, and Hong Kong's HKMA-licensed FRS01 stablecoin (HKDAP).</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Source &amp; SQL</a><a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker/data" target="_blank" rel="noopener">Inspect TVL &amp; RPC CSVs</a><a class="btn btn-secondary" href="../index.html">Back to Portfolio</a>
+      </div>
+      <div class="kpi-strip">
+        
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">$2.84B</div>
+          <div class="kpi-lbl">Tracked RWA Protocol TVL</div>
+          <div class="kpi-meta">6 protocols · DefiLlama (2026-12-14)</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">4,407 HHI</div>
+          <div class="kpi-lbl">Protocol Concentration</div>
+          <div class="kpi-meta">Top-1 Maple 63.54% · Top-2 76.66%</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">95.52M HKDAP</div>
+          <div class="kpi-lbl">Live Ethereum RPC Supply</div>
+          <div class="kpi-meta">HKMA FRS01 · Block #26,628,305</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">6 Contracts / 6 Tests</div>
+          <div class="kpi-lbl">Mainnet RPC &amp; Unit Tests</div>
+          <div class="kpi-meta">4 Trino DuneSQL templates (2026-12-14)</div>
+        </a>
+      </div>
+    </header>
+    <main>
+
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Research &amp; engineering question:</strong> How can analysts measure concentration across tokenized private credit and US Treasury protocols while reconciling on-chain ERC-20 circulating supply (including Hong Kong's first HKMA-licensed stablecoin) without miscounting rebasing tokens, wallet sweeps, or dead-address transfers?</p>
+        <p><strong>Why it matters:</strong> RWA dashboards routinely conflate off-chain attested AUM, multi-chain TVL, and raw ERC-20 transfer volume. For risk and compliance teams in Hong Kong, distinguishing public Ethereum token state (such as Anchorpoint's <code>FRS01</code> <code>HKDAP</code>) from closed-loop bank DLT rails (such as HSBC's <code>FRS02</code> RedCoin) requires explicit three-layer reconciliation rules.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <ul>
+          <li><strong>High credit concentration ($2.84B tracked TVL as of 2026-12-14):</strong> Across 6 representative RWA protocols fetched via exact-slug DefiLlama ETL, Private &amp; PayFi Credit (Maple Finance + Huma Finance) accounts for <strong>$2,173.44M (76.66%)</strong>, Tokenized Treasuries (Ethena USDtb, Frax USD, Sky RWA) account for <strong>$506.64M (17.87%)</strong>, and Tokenized Real Estate (RealT) accounts for <strong>$155.07M (5.47%)</strong>. Protocol-level Herfindahl-Hirschman Index stands at <strong>4,407</strong> (highly concentrated), led by Maple Finance at 63.54%.</li>
+          <li><strong>Live Ethereum Mainnet ERC-20 verification (2026-12-14):</strong> Direct JSON-RPC calls (<code>eth_getCode</code>, <code>totalSupply()</code>, <code>decimals()</code>) at Block <code>#26,628,305</code> verified 6 contracts: Anchorpoint <code>HKDAP</code> (HKMA licence <code>FRS01</code>) holds <strong>95,517,928.91 HKDAP</strong> (~US$12.2M at 7.80 HKD/USD, up +40.25% from 68.10M on 2026-12-04), alongside Ondo <code>USDY</code> (<strong>1,087.15M</strong>), Ondo <code>OUSG</code> (<strong>1.10M</strong> shares), Ondo <code>rUSDY</code> (<strong>5.65M</strong>), Centrifuge <code>CFG</code> (<strong>705.91M</strong>), and Maple <code>MPL</code> (<strong>10.00M</strong>).</li>
+          <li><strong>Audit finding from live bytecode probing:</strong> Running live <code>eth_getCode</code> checks exposed a legacy typo in earlier SQL templates where an outdated <code>OUSG</code> address returned <code>0 bytes</code> of deployed code — validating why contract-level bytecode checks must precede SQL deployment.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Definitions</h2>
+        <ul>
+          <li><strong>Source 1 — Protocol TVL series:</strong> DefiLlama REST API (<code>https://api.llama.fi/protocol/{slug}</code>), trailing 365 daily UTC observations through <strong>2026-12-14</strong> across 6 exact slugs (<code>maple</code>, <code>huma</code>, <code>ethena-usdtb</code>, <code>realt-tokens</code>, <code>frax-usd</code>, <code>sky-rwa</code>; 2,190 protocol-days). When root <code>tvl</code> is empty, <code>_extract_tvl_rows()</code> sums chain-level TVL while excluding double-counted <code>borrowed</code>, <code>staking</code>, and <code>pool2</code> keys.</li>
+          <li><strong>Source 2 — Ethereum Mainnet RPC state:</strong> Keyless JSON-RPC calls via <code>ethereum-rpc.publicnode.com</code> (with automatic failover to <code>eth.drpc.org</code> and <code>1rpc.io</code>) executed on <strong>2026-12-14</strong> at Block <code>#26,628,305</code>.</li>
+          <li><strong>Key metric definitions:</strong>
+            <ul>
+              <li><code>HHI</code>: Sum of squared protocol market-share percentages <code>&Sigma;(s_i &times; 100)^2</code> on a 0–10,000 scale (&gt;2,500 indicates high concentration).</li>
+              <li><code>ERC-20 Circulating Supply</code>: Raw integer <code>totalSupply() / 10^decimals</code> read directly from contract storage, cross-checked against net zero-address <code>evt_Transfer</code> mints minus burns.</li>
+            </ul>
+          </li>
+          <li><strong>Scope differences vs. external aggregators (RWA.xyz / Etherscan):</strong> (1) Private-ledger issuances such as HSBC RedCoin (<code>FRS02</code>, distributed via PayMe and HSBC HK App without a public EVM contract) have zero public RPC footprint and are documented separately rather than interpolated; (2) governance/security tokens (<code>CFG</code>, <code>MPL</code>) reflect token supply rather than underlying loan-book AUM, which is why loan-book TVL is sourced from DefiLlama protocol adapters.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology &amp; 3-Layer Supply Reconciliation</h2>
+        <ul>
+          <li><strong>Exact-slug ETL + deterministic RPC ABI decoding:</strong> Avoids third-party paid indexers by pairing DefiLlama's free protocol endpoint with pure-Python 4-byte selector decoding (<code>0x06fdde03</code> name, <code>0x95d89b41</code> symbol, <code>0x313ce567</code> decimals, <code>0x18160ddd</code> totalSupply) and progressive block-window fallback for <code>eth_getLogs</code>.</li>
+          <li><strong>Four parameterized Trino / DuneSQL queries (<a href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker/sql" target="_blank" rel="noopener"><code>sql/01..04.sql</code></a>):</strong> Cover (1) daily zero-address mint/burn net supply &amp; USD valuation via dynamic <code>tokens.erc20</code> decimal joins, (2) holder-tier distribution &amp; Top-10 share, (3) HKD stablecoin transfer velocity &amp; &ge;$100k institutional flow filtering, and (4) permissioned (<code>OUSG</code>) vs. transferable (<code>USDY</code>) median ticket-size comparison.</li>
+          <li><strong>Rejected alternatives:</strong> Rejected fuzzy DefiLlama name search after early prototypes matched unrelated fork slugs; rejected paid Dune API execution for CI builds so every data check runs zero-cost and keyless; rejected treating <code>0x000...dEaD</code> transfers as supply burns because ERC-20 <code>totalSupply()</code> remains unchanged.</li>
+        </ul>
+
+        <h3>Three-Layer Supply &amp; Attribution Audit Rules</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Event / Check Layer</th><th>On-Chain Rule (<code>evt_Transfer</code> / RPC)</th><th>Effect on <code>totalSupply()</code></th><th>Audit &amp; Edge-Case Boundary</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Mint (Issuance)</strong></td><td><code>from == 0x000...0000</code> and <code>to != 0x0</code></td><td class="pos"><code>+value / 10^decimals</code></td><td>Triggered upon fiat/reserve subscription; note rebasing wrappers (<code>rUSDY</code>) accrue yield via share multipliers without emitting per-holder Mint logs.</td></tr>
+              <tr><td><strong>Burn (Redemption)</strong></td><td><code>to == 0x000...0000</code> and <code>from != 0x0</code></td><td class="neg"><code>-value / 10^decimals</code></td><td>Statutory redemption burn; transfers to <code>0x000...dEaD</code> or lock contracts are normal transfers and do <strong>not</strong> reduce <code>totalSupply()</code>.</td></tr>
+              <tr><td><strong>Normal Transfer</strong></td><td><code>from != 0x0</code> and <code>to != 0x0</code></td><td><code>0</code> (supply invariant)</td><td>Custody cold-to-hot sweeps and secondary settlement; transfers &ge;$100k enter institutional flow velocity metrics, never net issuance.</td></tr>
+              <tr><td><strong>Unattributed EOA</strong></td><td>No primary issuer FAQ or regulator filing</td><td>Held in circulating float</td><td>Labeled <code>Unverified EOA / Unknown Purpose</code>; heuristic cluster guesses are excluded from compliance-grade reporting.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        <svg viewBox="0 0 820 136" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F2 RWA On-Chain Tracker Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="134" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="18" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="86" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">1. INGESTION</text>
+  <text x="86" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">DefiLlama + ETH RPC</text>
+  <text x="86" y="83" text-anchor="middle" fill="#334155" font-size="9">Exact-slug TVL API</text>
+  <text x="86" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Keyless eth_call / logs</text>
+  <rect x="180" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="248" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">2. STORAGE &amp; SCHEMA</text>
+  <text x="248" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">CSV / JSON + SQL</text>
+  <text x="248" y="83" text-anchor="middle" fill="#334155" font-size="9">rwa_tvl_timeseries.csv</text>
+  <text x="248" y="98" text-anchor="middle" fill="#475569" font-size="8.5">onchain_erc20_supply.csv</text>
+  <rect x="342" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="410" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">3. RECONCILIATION</text>
+  <text x="410" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">3-Layer Supply Audit</text>
+  <text x="410" y="83" text-anchor="middle" fill="#334155" font-size="9">0x0 Mint/Burn vs dEaD</text>
+  <text x="410" y="98" text-anchor="middle" fill="#475569" font-size="8.5">HHI &amp; ticket tiers</text>
+  <rect x="504" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="572" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">4. VALIDATION</text>
+  <text x="572" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Bytecode &amp; Unit Tests</text>
+  <text x="572" y="83" text-anchor="middle" fill="#334155" font-size="9">6/6 tests passing</text>
+  <text x="572" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Caught 0-byte OUSG typo</text>
+  <rect x="666" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="734" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">5. PRESENTATION</text>
+  <text x="734" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Static Report + SQL</text>
+  <text x="734" y="83" text-anchor="middle" fill="#334155" font-size="9">3-color PNG charts</text>
+  <text x="734" y="98" text-anchor="middle" fill="#475569" font-size="8.5">4 DuneSQL queries</text>
+  <line x1="154" y1="68" x2="178" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="316" y1="68" x2="340" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="478" y1="68" x2="502" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="68" x2="664" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results</h2>
+
+        <h3>6.1 RWA TVL Trajectory by Asset Vertical</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Institutional &amp; PayFi credit dominates the tracked $2.84B RWA sample (76.7%), peaking above $3.4B in Q3 2026 before moderating in Q4, while Huma Finance grew +121.99% YoY against contractions in Ethena USDtb (-58.84% YoY) and Maple (-35.65% YoY).</div>
+        <figure>
+          <img src="../assets/rwa/fig1_rwa_tvl_by_vertical.png" alt="Stacked area chart of tracked RWA TVL across Private and PayFi Credit, Tokenized Treasuries, and Tokenized Real Estate through 2026-12-14" loading="lazy" />
+          <figcaption>Source: DefiLlama protocol API exact-slug ETL (trailing 365 days as of 2026-12-14). Palette limited to 3 colorblind-safe series.</figcaption>
+        </figure>
+
+        <h3>6.2 Protocol Concentration &amp; Market Share Snapshot</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Protocol market share is heavily top-heavy (HHI = 4,407): Maple Finance ($1,801.4M, 63.5%) and Huma Finance ($372.0M, 13.1%) capture 76.7% of tracked TVL, whereas individual tokenized Treasury wrappers remain fragmented across USDtb (12.4%), Frax USD (3.0%), and Sky RWA (2.5%).</div>
+        <figure>
+          <img src="../assets/rwa/fig2_rwa_protocol_concentration.png" alt="Horizontal bar chart of RWA protocol TVL and market share showing HHI 4407 and Top-2 share 76.7 percent as of 2026-12-14" loading="lazy" />
+          <figcaption>Source: fetch_rwa_metrics.py output table rwa_protocol_summary.csv (as of 2026-12-14).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Protocol</th><th>Vertical</th><th class="num">Latest TVL (USD)</th><th class="num">Share</th><th class="num">30d Change</th><th class="num">90d Change</th><th class="num">365d Change</th></tr>
+            </thead>
+            <tbody><tr><td><strong>Maple Finance</strong></td><td>Institutional Credit</td><td class='num'>$1,801.41M</td><td class='num'>63.54%</td><td class='num neg'>-23.84%</td><td class='num neg'>-36.93%</td><td class='num neg'>-35.65%</td></tr><tr><td><strong>Huma Finance</strong></td><td>PayFi &amp; Receivables Credit</td><td class='num'>$372.03M</td><td class='num'>13.12%</td><td class='num pos'>+0.94%</td><td class='num pos'>+16.22%</td><td class='num pos'>+121.99%</td></tr><tr><td><strong>Ethena USDtb</strong></td><td>Tokenized Treasuries</td><td class='num'>$350.57M</td><td class='num'>12.36%</td><td class='num pos'>+10.28%</td><td class='num neg'>-27.37%</td><td class='num neg'>-58.84%</td></tr><tr><td><strong>RealT</strong></td><td>Tokenized Real Estate</td><td class='num'>$155.07M</td><td class='num'>5.47%</td><td class='num pos'>+0.02%</td><td class='num neg'>-0.02%</td><td class='num neg'>-0.41%</td></tr><tr><td><strong>Frax USD</strong></td><td>Tokenized Treasuries</td><td class='num'>$85.97M</td><td class='num'>3.03%</td><td class='num neg'>-8.99%</td><td class='num neg'>-16.86%</td><td class='num pos'>+6.06%</td></tr><tr><td><strong>Sky RWA</strong></td><td>Tokenized Treasuries</td><td class='num'>$70.10M</td><td class='num'>2.47%</td><td class='num pos'>+14.34%</td><td class='num neg'>-2.95%</td><td class='num neg'>-24.35%</td></tr></tbody>
+          </table>
+        </div>
+
+        <h3>6.3 Live Ethereum Mainnet ERC-20 Contract Probe (2026-12-14)</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> All 6 SQL-tracked RWA and HKMA stablecoin contracts resolve live bytecode on Ethereum Mainnet; Anchorpoint's HKMA-licensed HKDAP (6 decimals, 1,945-byte proxy bytecode) reached 95.52M HKDAP total supply at Block #26,628,305.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Token (ERC-20 Name)</th><th>Category</th><th>Contract</th><th class="num">Dec</th><th class="num">Live <code>totalSupply()</code></th><th class="num">Bytecode</th><th class="num">Block</th></tr>
+            </thead>
+            <tbody><tr><td><strong>OUSG</strong> (Ondo Short-Term U.S. Government Bond Fund)</td><td>Tokenized Treasury</td><td><code>0x1B19C1...Bbee92</code></td><td class='num'>18</td><td class='num'><strong>1,095,536.94</strong></td><td class='num'>2,079 B</td><td class='num'>#26,628,301</td></tr><tr><td><strong>USDY</strong> (Ondo U.S. Dollar Yield)</td><td>Tokenized Treasury</td><td><code>0x96F6eF...CB985C</code></td><td class='num'>18</td><td class='num'><strong>1,087,151,964.15</strong></td><td class='num'>2,079 B</td><td class='num'>#26,628,302</td></tr><tr><td><strong>rUSDY</strong> (Ondo U.S. Dollar Yield (Rebasing))</td><td>Tokenized Treasury</td><td><code>0xaf37c1...26b879</code></td><td class='num'>18</td><td class='num'><strong>5,653,451.32</strong></td><td class='num'>2,079 B</td><td class='num'>#26,628,302</td></tr><tr><td><strong>CFG</strong> (Centrifuge)</td><td>Private Credit / RWA Infra</td><td><code>0xcccCCC...4e8A94</code></td><td class='num'>18</td><td class='num'><strong>705,907,685.31</strong></td><td class='num'>8,108 B</td><td class='num'>#26,628,303</td></tr><tr><td><strong>MPL</strong> (Maple Token)</td><td>Private Credit</td><td><code>0x33349B...F935e6</code></td><td class='num'>18</td><td class='num'><strong>10,000,000.00</strong></td><td class='num'>6,746 B</td><td class='num'>#26,628,304</td></tr><tr><td><strong>HKDAP</strong> (HKD At Par)</td><td>HKMA FRS01 Regulated Stablecoin (HKD)</td><td><code>0x876223...Bed6cA</code></td><td class='num'>6</td><td class='num'><strong>95,517,928.91</strong></td><td class='num'>1,945 B</td><td class='num'>#26,628,305</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation, Sensitivity &amp; Test Coverage</h2>
+        <ul>
+          <li><strong>Automated unit test suite (<code>tests/test_rwa_tracker.py</code> — 6/6 passing in 0.05s):</strong>
+            <ul>
+              <li><code>test_transfer_mint_burn_and_dead_sink_reconciliation</code>: Confirms zero-address mints (<code>+500</code>) and burns (<code>-125</code>) update supply while transfers to <code>0x000...dEaD</code> report <code>total_supply_delta = 0.0</code>.</li>
+              <li><code>test_abi_decoders_and_sql_contract_alignment</code>: Verifies raw EVM hex decoding for <code>uint256</code> and dynamic ABI strings (<code>"HKDAP"</code>) across all 6 contracts.</li>
+              <li><code>test_hhi_and_top_share</code> &amp; <code>test_ticket_size_bucketing</code>: Validates HHI bounds (4 equal holders &rarr; <code>HHI = 2,500</code>) and tier classification.</li>
+              <li><code>test_sql_files_present_and_nonempty</code>: Asserts all 4 Trino SQL scripts join <code>tokens.erc20</code> dynamically rather than hardcoding 18 decimals (which would understate 6-decimal <code>HKDAP</code> by <code>10^12</code>).</li>
+            </ul>
+          </li>
+          <li><strong>Cross-temporal RPC check on <code>HKDAP</code>:</strong> Confirmed supply expansion from <code>68,104,053.91 HKDAP</code> (Block <code>#26,554,484</code> on 2026-12-04) to <code>95,517,928.91 HKDAP</code> (Block <code>#26,628,305</code> on 2026-12-14) with identical <code>1,945</code>-byte contract code and <code>6</code> decimals.</li>
+          <li><strong>Companion GBA receivable unit-economics sensitivity (Case Study in <code>rwa-tokenomics/02_hk_rwa_research_report</code>):</strong> Modeled an illustrative $50M short-duration trade-receivable tokenization vehicle to test fee drag — showing net investor yield clears T-bill hurdles only when annual servicing + legal/SPV overhead stays below ~145 bps.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Private bank DLT blind spot:</strong> Public Ethereum RPC and DefiLlama adapters cannot observe closed-loop bank ledgers (e.g., HSBC RedCoin <code>FRS02</code> or bilateral tokenized deposits under HKMA Project Ensemble).</li>
+          <li><strong>Public RPC log-window throttling:</strong> Free public JSON-RPC endpoints cap <code>eth_getLogs</code> range scans to ~1,000–2,000 blocks. Full genesis-to-head holder balance reconstruction requires running the included DuneSQL queries on an indexed warehouse.</li>
+          <li><strong>Multi-chain supply split:</strong> Tokens such as <code>USDY</code> also circulate on Solana, Arbitrum, and Mantle; Ethereum Mainnet <code>totalSupply()</code> measures the L1 contract tranche rather than omnichain issuer AUM.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Tested on Python 3.12 with <code>pandas&gt;=2.2</code>, <code>numpy&gt;=1.26</code>, <code>matplotlib&gt;=3.9</code>, and <code>requests&gt;=2.32</code>. Uses keyless public endpoints (plus offline <code>--render-cached</code> / <code>--demo</code> modes).</p>
+<pre><code>cd rwa-tokenomics/01_hk_rwa_dune_tracker
+python3 scripts/fetch_rwa_metrics.py --render-cached   # or omit --render-cached to pull fresh DefiLlama TVL
+python3 scripts/probe_rwa_contracts.py                 # probes live Ethereum Mainnet bytecode &amp; totalSupply()
+python3 tests/test_rwa_tracker.py                      # runs 6/6 reconciliation, ABI &amp; SQL tests</code></pre>
+        <p>Expected output: JSON KPI summary (<code>total_tracked_tvl_usd: 2835147823.0</code>), 6-contract Ethereum Mainnet table in <code>data/onchain_erc20_supply.csv</code>, 2 PNG charts in <code>charts/</code>, and <code>Ran 6 tests ... OK</code>.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Source Code &amp; Deliverables</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Python &amp; SQL Repository</a>
+          <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker/data" target="_blank" rel="noopener">Download TVL &amp; RPC CSVs</a>
+          <a class="btn btn-secondary" href="../index.html">Return to Portfolio</a>
+        </div>
+        <p style="margin-top:0.7rem;font-size:0.83rem;color:var(--faint)">Includes a local Streamlit explorer (<code>streamlit run app.py</code>); hosted as static HTML + committed CSV/JSON outputs so data snapshots remain permanently auditable without server cold-starts.</p>
+      </section>
+
+    </main>
+    <footer>
+      Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

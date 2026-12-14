@@ -1,0 +1,133 @@
+{
+  "ofac_publish_date": "12/02/2026",
+  "ofac_record_count": 19630,
+  "xml_last_modified_gmt": "2026-12-02 14:33:16 GMT",
+  "csv_last_modified_gmt": "2026-12-02 14:33:19 GMT",
+  "audited_entities": 3,
+  "total_xml_address_fields": 66,
+  "total_xml_unique_addresses": 65,
+  "total_csv_retained_unique": 28,
+  "total_csv_dropped_unique": 37,
+  "overall_csv_truncation_fn_rate_pct": 56.92,
+  "address_pipelines": [
+    {
+      "pipeline": "A. sdn.csv + Raw Case-Sensitive Match",
+      "total_queries": 100,
+      "sanctioned_queries": 80,
+      "tp": 28,
+      "fn": 52,
+      "fp": 0,
+      "tn": 20,
+      "invalid_checksum_rejected": 0,
+      "recall_pct": 35.0,
+      "precision_pct": 100.0,
+      "fn_rate_pct": 65.0
+    },
+    {
+      "pipeline": "B. sdn.csv + Multi-Chain Canonical Match",
+      "total_queries": 100,
+      "sanctioned_queries": 80,
+      "tp": 43,
+      "fn": 37,
+      "fp": 0,
+      "tn": 20,
+      "invalid_checksum_rejected": 10,
+      "recall_pct": 53.75,
+      "precision_pct": 100.0,
+      "fn_rate_pct": 46.25
+    },
+    {
+      "pipeline": "C. sdn.xml + Raw Case-Sensitive Match",
+      "total_queries": 100,
+      "sanctioned_queries": 80,
+      "tp": 65,
+      "fn": 15,
+      "fp": 0,
+      "tn": 20,
+      "invalid_checksum_rejected": 0,
+      "recall_pct": 81.25,
+      "precision_pct": 100.0,
+      "fn_rate_pct": 18.75
+    },
+    {
+      "pipeline": "D. sdn.xml + Multi-Chain Checksum & Canonical Match",
+      "total_queries": 100,
+      "sanctioned_queries": 80,
+      "tp": 80,
+      "fn": 0,
+      "fp": 0,
+      "tn": 20,
+      "invalid_checksum_rejected": 10,
+      "recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "fn_rate_pct": 0.0
+    }
+  ],
+  "name_threshold_sweep": [
+    {
+      "configuration": "Exact Uppercase String Match",
+      "threshold": "Exact",
+      "tp": 5,
+      "fn": 11,
+      "fp": 0,
+      "tn": 24,
+      "recall_pct": 31.25,
+      "precision_pct": 100.0,
+      "f1_pct": 47.62,
+      "false_positive_rate_pct": 0.0,
+      "review_alert_rate_pct": 12.5
+    },
+    {
+      "configuration": "Fuzzy Token-Composite >= 0.65 (Loose)",
+      "threshold": "0.65",
+      "tp": 16,
+      "fn": 0,
+      "fp": 3,
+      "tn": 21,
+      "recall_pct": 100.0,
+      "precision_pct": 84.21,
+      "f1_pct": 91.43,
+      "false_positive_rate_pct": 12.5,
+      "review_alert_rate_pct": 47.5
+    },
+    {
+      "configuration": "Fuzzy Token-Composite >= 0.75 (Balanced)",
+      "threshold": "0.75",
+      "tp": 13,
+      "fn": 3,
+      "fp": 1,
+      "tn": 23,
+      "recall_pct": 81.25,
+      "precision_pct": 92.86,
+      "f1_pct": 86.67,
+      "false_positive_rate_pct": 4.17,
+      "review_alert_rate_pct": 35.0
+    },
+    {
+      "configuration": "Fuzzy Token-Composite >= 0.82 (Production Default)",
+      "threshold": "0.82",
+      "tp": 13,
+      "fn": 3,
+      "fp": 0,
+      "tn": 24,
+      "recall_pct": 81.25,
+      "precision_pct": 100.0,
+      "f1_pct": 89.66,
+      "false_positive_rate_pct": 0.0,
+      "review_alert_rate_pct": 32.5
+    },
+    {
+      "configuration": "Fuzzy Token-Composite >= 0.90 (Strict)",
+      "threshold": "0.90",
+      "tp": 13,
+      "fn": 3,
+      "fp": 0,
+      "tn": 24,
+      "recall_pct": 81.25,
+      "precision_pct": 100.0,
+      "f1_pct": 89.66,
+      "false_positive_rate_pct": 0.0,
+      "review_alert_rate_pct": 32.5
+    }
+  ]
+}

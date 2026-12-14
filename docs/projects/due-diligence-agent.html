@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Due Diligence Agent — Multi-Agent Company Research System | Zhikang Xu</title>
+  <meta name="description" content="Two-phase parallel multi-agent company due diligence application (5 domain specialists + 3 competitor benchmarks) with Tavily/Parallel search failover, 240s timeout isolation, 7/7 unit tests, and live Gradio Space." />
+  <meta property="og:title" content="Due Diligence Agent — Multi-Agent Company Research System — Zhikang Xu" />
+  <meta property="og:description" content="Two-phase parallel multi-agent company due diligence application (5 domain specialists + 3 competitor benchmarks) with Tavily/Parallel search failover, 240s timeout isolation, 7/7 unit tests, and live Gradio Space." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/due-diligence-agent.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Portfolio</a><a class="nav-link" href="funding-basis.html">F1 Funding &amp; Basis</a><a class="nav-link" href="hk-rwa-onchain.html">F2 HK RWA</a><a class="nav-link" href="ofac-compliance.html">F3 OFAC Screening</a><a class="nav-link" href="industrial-vision-qc.html">F4 Vision QC</a><a class="nav-link" href="../index.html#index">Index</a><a class="nav-link" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Project Index · AI Automation &amp; Multi-Agent Engineering · Personal Project</div>
+      <h1>Due Diligence Agent — Multi-Agent Company Research System</h1>
+      <p class="lead">Fault-isolated two-phase multi-agent research workflow (5 domain specialists + 3 parallel peer benchmarks) with dual-provider search failover, 240-second per-agent guardrails, and live Hugging Face Space deployment.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank" rel="noopener">Launch Live Hugging Face Space</a><a class="btn btn-secondary" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank" rel="noopener">View Source Repository</a><a class="btn btn-secondary" href="https://coderplayer66.github.io/due-diligence-agent/" target="_blank" rel="noopener">Dedicated Architecture Site</a>
+      </div>
+      <div class="kpi-strip">
+        
+        <a class="kpi-card" href="#methodology">
+          <div class="kpi-val">5 + 3 Agents</div>
+          <div class="kpi-lbl">Two-Phase Parallel Graph</div>
+          <div class="kpi-meta">5 specialist + 3 peer benchmark</div>
+        </a>
+        <a class="kpi-card" href="#methodology">
+          <div class="kpi-val">240s Guard</div>
+          <div class="kpi-lbl">Per-Agent Fault Isolation</div>
+          <div class="kpi-meta">Partial failure != pipeline crash</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">7 / 7 Tests</div>
+          <div class="kpi-lbl">Offline Unit Test Suite</div>
+          <div class="kpi-meta">Failover, timeout &amp; export checks</div>
+        </a>
+        <a class="kpi-card" href="#links">
+          <div class="kpi-val">Live Space</div>
+          <div class="kpi-lbl">Gradio 6.14 Deployment</div>
+          <div class="kpi-meta">Worker thread + 5s status poll</div>
+        </a>
+      </div>
+    </header>
+    <main>
+
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Applied AI engineering question:</strong> How can multi-source corporate due diligence (corporate profile, financial health, litigation &amp; regulatory exposure, news reputation, and competitor benchmarking) be automated via LLM agents without single-provider search outages, hung agent branches, or host-filesystem path leaks?</p>
+        <p><strong>Why it matters:</strong> Single-prompt LLM company summaries routinely hallucinate financial figures, disconnect over long HTTP waits, or stall indefinitely when a search API times out. Production research tools require bounded branch deadlines, search provider failover, isolated workspace paths, and deterministic offline tests.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <ul>
+          <li><strong>Two-phase parallel DeepAgents orchestration:</strong> Built a multi-agent research workflow (<code>DeepAgents 0.6.1</code> + <code>LangChain</code> + <code>DeepSeek API</code>) executing <strong>5 parallel Phase-1 research branches</strong> (<code>corporate-profile</code>, <code>financial-health</code>, <code>litigation-regulatory</code>, <code>news-reputation</code>, and <code>competitive-landscape</code>), extracting <code>## Top 3 Competitors</code> to trigger <strong>3 parallel Phase-2 peer-benchmark branches</strong>, and synthesizing bilingual workpapers.</li>
+          <li><strong>Fault isolation, search failover &amp; path sandboxing:</strong> Enforces a strict <strong>240-second deadline per branch and LLM call</strong> (recording timed-out branches as explicit confidence limitations rather than crashing the run), falls back automatically from <strong>Tavily Search</strong> to <strong>Parallel Task API</strong> (<code>SEARCH_PROVIDER=auto</code>), runs jobs in a background worker thread with 5-second Gradio log polling, and isolates agent file writes inside <code>reports/&lt;run-id&gt;/</code> via a virtual <code>FilesystemBackend</code>.</li>
+          <li><strong>Verified &amp; deployed:</strong> Ships with <strong>7/7 offline unit tests</strong> and runs live on Hugging Face Spaces with a 100-run indexed audit history (<code>reports/history.json</code>).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Input / Output Schema</h2>
+        <ul>
+          <li><strong>Live retrieval sources:</strong> Public corporate filings, SEC 10-K/8-K disclosures, litigation/regulatory announcements, and primary news queried dynamically via Tavily Search (primary) and Parallel Task API (fallback).</li>
+          <li><strong>Workspace artifact contract (<code>reports/&lt;run-id&gt;/</code>):</strong>
+            <ul>
+              <li><code>status.json</code> &amp; <code>run.log</code>: Real-time branch progress polled every ~5 seconds by the Gradio UI thread to prevent Hugging Face Spaces HTTP proxy disconnects.</li>
+              <li>Phase-1 &amp; Phase-2 Markdown workpapers: Individual domain and competitor files mapped through virtual agent paths into the sandboxed run directory.</li>
+              <li><code>reports/history.json</code>: Rolling index of the latest 100 runs with timestamps, target metadata, and downloadable report artifacts.</li>
+            </ul>
+          </li>
+          <li><strong>Scope boundary:</strong> Operates strictly on public web sources; does not query paywalled financial terminals (Bloomberg, PitchBook, CapIQ).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology</h2>
+        <ul>
+          <li><strong>Two-phase fan-out / fan-in decomposition:</strong> Separating Phase-1 domain investigation (5 branches) from Phase-2 competitive benchmarking (3 branches triggered from Phase-1's <code>## Top 3 Competitors</code> section) grounds peer comparisons in retrieved evidence rather than zero-shot LLM recall.</li>
+          <li><strong>Virtual filesystem sandboxing:</strong> Agent file operations (e.g., writing <code>/final-report.md</code>) are intercepted and rooted strictly under <code>reports/&lt;run-id&gt;/</code>, preventing cross-run collisions and arbitrary host path writes.</li>
+          <li><strong>Rejected alternatives:</strong> Rejected synchronous Gradio request handlers (which dropped connections on &gt;60s Spaces proxy timeouts); rejected unbounded agent loops and single-provider search coupling.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        <svg viewBox="0 0 820 136" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Due Diligence Multi-Agent Workflow Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="134" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="18" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="86" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">1. QUERY &amp; SEARCH</text>
+  <text x="86" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Tavily -&gt; Parallel</text>
+  <text x="86" y="83" text-anchor="middle" fill="#334155" font-size="9">AUTO provider mode</text>
+  <text x="86" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Automatic API failover</text>
+  <rect x="180" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="248" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">2. PHASE 1 (5x)</text>
+  <text x="248" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Domain Branches</text>
+  <text x="248" y="83" text-anchor="middle" fill="#334155" font-size="9">Profile, Fin, Legal, News</text>
+  <text x="248" y="98" text-anchor="middle" fill="#475569" font-size="8.5">240s deadline isolation</text>
+  <rect x="342" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="410" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">3. PHASE 2 (3x)</text>
+  <text x="410" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Peer Benchmarking</text>
+  <text x="410" y="83" text-anchor="middle" fill="#334155" font-size="9">## Top 3 Competitors</text>
+  <text x="410" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Parallel peer dossiers</text>
+  <rect x="504" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="572" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">4. SYNTHESIS</text>
+  <text x="572" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">FilesystemBackend</text>
+  <text x="572" y="83" text-anchor="middle" fill="#334155" font-size="9">reports/&lt;run-id&gt;/ sandbox</text>
+  <text x="572" y="98" text-anchor="middle" fill="#475569" font-size="8.5">7/7 offline unit tests</text>
+  <rect x="666" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="734" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">5. DELIVERY</text>
+  <text x="734" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Gradio + HF Space</text>
+  <text x="734" y="83" text-anchor="middle" fill="#334155" font-size="9">5s background polling</text>
+  <text x="734" y="98" text-anchor="middle" fill="#475569" font-size="8.5">100-run audit trail</text>
+  <line x1="154" y1="68" x2="178" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="316" y1="68" x2="340" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="478" y1="68" x2="502" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="68" x2="664" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results &amp; Operational Characteristics</h2>
+        <div class="takeaway"><strong>What this tells you:</strong> Combining 240-second branch deadlines with background-thread 5-second status polling prevents both hung subagents and HTTP gateway timeouts across 8 concurrent research branches.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>System Layer</th><th>Mechanism</th><th class="num">Bound / Cadence</th><th>Failure-Handling Behavior</th><th>Verification</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Search Backend</strong></td><td><code>SEARCH_PROVIDER=auto</code></td><td class="num">Per tool call</td><td>Tavily Search primary &rarr; automatic Parallel Task API fallback</td><td>Offline unit test</td></tr>
+              <tr><td><strong>Phase 1 Specialists</strong></td><td>5 parallel domain branches</td><td class="num">240s / branch</td><td>Timed-out branch logged as confidence limitation; run completes</td><td>Offline unit test</td></tr>
+              <tr><td><strong>Phase 2 Peer Graph</strong></td><td>3 parallel competitor branches</td><td class="num">240s / branch</td><td>Triggered dynamically from <code>## Top 3 Competitors</code> heading</td><td>Competitor parser test</td></tr>
+              <tr><td><strong>UI &amp; Storage</strong></td><td>Worker thread + <code>FilesystemBackend</code></td><td class="num">5s poll / 100 runs</td><td>Polls <code>status.json</code> &amp; <code>run.log</code>; isolates writes per run ID</td><td>Sandbox &amp; history tests</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation &amp; Test Coverage</h2>
+        <ul>
+          <li><strong>Offline deterministic unit suite (<code>tests/</code> in <code>due-diligence-agent</code> — 7/7 passing):</strong> Covers search provider auto-selection and fallback, competitor heading extraction, virtual path sandboxing inside <code>reports/&lt;run-id&gt;/</code>, timeout/error status recording, and 100-run history index management.</li>
+          <li><strong>Zero-key CI compatibility:</strong> All 7 unit tests run offline without consuming DeepSeek, Tavily, or Parallel API quotas, and an archived full run (<code>examples/figma-inc-full-report.md</code>) provides deterministic regression inspection.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Public-web evidence ceiling:</strong> For early-stage private companies or stealth Web3 entities, public web search often surfaces press releases rather than audited financial statements; missing revenue/margin figures are marked unavailable rather than estimated.</li>
+          <li><strong>Entity disambiguation risk:</strong> Companies sharing common names across jurisdictions can contaminate search snippets unless the user supplies a domain or jurisdiction hint in the prompt.</li>
+          <li><strong>Interactive latency &amp; API cost:</strong> Full 8-agent execution consumes ~45–130 seconds and live LLM + search API credits on the hosted Hugging Face Space.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Tested on Python 3.12. Offline unit tests require zero API keys; running live research locally requires an LLM API key plus <code>TAVILY_API_KEY</code> (or <code>PARALLEL_API_KEY</code>).</p>
+<pre><code>git clone https://github.com/Coderplayer66/due-diligence-agent.git
+cd due-diligence-agent
+python3 -m unittest discover -s tests -v    # runs 7/7 offline failover, timeout &amp; export unit tests
+python3 app.py                              # launches local Gradio UI (requires .env API keys for live queries)</code></pre>
+        <p>Expected output: <code>Ran 7 tests ... OK</code> in offline test mode; local Gradio server on <code>http://127.0.0.1:7860</code> when launched with API credentials.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Live Demo &amp; Source Code</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank" rel="noopener">Try Live Hugging Face Space</a>
+          <a class="btn btn-secondary" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank" rel="noopener">View GitHub Repository</a>
+          <a class="btn btn-secondary" href="https://coderplayer66.github.io/due-diligence-agent/" target="_blank" rel="noopener">Architecture Walkthrough Site</a>
+        </div>
+      </section>
+
+    </main>
+    <footer>
+      Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

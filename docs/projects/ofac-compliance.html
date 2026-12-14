@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F3: OFAC SDN Sanctions Screening &amp; Multi-Chain Compliance Audit | Zhikang Xu</title>
+  <meta name="description" content="Empirical audit of OFAC sdn.csv 1,000-character truncation (56.92% false-negative address drop vs sdn.xml), zero-dependency Keccak-256/Base58Check canonical screening, and entity-name fuzzy threshold sensitivity." />
+  <meta property="og:title" content="F3: OFAC SDN Sanctions Screening &amp; Multi-Chain Compliance Audit — Zhikang Xu" />
+  <meta property="og:description" content="Empirical audit of OFAC sdn.csv 1,000-character truncation (56.92% false-negative address drop vs sdn.xml), zero-dependency Keccak-256/Base58Check canonical screening, and entity-name fuzzy threshold sensitivity." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/ofac-compliance.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Portfolio</a><a class="nav-link" href="funding-basis.html">F1 Funding &amp; Basis</a><a class="nav-link" href="hk-rwa-onchain.html">F2 HK RWA</a><a class="nav-link active" href="ofac-compliance.html">F3 OFAC Screening</a><a class="nav-link" href="industrial-vision-qc.html">F4 Vision QC</a><a class="nav-link" href="../index.html#index">Index</a><a class="nav-link" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Flagship F3 · Compliance &amp; Sanctions Data · Personal Project</div>
+      <h1>OFAC SDN Screening &amp; Multi-Chain Compliance Audit</h1>
+      <p class="lead">Quantifying silent false negatives in legacy OFAC CSV feeds (37 of 65 unique addresses dropped), verifying 67/67 multi-chain cryptographic checksums, and benchmarking fuzzy counterparty-name thresholds against Hong Kong licensed institutions.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/tools" target="_blank" rel="noopener">View Screening Engine Code</a><a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">Inspect Evidence Pack</a><a class="btn btn-secondary" href="hk-regulatory-register.html">HK VATP Register Page</a>
+      </div>
+      <div class="kpi-strip">
+        
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">56.9% FN</div>
+          <div class="kpi-lbl">OFAC sdn.csv Truncation Loss</div>
+          <div class="kpi-meta">37/65 unique addrs dropped</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">100% / 0 FP</div>
+          <div class="kpi-lbl">XML + Canonical Recall</div>
+          <div class="kpi-meta">100-query multi-chain benchmark</div>
+        </a>
+        <a class="kpi-card" href="#data">
+          <div class="kpi-val">67 / 67</div>
+          <div class="kpi-lbl">Cryptographic Checksums</div>
+          <div class="kpi-meta">ETH EIP-55 · BTC/TRX Base58Check</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">7 / 7 Tests</div>
+          <div class="kpi-lbl">Zero-Dependency Validation</div>
+          <div class="kpi-meta">OFAC snapshot 2026-12-02</div>
+        </a>
+      </div>
+    </header>
+    <main>
+
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Compliance engineering question:</strong> How many sanctioned cryptocurrency addresses are silently missed when a screening pipeline ingests OFAC's human-readable <code>sdn.csv</code> instead of structured <code>sdn.xml</code>, and how do address canonicalization and fuzzy entity-name thresholds trade off false negatives against compliance review overload?</p>
+        <p><strong>Why it matters:</strong> Under Hong Kong's Cap. 615 AML/CTF guidelines and Cap. 656 stablecoin rules, licensed VATPs and stablecoin issuers must screen wallet addresses and Travel Rule counterparty names before settlement. An ingestion truncation bug or case-sensitive hex mismatch creates silent sanctions exposure before any risk score is even computed.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <ul>
+          <li><strong>56.92% silent false-negative rate from <code>sdn.csv</code> remarks truncation (as of 2026-12-02):</strong> Across 3 major crypto-designated SDN entities (<code>LAZARUS GROUP</code> UID 27307, <code>GARANTEX EUROPE OU</code> UID 36025, <code>BLENDER.IO</code> UID 37070), official <code>sdn.xml</code> lists <strong>66 address fields (65 unique addresses)</strong>, whereas <code>sdn.csv</code> truncates its remarks column at 1,000 characters — retaining only <strong>28 unique addresses</strong> and silently dropping <strong>37 unique sanctioned wallets</strong> (including 35 of Blender.io's 45 unique Bitcoin addresses and 2 of Garantex's 3 TRON addresses).</li>
+          <li><strong>Multi-chain canonicalization closes the remaining 18.75% recall gap:</strong> On a 100-query multi-chain benchmark (80 sanctioned queries including lowercase EVM RPC log addresses, 10 checksum-corrupted inputs, 10 benign RWA/stablecoin contracts), naive <code>sdn.csv</code> + raw string matching caught just <strong>35.00%</strong> (52 FN), <code>sdn.xml</code> + raw string matching caught <strong>81.25%</strong> (missing all 15 lowercase ETH log queries), and <strong><code>sdn.xml</code> + EIP-55 / Base58Check canonicalization achieved 100.00% recall with 0 false positives</strong> while rejecting 10/10 corrupted checksums prior to lookup.</li>
+          <li><strong>Entity-name fuzzy threshold trade-off:</strong> Evaluating 5 configurations across 40 entity queries (16 sanctioned aliases/typos + 24 benign counterparties including all 15 SFC/HKMA-licensed HK institutions) shows exact string matching achieves only <strong>31.25% recall</strong>, a loose <code>0.65</code> threshold achieves <strong>100.00% recall</strong> at a <strong>12.50% false-positive rate</strong> (flagging benign lookalikes such as <em>Lazarus Asset Management</em>), and a <code>0.82</code> threshold delivers <strong>100.00% precision (0% FP on all 15 HK licensees)</strong> at <strong>81.25% recall</strong> — motivating a two-tier <code>0.65</code> analyst queue + <code>0.82</code> auto-hold policy.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Definitions</h2>
+        <ul>
+          <li><strong>Primary sanctions snapshot:</strong> U.S. Treasury OFAC Specially Designated Nationals publication (<code>Publish_Date: 12/02/2026</code>, <code>Record_Count: 19,630</code>), comparing same-day <code>sdn.xml</code> (<code>Last-Modified: 2026-12-02 14:33:16 GMT</code>) against <code>sdn.csv</code> (<code>Last-Modified: 2026-12-02 14:33:19 GMT</code>). Archived in <code>evidence/2026-12-02_ofac_sdn_three_entities.json</code>.</li>
+          <li><strong>Verified address corpus (67 rows):</strong> 66 official OFAC XML digital currency address rows across <code>ETH</code> (15), <code>XBT</code> (47 fields / 46 unique; <code>3F6bbvS1krsc1qR8FsbTDfYQyvkMm3QvmR</code> appears twice under XML field UIDs <code>151501</code> and <code>151507</code>), <code>USDT</code> Omni (1), and <code>TRX</code> (3), plus 1 official HKMA-licensed <code>HKDAP</code> contract from Anchorpoint's FAQ (<code>0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA</code>).</li>
+          <li><strong>Benign counterparty set (24 entities):</strong> All 13 SFC-licensed VATP legal names (updated 16 Oct 2026), both HKMA Cap. 656 stablecoin licensees (revised 23 Apr 2026), and 9 lookalike non-sanctioned organizations (e.g., <em>Blender Foundation</em>, <em>Blender Institute B.V.</em>, <em>Lazarus Asset Management Limited</em>, <em>Garant Logistics Europe GmbH</em>).</li>
+          <li><strong>Evidence boundary:</strong> Presence on OFAC's SDN list establishes official U.S. designation of those exact strings as of 2026-12-02; it does not imply nexus with any Hong Kong licensed institution, and unverified third-party explorer tags are segregated from primary regulator evidence.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology</h2>
+        <ul>
+          <li><strong>Zero-dependency cryptographic validation (<code>tools/address_check.py</code>):</strong>
+            <ul>
+              <li><em>Ethereum (EIP-55):</em> Implements pure-Python 24-round Keccak-f[1600] (original <code>0x01</code> Keccak padding, distinct from NIST SHA-3 <code>0x06</code>) so mixed-case checksum verification and canonical lowercasing run identically with or without <code>eth_utils</code> installed.</li>
+              <li><em>Bitcoin, Omni USDT &amp; TRON:</em> Implements Base58Check double-SHA256 checksum verification plus version-byte enforcement (<code>0x00</code> BTC P2PKH, <code>0x05</code> BTC/Omni P2SH, <code>0x41</code> TRON mainnet) and Bech32 (<code>bc1</code>) polymod verification.</li>
+            </ul>
+          </li>
+          <li><strong>Entity-name normalization &amp; composite similarity (<code>tools/sdn_screener.py</code>):</strong> Strips Unicode diacritics (e.g., Estonian <code>O&Uuml;</code> &rarr; <code>ou</code>), removes corporate legal suffixes (<code>Limited</code>, <code>LLC</code>, <code>O&Uuml;</code>, <code>GmbH</code>, <code>B.V.</code>) so benign firms sharing legal boilerplate do not collide, and computes a weighted similarity <code>0.45 &times; TokenSortRatio + 0.35 &times; FullCoreRatio + 0.20 &times; LeadIdentifierRatio</code>.</li>
+          <li><strong>Why this method (and rejected alternatives):</strong> Raw Levenshtein distance on unnormalized strings produced severe false positives between unrelated companies ending in <code>Europe Limited</code> or <code>Hong Kong Limited</code>; pure exact matching missed 11 of 16 realistic alias/punctuation/diacritic variants.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        <svg viewBox="0 0 820 136" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F3 OFAC Sanctions Screening Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="134" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="18" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="86" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">1. INGESTION</text>
+  <text x="86" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">OFAC XML vs CSV</text>
+  <text x="86" y="83" text-anchor="middle" fill="#334155" font-size="9">19,630 SDN records</text>
+  <text x="86" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Publish 12/02/2026</text>
+  <rect x="180" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="248" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">2. CANONICALIZATION</text>
+  <text x="248" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Keccak &amp; Base58Check</text>
+  <text x="248" y="83" text-anchor="middle" fill="#334155" font-size="9">EIP-55 lowercase key</text>
+  <text x="248" y="98" text-anchor="middle" fill="#475569" font-size="8.5">0x00 / 0x05 / 0x41 byte</text>
+  <rect x="342" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="410" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">3. MATCHING ENGINE</text>
+  <text x="410" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Address + Name Fuzzy</text>
+  <text x="410" y="83" text-anchor="middle" fill="#334155" font-size="9">100-query address suite</text>
+  <text x="410" y="98" text-anchor="middle" fill="#475569" font-size="8.5">40-entity token blend</text>
+  <rect x="504" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="572" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">4. VALIDATION</text>
+  <text x="572" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Truncation &amp; FP/FN</text>
+  <text x="572" y="83" text-anchor="middle" fill="#334155" font-size="9">5 thresholds swept</text>
+  <text x="572" y="98" text-anchor="middle" fill="#475569" font-size="8.5">7/7 unit tests passing</text>
+  <rect x="666" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="734" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">5. AUDIT OUTPUT</text>
+  <text x="734" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Evidence &amp; CSVs</text>
+  <text x="734" y="83" text-anchor="middle" fill="#334155" font-size="9">Confidence grading</text>
+  <text x="734" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Static compliance report</text>
+  <line x1="154" y1="68" x2="178" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="316" y1="68" x2="340" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="478" y1="68" x2="502" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="68" x2="664" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results</h2>
+
+        <h3>6.1 Ingestion Truncation Audit &amp; Multi-Chain Address Pipeline Recall</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Left: OFAC's 1,000-character sdn.csv remarks cap drops 77.8% of Blender.io's unique Bitcoin addresses (35 of 45 missed) and 16.7% of Garantex's addresses (2 of 12 missed). Right: Switching to sdn.xml + canonical multi-chain validation lifts sanctioned-query recall from 35.0% to 100.0% at zero false-positive cost.</div>
+        <figure>
+          <img src="../assets/ofac/fig1_ofac_truncation_and_pipeline_recall.png" alt="Two-panel chart showing OFAC sdn.csv address truncation counts by entity on the left and multi-chain address screening recall across four pipelines on the right" loading="lazy" />
+          <figcaption>Source: sdn_screener.py audit of official OFAC SDN XML vs CSV (Publish_Date 12/02/2026, n = 66 XML fields / 65 unique addresses; 100-query screening suite).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>SDN Entity</th><th class="num">UID</th><th>Programs</th><th class="num">XML Fields</th><th class="num">XML Unique</th><th class="num">Full Remark Length</th><th class="num">CSV Kept</th><th class="num">CSV Dropped (FN Rate)</th></tr>
+            </thead>
+            <tbody><tr><td><strong>LAZARUS GROUP</strong></td><td class='num'>27307</td><td>DPRK3</td><td class='num'>8</td><td class='num'>8</td><td class='num'>599 chars</td><td class='num'>8</td><td class='num pos'><strong>0 (0.0%)</strong></td></tr><tr><td><strong>GARANTEX EUROPE OU</strong></td><td class='num'>36025</td><td>CYBER4, RUSSIA-EO14024</td><td class='num'>12</td><td class='num'>12</td><td class='num'>860 chars</td><td class='num'>10</td><td class='num neg'><strong>2 (16.7%)</strong></td></tr><tr><td><strong>BLENDER.IO</strong></td><td class='num'>37070</td><td>CYBER2</td><td class='num'>46</td><td class='num'>45</td><td class='num'>3,081 chars</td><td class='num'>10</td><td class='num neg'><strong>35 (77.8%)</strong></td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Address Screening Pipeline</th><th class="num">Sanctioned Hits</th><th class="num">False Neg.</th><th class="num">False Pos.</th><th class="num">Bad Checksums Caught</th><th class="num">Recall</th><th class="num">Precision</th></tr>
+            </thead>
+            <tbody><tr><td><strong>A. sdn.csv + Raw Case-Sensitive Match</strong></td><td class='num'>28 / 80</td><td class='num'>52</td><td class='num'>0</td><td class='num'>0 / 10</td><td class='num neg'><strong>35.00%</strong></td><td class='num'>100.00%</td></tr><tr><td><strong>B. sdn.csv + Multi-Chain Canonical Match</strong></td><td class='num'>43 / 80</td><td class='num'>37</td><td class='num'>0</td><td class='num'>10 / 10</td><td class='num neg'><strong>53.75%</strong></td><td class='num'>100.00%</td></tr><tr><td><strong>C. sdn.xml + Raw Case-Sensitive Match</strong></td><td class='num'>65 / 80</td><td class='num'>15</td><td class='num'>0</td><td class='num'>0 / 10</td><td class='num neg'><strong>81.25%</strong></td><td class='num'>100.00%</td></tr><tr><td><strong>D. sdn.xml + Multi-Chain Checksum &amp; Canonical Match</strong></td><td class='num'>80 / 80</td><td class='num'>0</td><td class='num'>0</td><td class='num'>10 / 10</td><td class='num pos'><strong>100.00%</strong></td><td class='num'>100.00%</td></tr></tbody>
+          </table>
+        </div>
+
+        <h3>6.2 Entity-Name Fuzzy Screening Threshold Sensitivity</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Lowering the composite name-similarity cutoff from 0.82 to 0.65 captures heavily abbreviated aliases (100.0% vs 81.25% recall) but introduces a 12.5% false-positive rate on benign lookalikes (such as Lazarus Asset Management and Blender Foundation), illustrating why production AML engines separate auto-blocking (&ge;0.82) from manual L1 review (0.65–0.81).</div>
+        <figure>
+          <img src="../assets/ofac/fig2_name_screening_threshold_tradeoff.png" alt="Line chart of sanctioned name recall, alert precision, and benign false-positive rate across similarity thresholds 0.65, 0.75, 0.82, and 0.90" loading="lazy" />
+          <figcaption>Source: sdn_screener.py evaluation on 40-entity benchmark (16 sanctioned variants, 24 benign HK-licensed &amp; lookalike entities).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Screening Configuration</th><th class="num">Cutoff</th><th class="num">TP</th><th class="num">FN</th><th class="num">FP</th><th class="num">Recall</th><th class="num">Precision</th><th class="num">F1</th><th class="num">Benign FPR</th></tr>
+            </thead>
+            <tbody><tr><td><strong>Exact Uppercase String Match</strong></td><td class='num'>Exact</td><td class='num'>5 / 16</td><td class='num'>11</td><td class='num'>0 / 24</td><td class='num'>31.25%</td><td class='num'>100.00%</td><td class='num'>47.62%</td><td class='num'>0.00%</td></tr><tr><td><strong>Fuzzy Token-Composite &gt;= 0.65 (Loose)</strong></td><td class='num'>0.65</td><td class='num'>16 / 16</td><td class='num'>0</td><td class='num'>3 / 24</td><td class='num'>100.00%</td><td class='num'>84.21%</td><td class='num'>91.43%</td><td class='num'>12.50%</td></tr><tr><td><strong>Fuzzy Token-Composite &gt;= 0.75 (Balanced)</strong></td><td class='num'>0.75</td><td class='num'>13 / 16</td><td class='num'>3</td><td class='num'>1 / 24</td><td class='num'>81.25%</td><td class='num'>92.86%</td><td class='num'>86.67%</td><td class='num'>4.17%</td></tr><tr><td><strong>Fuzzy Token-Composite &gt;= 0.82 (Production Default)</strong></td><td class='num'>0.82</td><td class='num'>13 / 16</td><td class='num'>3</td><td class='num'>0 / 24</td><td class='num'>81.25%</td><td class='num'>100.00%</td><td class='num'>89.66%</td><td class='num'>0.00%</td></tr><tr><td><strong>Fuzzy Token-Composite &gt;= 0.90 (Strict)</strong></td><td class='num'>0.90</td><td class='num'>13 / 16</td><td class='num'>3</td><td class='num'>0 / 24</td><td class='num'>81.25%</td><td class='num'>100.00%</td><td class='num'>89.66%</td><td class='num'>0.00%</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation, Sensitivity &amp; Test Coverage</h2>
+        <ul>
+          <li><strong>67 / 67 deterministic cryptographic verification:</strong> Running <code>python3 hk-regulatory-research/03_*/tools/address_check.py</code> validates all 16 ETH EIP-55 addresses and all 51 Base58Check BTC/Omni/TRX addresses in the multi-chain verification table with <strong>0 checksum errors</strong>.</li>
+          <li><strong>Automated unit tests (7/7 passing across 2 test suites in &lt;0.1s):</strong>
+            <ul>
+              <li><code>tools/test_address_tools.py</code> (3/3): Tests pure-Python Keccak-256 EIP-55 parity, Base58Check/Bech32 tamper rejection, and EVM ABI string/uint256 decoding.</li>
+              <li><code>tools/test_sdn_screener.py</code> (4/4): Verifies exact <code>66 / 65 / 28 / 37</code> XML-vs-CSV truncation counts, case-insensitive ETH canonical collisions, 100% Pipeline D recall/precision, and monotonic false-positive decay across fuzzy thresholds <code>0.65 &rarr; 0.90</code>.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Direct list screening vs. multi-hop exposure:</strong> Exact canonical matching detects designated SDN deposit addresses (0-hop) with zero false positives, but sanctioned actors routinely rotate fresh intermediary wallets within minutes. Detecting 1-to-N hop laundering requires graph clustering and peel-chain heuristics beyond static list matching.</li>
+          <li><strong>Non-Latin scripts &amp; phonetic transliteration:</strong> Our ASCII NFKD + token-composite matcher handles European diacritics (<code>O&Uuml;</code>) and word reordering, but Cyrillic, Arabic, or Chinese aliases require dedicated transliteration dictionaries or phonetic embeddings.</li>
+          <li><strong>Sample scope:</strong> The address audit focuses deeply on 3 representative OFAC crypto-designated entities (65 unique addresses) rather than ingesting commercial multi-jurisdiction lists (UN, EU, UK OFSI).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Tested on Python 3.12 (<code>address_check.py</code> uses Python standard library only; <code>sdn_screener.py</code> uses <code>pandas&gt;=2.2</code>, <code>numpy&gt;=1.26</code>, <code>matplotlib&gt;=3.9</code>).</p>
+<pre><code>python3 hk-regulatory-research/03_*/tools/address_check.py      # verifies 67/67 EIP-55 &amp; Base58Check addresses (0 external deps)
+python3 hk-regulatory-research/03_*/tools/sdn_screener.py       # generates truncation audit, 4-pipeline &amp; fuzzy sensitivity CSVs + PNGs
+python3 hk-regulatory-research/03_*/tools/test_address_tools.py # runs 3/3 cryptographic &amp; ABI unit tests
+python3 hk-regulatory-research/03_*/tools/test_sdn_screener.py  # runs 4/4 truncation &amp; screening unit tests</code></pre>
+        <p>Expected output: <code>total_xml_unique_addresses: 65, total_csv_dropped_unique: 37, overall_csv_truncation_fn_rate_pct: 56.92</code>, Pipeline D <code>recall_pct: 100.0</code>, and <code>OK</code> across all 7 unit tests.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Source Code &amp; Deliverables</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/tools" target="_blank" rel="noopener">View Screener &amp; Validator Code</a>
+          <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/outputs" target="_blank" rel="noopener">Download Audit CSVs &amp; JSON</a>
+          <a class="btn btn-secondary" href="hk-regulatory-register.html">Explore HK VATP Register</a>
+        </div>
+        <p style="margin-top:0.7rem;font-size:0.83rem;color:var(--faint)">Delivered as zero-key CLI audit scripts and committed CSV/JSON evidence packs rather than a public web lookup endpoint to avoid hosting compliance-sensitive query logs.</p>
+      </section>
+
+    </main>
+    <footer>
+      Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

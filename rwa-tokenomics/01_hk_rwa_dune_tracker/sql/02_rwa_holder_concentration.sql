@@ -11,7 +11,7 @@ WITH target_tokens_base AS (
     SELECT contract_address, symbol, fallback_decimals
     FROM (
         VALUES
-            (0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa, 'OUSG',  18),
+            (0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92, 'OUSG',  18),
             (0x96F6eF951840721AdBF46Ac996b59E0235CB985C, 'USDY',  18),
             (0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA, 'HKDAP',  6)
     ) AS t(contract_address, symbol, fallback_decimals)

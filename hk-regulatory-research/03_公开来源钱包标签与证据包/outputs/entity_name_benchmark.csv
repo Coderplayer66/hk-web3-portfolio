@@ -1,0 +1,41 @@
+query_name,is_sanctioned,matched_sdn_target,case_type,exact_match,best_similarity,closest_sdn_entity
+LAZARUS GROUP,True,LAZARUS GROUP,exact_official,True,1.0,LAZARUS GROUP
+Lazarus Group,True,LAZARUS GROUP,case_variant,True,1.0,LAZARUS GROUP
+Lazarus Grp,True,LAZARUS GROUP,abbreviation,False,0.9333,LAZARUS GROUP
+LazarusGroup,True,LAZARUS GROUP,concatenated,False,0.9154,LAZARUS GROUP
+The Lazarus Group,True,LAZARUS GROUP,prefix_noise,False,0.6933,LAZARUS GROUP
+GARANTEX EUROPE OU,True,GARANTEX EUROPE OU,exact_official,True,1.0,GARANTEX EUROPE OU
+Garantex Europe OÜ,True,GARANTEX EUROPE OU,estonian_diacritic,False,1.0,GARANTEX EUROPE OU
+Garantex Europe Limited,True,GARANTEX EUROPE OU,legal_suffix_swap,False,1.0,GARANTEX EUROPE OU
+Garantex Europe,True,GARANTEX EUROPE OU,suffix_dropped,False,1.0,GARANTEX EUROPE OU
+Europe Garantex OU,True,GARANTEX EUROPE OU,token_reorder,False,0.6652,GARANTEX EUROPE OU
+Garantx Europe OU,True,GARANTEX EUROPE OU,single_char_typo,False,0.9591,GARANTEX EUROPE OU
+BLENDER.IO,True,BLENDER.IO,exact_official,True,1.0,BLENDER.IO
+Blender.io,True,BLENDER.IO,case_variant,True,1.0,BLENDER.IO
+Blender IO,True,BLENDER.IO,punctuation_space,False,1.0,BLENDER.IO
+Blender-io Mixing Service,True,BLENDER.IO,descriptor_appended,False,0.6571,BLENDER.IO
+Blendr.io,True,BLENDER.IO,single_char_typo,False,0.9425,BLENDER.IO
+OSL Digital Securities Limited,False,,hk_licensed_institution,False,0.2162,GARANTEX EUROPE OU
+Hash Blockchain Limited,False,,hk_licensed_institution,False,0.3013,LAZARUS GROUP
+Hong Kong Virtual Asset Exchange Limited,False,,hk_licensed_institution,False,0.3128,GARANTEX EUROPE OU
+Hong Kong Digital Asset EX Limited,False,,hk_licensed_institution,False,0.3114,GARANTEX EUROPE OU
+"Accumulus GBA Technology (Hongkong) Co., Limited",False,,hk_licensed_institution,False,0.3345,LAZARUS GROUP
+DFX Labs Company Limited,False,,hk_licensed_institution,False,0.2714,LAZARUS GROUP
+EXIO Limited,False,,hk_licensed_institution,False,0.3792,BLENDER.IO
+Panthertrade (Hong Kong) Limited,False,,hk_licensed_institution,False,0.4356,GARANTEX EUROPE OU
+YAX (Hong Kong) Limited,False,,hk_licensed_institution,False,0.2505,GARANTEX EUROPE OU
+Bullish HK Markets Limited,False,,hk_licensed_institution,False,0.3179,LAZARUS GROUP
+Hong Kong BGE Limited,False,,hk_licensed_institution,False,0.3262,BLENDER.IO
+Victory Fintech Company Limited,False,,hk_licensed_institution,False,0.24,GARANTEX EUROPE OU
+NewBX Limited,False,,hk_licensed_institution,False,0.3323,GARANTEX EUROPE OU
+Anchorpoint Financial Limited,False,,hk_licensed_institution,False,0.2409,GARANTEX EUROPE OU
+The Hongkong and Shanghai Banking Corporation Limited,False,,hk_licensed_institution,False,0.2753,BLENDER.IO
+Blender Foundation,False,,benign_lookalike_opensource,False,0.7714,BLENDER.IO
+Blender Institute B.V.,False,,benign_lookalike_opensource,False,0.6645,BLENDER.IO
+Lazarus Asset Management Limited,False,,benign_lookalike_finance,False,0.5892,LAZARUS GROUP
+Lazarus Capital Partners LLC,False,,benign_lookalike_finance,False,0.5892,LAZARUS GROUP
+Garant Logistics Europe GmbH,False,,benign_lookalike_corporate,False,0.7188,GARANTEX EUROPE OU
+European Digital Asset Exchange Limited,False,,benign_lookalike_web3,False,0.362,GARANTEX EUROPE OU
+Group Financial Services (HK) Limited,False,,benign_generic_token,False,0.3315,LAZARUS GROUP
+Cyber Group Technology Limited,False,,benign_generic_token,False,0.3533,LAZARUS GROUP
+Anchorpoint Holdings Limited,False,,benign_hk_affiliate,False,0.3093,GARANTEX EUROPE OU

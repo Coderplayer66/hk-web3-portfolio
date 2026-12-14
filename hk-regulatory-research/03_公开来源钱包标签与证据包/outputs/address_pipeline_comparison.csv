@@ -1,0 +1,5 @@
+pipeline,total_queries,sanctioned_queries,tp,fn,fp,tn,invalid_checksum_rejected,recall_pct,precision_pct,fn_rate_pct
+A. sdn.csv + Raw Case-Sensitive Match,100,80,28,52,0,20,0,35.0,100.0,65.0
+B. sdn.csv + Multi-Chain Canonical Match,100,80,43,37,0,20,10,53.75,100.0,46.25
+C. sdn.xml + Raw Case-Sensitive Match,100,80,65,15,0,20,0,81.25,100.0,18.75
+D. sdn.xml + Multi-Chain Checksum & Canonical Match,100,80,80,0,0,20,10,100.0,100.0,0.0

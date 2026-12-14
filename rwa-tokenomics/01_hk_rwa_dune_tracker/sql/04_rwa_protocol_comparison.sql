@@ -11,7 +11,7 @@ WITH rwa_tokens AS (
     SELECT contract_address, symbol, decimals, access_model
     FROM (
         VALUES
-            (0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa, 'OUSG', 18, 'Permissioned (KYC Whitelisted)'),
+            (0x1B19C19393e2d034D8Ff31ff34c81252FcBbee92, 'OUSG', 18, 'Permissioned (KYC Whitelisted)'),
             (0x96F6eF951840721AdBF46Ac996b59E0235CB985C, 'USDY', 18, 'Hybrid / Transferable Yield'),
             (0xaf37c1167910ebC994e266949387d2c7C326b879, 'rUSDY', 18, 'Rebasing Yield')
     ) AS t(contract_address, symbol, decimals, access_model)

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hong Kong Virtual Asset Regulatory Register &amp; Cap. 615 Timeline | Zhikang Xu</title>
+  <meta name="description" content="Complete web register of all 13 SFC-licensed VATPs, 2 HKMA Cap. 656 licensed stablecoin issuers (FRS01 Anchorpoint, FRS02 HSBC), and 14 verified Cap. 615 statutory milestones through December 2026." />
+  <meta property="og:title" content="Hong Kong Virtual Asset Regulatory Register &amp; Cap. 615 Timeline — Zhikang Xu" />
+  <meta property="og:description" content="Complete web register of all 13 SFC-licensed VATPs, 2 HKMA Cap. 656 licensed stablecoin issuers (FRS01 Anchorpoint, FRS02 HSBC), and 14 verified Cap. 615 statutory milestones through December 2026." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/hk-regulatory-register.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Portfolio</a><a class="nav-link" href="funding-basis.html">F1 Funding &amp; Basis</a><a class="nav-link" href="hk-rwa-onchain.html">F2 HK RWA</a><a class="nav-link" href="ofac-compliance.html">F3 OFAC Screening</a><a class="nav-link" href="industrial-vision-qc.html">F4 Vision QC</a><a class="nav-link" href="../index.html#index">Index</a><a class="nav-link" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Project Index · Regulatory &amp; Market Structure Data · Personal Project</div>
+      <h1>Hong Kong Virtual Asset Regulatory Register &amp; Cap. 615 Timeline</h1>
+      <p class="lead">Audited, primary-source web register covering all 13 SFC-licensed VATPs, 2 HKMA Cap. 656 stablecoin licensees, non-licensed applicant boundaries, and 14 statutory milestones through the December 2026 Cap. 615 Amendment Bill.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View CSV Schemas &amp; Archives</a><a class="btn btn-secondary" href="ofac-compliance.html">F3 OFAC Screening Audit</a><a class="btn btn-secondary" href="../index.html#index">Back to Index</a>
+      </div>
+      <div class="kpi-strip">
+        
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">13 VATPs</div>
+          <div class="kpi-lbl">SFC Formally Licensed</div>
+          <div class="kpi-meta">Cross-checked on Public Register</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">2 / 36</div>
+          <div class="kpi-lbl">HKMA Cap. 656 Licensees</div>
+          <div class="kpi-meta">FRS01 Anchorpoint · FRS02 HSBC</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">14 Events</div>
+          <div class="kpi-lbl">Cap. 615 / 656 Timeline</div>
+          <div class="kpi-meta">Verified through 2026-12-02</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">25 CSV Tables</div>
+          <div class="kpi-lbl">Field Dictionaries &amp; Logs</div>
+          <div class="kpi-meta">Zero unverified volume claims</div>
+        </a>
+      </div>
+    </header>
+    <main>
+
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Compliance data question:</strong> How can compliance, business-development, and risk teams maintain an auditable, machine-readable register of Hong Kong's licensed virtual-asset operators and statutory perimeter changes without conflating applicants with licensees, SVF payment rails with OTC licences, or legislative gazettal notices with enacted law?</p>
+        <p><strong>Why it matters:</strong> Public commentary frequently misstates Hong Kong's regulatory perimeter (e.g., citing 36 stablecoin applicants as "approved" or treating deemed-to-be-licensed applicants as formally licensed). Converting official SFC, HKMA, and Government Gazette filings into strict relational CSV tables eliminates ambiguity.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <ul>
+          <li><strong>SFC VATP Register (verified 2026-12-02 &amp; 2026-12-03 against SFC list updated 16 Oct 2026):</strong> Exactly <strong>13 operators</strong> hold formal SFC VATP licences — concentrated in 2024–2025 (<strong>9 of 13</strong> granted in those two years following early licensees OSL in 2020 and HashKey in 2022, plus VDX and Bixin.com in 2026). Five separate entities remain on the <em>Applicants</em> list (not formally licensed), and 1 operator (Flying Hippo / Matrixport HK) is restricted to closing-down operations through 12 Jan 2027.</li>
+          <li><strong>HKMA Stablecoin Register (Cap. 656, revised 23 Apr 2026):</strong> Out of <strong>36 first-window applications</strong> closed on 30 Sep 2025, exactly <strong>2 licences</strong> took effect on 10 Apr 2026 — splitting cleanly between public Ethereum ERC-20 infrastructure (<code>FRS01</code> Anchorpoint <code>HKDAP</code>) and closed-loop bank DLT distribution (<code>FRS02</code> HSBC RedCoin).</li>
+          <li><strong>Cap. 615 Statutory Expansion (verified through 2 Dec 2026):</strong> On 2 Dec 2026, the Government submitted the <em>Virtual Asset Services Legislation (Amendment) Bill 2026</em> to LegCo and moved its Second Reading (<code>P2026120200402</code>), proposing to bring four new activities — <strong>VA dealing (OTC), advisory, management, and custody</strong> — under SFC/HKMA oversight. Debate was adjourned; the Bill is <strong>not yet enacted</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Definitions</h2>
+        <ul>
+          <li><strong>Primary registers audited:</strong>
+            <ul>
+              <li>SFC <em>Lists of virtual asset trading platforms</em> (last updated <code>16 Oct 2026</code>, accessed <code>2026-12-02</code>) cross-checked 1-by-1 against the SFC <em>Public Register of Licensed Persons and Registered Institutions</em> (accessed <code>2026-12-03</code>).</li>
+              <li>HKMA <em>Register of Licensees under the Stablecoins Ordinance (Cap. 656)</em> (revised <code>23 Apr 2026</code>, accessed <code>2026-12-02</code>) and HKMA <em>Register of SVF Licensees</em> (<code>30 Nov 2026</code>, 10 SVF licensees + 4 issuing banks, accessed <code>2026-12-03</code>).</li>
+              <li>HKSAR Government Press Releases (<code>info.gov.hk</code> archives <code>P2026112000582</code>, <code>P2026113000596</code>, <code>P2026120200247</code>, <code>P2026120200402</code>).</li>
+            </ul>
+          </li>
+          <li><strong>Strict boundary definitions:</strong>
+            <ul>
+              <li><code>Formally Licensed VATP</code> vs. <code>Applicant</code>: Deemed-to-be-licensed or applicant status (bitV, Crypto.com, WhaleFin, Nebulas, Bybit) is explicitly recorded as <em>not formally licensed</em>.</li>
+              <li><code>SFO vs. AMLO Dual-Date Record</code>: Early operators OSL (<code>BPJ213</code>) and HashKey (<code>BPL992</code>) carry both original SFO licence dates (2020 / 2022) and later AMLO VASP licence dates (<code>19/04/2024</code> and <code>30/05/2024</code>) on the SFC Public Register.</li>
+              <li><code>Payment Rails != VA Licences</code>: HKMA Faster Payment System (FPS, operated by HKICL) and Stored Value Facility (SVF) licences govern retail fiat settlement infrastructure, distinct from VATP or proposed Cap. 615 VA dealing licences.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology</h2>
+        <ul>
+          <li><strong>Primary-source-only transcription rule:</strong> Every field in the 25 CSV tables stores verbatim dates (<code>dd/mm/yyyy</code>), CE references, source URLs, last-updated stamps, and explicit quality boundaries — refusing to extrapolate trading volumes, user counts, or market shares where official registers publish none.</li>
+          <li><strong>Two-step legislative verification:</strong> Pre-sitting LegCo agenda notices (e.g., 30 Nov 2026 notice for 2 Dec sitting) are logged strictly as scheduled timetables and never upgraded to completed legislative actions until post-sitting official speeches or Hansard records are verified.</li>
+          <li><strong>Rejected alternatives:</strong> Removed static PDF digest exports from the website in favor of full-text HTML tables and raw CSV files so every CE reference and press-release ID is directly searchable and diffable in Git.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        <svg viewBox="0 0 820 136" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hong Kong Regulatory Register &amp; Timeline Audit Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="134" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="18" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="86" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">1. PRIMARY SOURCES</text>
+  <text x="86" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">SFC / HKMA / Gazette</text>
+  <text x="86" y="83" text-anchor="middle" fill="#334155" font-size="9">VATP &amp; FRS registers</text>
+  <text x="86" y="98" text-anchor="middle" fill="#475569" font-size="8.5">info.gov.hk press archive</text>
+  <rect x="180" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="248" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">2. NORMALIZATION</text>
+  <text x="248" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">25 Structured CSVs</text>
+  <text x="248" y="83" text-anchor="middle" fill="#334155" font-size="9">CE Reference &amp; dates</text>
+  <text x="248" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Field dictionary &amp; QA log</text>
+  <rect x="342" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="410" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">3. CROSS-AUDIT</text>
+  <text x="410" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Dual-Register Check</text>
+  <text x="410" y="83" text-anchor="middle" fill="#334155" font-size="9">SFO vs AMLO dates</text>
+  <text x="410" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Schedule vs post-sitting</text>
+  <rect x="504" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="572" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">4. VALIDATION</text>
+  <text x="572" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Boundary Controls</text>
+  <text x="572" y="83" text-anchor="middle" fill="#334155" font-size="9">Applicants != Licensees</text>
+  <text x="572" y="98" text-anchor="middle" fill="#475569" font-size="8.5">SVF/FPS != VA OTC</text>
+  <rect x="666" y="24" width="136" height="88" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <text x="734" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">5. PRESENTATION</text>
+  <text x="734" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">Full Web Register</text>
+  <text x="734" y="83" text-anchor="middle" fill="#334155" font-size="9">Searchable HTML tables</text>
+  <text x="734" y="98" text-anchor="middle" fill="#475569" font-size="8.5">Zero static PDFs</text>
+  <line x1="154" y1="68" x2="178" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="316" y1="68" x2="340" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="478" y1="68" x2="502" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="640" y1="68" x2="664" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results — Complete Web Registers &amp; Statutory Timeline</h2>
+
+        <h3>6.1 Licensing Wave &amp; Statutory Perimeter Overview</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Nine of Hong Kong's 13 formal VATP licences were granted during the 2024–2025 licensing wave, while Cap. 656 stablecoin approvals remain highly selective (2 licensees approved out of 36 first-window applicants).</div>
+        <figure>
+          <img src="../assets/reg/fig1_hk_licensing_perimeter.png" alt="Left chart shows SFC formal VATP licences granted by year totaling 13; right chart compares 13 licensed VATPs, 5 unlicensed applicants, 1 closing-down operator, and 2 HKMA stablecoin licensees" loading="lazy" />
+          <figcaption>Source: SFC VATP Lists (updated 16 Oct 2026) and HKMA Cap. 656 Register (revised 23 Apr 2026), audited 2026-12-02.</figcaption>
+        </figure>
+
+        <h3>6.2 All 13 SFC Formally Licensed Virtual Asset Trading Platforms</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>CE Ref</th><th>Platform</th><th>Licensed Legal Entity</th><th class="num">Formal Licence Date</th><th>Status</th><th>Primary Register</th></tr>
+            </thead>
+            <tbody><tr><td><code>BPJ213</code></td><td><strong>OSL Exchange</strong></td><td>OSL Digital Securities Limited</td><td class='num'>15/12/2020</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BPL992</code></td><td><strong>HashKey Exchange</strong></td><td>Hash Blockchain Limited</td><td class='num'>09/11/2022</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BPW549</code></td><td><strong>HKVAX</strong></td><td>Hong Kong Virtual Asset Exchange Limited</td><td class='num'>03/10/2024</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BPO721</code></td><td><strong>HKbitEX</strong></td><td>Hong Kong Digital Asset EX Limited</td><td class='num'>18/12/2024</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BUA970</code></td><td><strong>Accumulus</strong></td><td>Accumulus GBA Technology (Hongkong) Co., Limited</td><td class='num'>18/12/2024</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BUN619</code></td><td><strong>DFX Labs</strong></td><td>DFX Labs Company Limited</td><td class='num'>18/12/2024</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BUT670</code></td><td><strong>EX.IO</strong></td><td>EXIO Limited</td><td class='num'>18/12/2024</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BUY578</code></td><td><strong>PantherTrade</strong></td><td>Panthertrade (Hong Kong) Limited</td><td class='num'>27/01/2025</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BUT913</code></td><td><strong>YAX</strong></td><td>YAX (Hong Kong) Limited</td><td class='num'>27/01/2025</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BUQ956</code></td><td><strong>Bullish</strong></td><td>Bullish HK Markets Limited</td><td class='num'>18/02/2025</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BSI739</code></td><td><strong>BGE</strong></td><td>Hong Kong BGE Limited</td><td class='num'>17/06/2025</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BTF116</code></td><td><strong>VDX</strong></td><td>Victory Fintech Company Limited</td><td class='num'>13/02/2026</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr><tr><td><code>BUY737</code></td><td><strong>Bixin.com</strong></td><td>NewBX Limited</td><td class='num'>18/05/2026</td><td>Formally Licensed (SFC)</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>SFC List (16 Oct 2026)</a></td></tr></tbody>
+          </table>
+        </div>
+
+        <h3>6.3 HKMA Licensed Stablecoin Issuers (Cap. 656 Register)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Licence</th><th>Licensed Issuer</th><th class="num">Effective Date</th><th>Issuance &amp; Distribution Architecture</th><th>Primary Register</th></tr>
+            </thead>
+            <tbody><tr><td><code>FRS01</code></td><td><strong>Anchorpoint Financial Limited</strong></td><td class='num'>10/04/2026</td><td>JV of Standard Chartered (HK), HKT &amp; Animoca Brands; public Ethereum Mainnet HKDAP beta contract verified (0x8762...d6cA).</td><td><a href='https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/' target='_blank' rel='noopener'>HKMA (23 April 2026)</a></td></tr><tr><td><code>FRS02</code></td><td><strong>The Hongkong and Shanghai Banking Corporation Limited</strong></td><td class='num'>10/04/2026</td><td>HSBC RedCoin (RCHKD) issued on private HSBC DLT ledger; distributed exclusively via PayMe &amp; HSBC HK App (no public chain contract).</td><td><a href='https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/' target='_blank' rel='noopener'>HKMA (23 April 2026)</a></td></tr></tbody>
+          </table>
+        </div>
+
+        <h3>6.4 Hong Kong Virtual Asset Statutory &amp; Regulatory Timeline (14 Verified Milestones)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Authority</th><th>Milestone</th><th>Compliance &amp; Market Structure Implication</th><th>Source</th></tr>
+            </thead>
+            <tbody><tr><td style='white-space:nowrap'><code>2022-10</code></td><td>HKSAR Government</td><td><strong>Policy Statement on Development of Virtual Assets in HK (1.0)</strong></td><td>Foundational policy commitment establishing Hong Kong&#x27;s statutory VA licensing trajectory.</td><td><a href='https://www.info.gov.hk/gia/general/202506/26/P2025062600269.htm' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2023-06</code></td><td>SFC / Cap. 615</td><td><strong>Commencement of AMLO Virtual Asset Trading Platform (VATP) Regime</strong></td><td>Statutory VATP licensing regime took effect under the AML/CTF Ordinance (Cap. 615).</td><td><a href='https://www.info.gov.hk/gia/general/202612/02/P2026120200402.htm' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2025-02-19</code></td><td>SFC</td><td><strong>Publication of &#x27;A-S-P-I-Re&#x27; Virtual Asset Regulatory Roadmap</strong></td><td>Confirmed VATP perimeter did not yet cover standalone OTC or custody; mapped upcoming legislative pillars.</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2025-06-26</code></td><td>HKSAR Government</td><td><strong>Policy Statement 2.0 on Digital Asset Development (&#x27;LEAP&#x27; Framework)</strong></td><td>Announced comprehensive statutory framework across trading platforms, stablecoins, dealing, and custody.</td><td><a href='https://www.info.gov.hk/gia/general/202506/26/P2025062600269.htm' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2025-08-01</code></td><td>HKMA / Cap. 656</td><td><strong>Commencement of Stablecoins Ordinance (Cap. 656)</strong></td><td>Fiat-referenced stablecoin issuance in Hong Kong became a regulated statutory activity.</td><td><a href='https://www.info.gov.hk/gia/general/202506/26/P2025062600269.htm' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2025-09-30</code></td><td>HKMA</td><td><strong>First-Window Stablecoin Issuer Application Cutoff (36 Applications)</strong></td><td>HKMA received 36 institutional applications during the initial window (application count, not approvals).</td><td><a href='https://www.hkma.gov.hk/eng/news-and-media/insight/2026/04/20260410/' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2026-04-10</code></td><td>HKMA</td><td><strong>Grant of First Batch Stablecoin Licences: Anchorpoint (FRS01) &amp; HSBC (FRS02)</strong></td><td>Two of 36 first-window applicants entered the statutory Cap. 656 register; AML analytics tools mandated.</td><td><a href='https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-licensed-stablecoin-issuers/' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2026-06</code></td><td>FSTB / SFC / LegCo</td><td><strong>Completion of Two Public Consultations &amp; LegCo FA Panel Briefing</strong></td><td>Government &amp; SFC briefed LegCo Panel on Financial Affairs on expanding Cap. 615 VA service categories.</td><td><a href='https://www.info.gov.hk/gia/general/202612/02/P2026120200402.htm' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2026-10-16</code></td><td>SFC</td><td><strong>SFC Licensed VATP Register Snapshot (13 Formally Licensed Platforms)</strong></td><td>Official Last-Update stamp on SFC VATP list; verified unchanged during 2026-12-02 audit check.</td><td><a href='https://www.sfc.hk/en/Welcome-to-the-Fintech-Contact-Point/Virtual-assets/Virtual-asset-trading-platforms-operators/Lists-of-virtual-asset-trading-platforms' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2026-10-23</code></td><td>HSBC (Corporate)</td><td><strong>Commercial Launch of HSBC RedCoin (FRS02) on PayMe by HSBC</strong></td><td>First commercial rollout announcement by a licensed Cap. 656 issuer (private DLT closed-loop rail).</td><td><a href='https://www.about.hsbc.com.hk/news-and-media/hsbc-redcoin-launches-today' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2026-10-26</code></td><td>SFC / LegCo LCQ8</td><td><strong>SFC Approval of 24/7 Secondary-Market Trading of Digital Public Funds on VATP</strong></td><td>Documented in Government LCQ8 written reply (2026-12-02) expanding regulated RWA distribution utility.</td><td><a href='https://www.info.gov.hk/gia/general/202612/02/P2026120200247.htm' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2026-11-20</code></td><td>HKSAR Gazette</td><td><strong>Gazettal of Virtual Asset Services Legislation (Amendment) Bill 2026</strong></td><td>Proposed expanding Cap. 615 licensing/registration to VA dealing, advisory, management, and custody.</td><td><a href='https://www.info.gov.hk/gia/general/202611/20/P2026112000582.htm' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2026-11-30</code></td><td>LegCo Secretariat</td><td><strong>Pre-Sitting Notice Scheduling First &amp; Second Readings for 2 Dec 2026</strong></td><td>Scheduled 11:00 a.m. sitting notice (treated strictly as procedural schedule until post-sitting confirmation).</td><td><a href='https://www.info.gov.hk/gia/general/202611/30/P2026113000596.htm' target='_blank' rel='noopener'>Primary Source</a></td></tr><tr><td style='white-space:nowrap'><code>2026-12-02</code></td><td>FSTB / LegCo</td><td><strong>Bill Submitted to LegCo &amp; Second Reading Moved by Secretary for FSTB</strong></td><td>Confirmed via official Second Reading speech (P2026120200402) &amp; LCQ8 reply; Bill debate adjourned (not yet passed).</td><td><a href='https://www.info.gov.hk/gia/general/202612/02/P2026120200402.htm' target='_blank' rel='noopener'>Primary Source</a></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation &amp; Audit Controls</h2>
+        <ul>
+          <li><strong>13 / 13 SFC Public Register cross-check:</strong> Verified every CE reference (<code>BPJ213</code> through <code>BUY737</code>) against individual SFC Public Register entity records on 2026-12-03, confirming zero discrepancy in formal SFO licence dates and documenting dual SFO/AMLO dates in the public-register reconciliation CSV.</li>
+          <li><strong>HTTP archive &amp; source-duty log:</strong> Records exact HTTP response codes, retrieval timestamps (UTC+8), and retrieval failures in dedicated source-check and local-archive CSV logs (explicitly logging 2 Dec 2026 LegCo agenda TLS/504 timeouts rather than guessing unverified Bill Committee details).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Point-in-time snapshot (`2026-12-02` / `2026-12-03`):</strong> Licensing lists and pending LegCo bills evolve continuously; applicants (`Crypto.com`, `Bybit`, `bitV`, `Nebulas`) or closing-down deadlines (`12 Jan 2027` for Flying Hippo) require re-polling before operational reliance.</li>
+          <li><strong>No commercial volume or liquidity metrics:</strong> Official SFC and HKMA registers verify legal authorization only; order-book depth, retail vs. professional-investor product scope, and bank fiat-rail uptime vary widely across the 13 licensed VATPs.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>All 25 primary CSV tables, field dictionaries, and verification scripts live in <code>hk-regulatory-research/</code> and rebuild cleanly into this web page via Python 3.12:</p>
+<pre><code>python3 build_portfolio.py   # compiles licensed VATP, Cap. 656 stablecoin &amp; timeline CSVs -> docs/projects/hk-regulatory-register.html</code></pre>
+        <p>Expected output: Regenerates <code>docs/assets/reg/fig1_hk_licensing_perimeter.png</code> and <code>docs/projects/hk-regulatory-register.html</code> with 13 VATP rows, 2 FRS rows, and 14 timeline rows.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Source Data &amp; Related Audit</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research" target="_blank" rel="noopener">Browse All 25 Regulatory CSVs on GitHub</a>
+          <a class="btn btn-secondary" href="ofac-compliance.html">Read F3 OFAC &amp; Wallet Verification Page</a>
+          <a class="btn btn-secondary" href="../index.html#index">Return to Project Index</a>
+        </div>
+      </section>
+
+    </main>
+    <footer>
+      Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
