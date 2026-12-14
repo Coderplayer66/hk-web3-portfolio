@@ -79,7 +79,7 @@
     .muted { color:var(--muted); font-size:.88rem; }
 
     /* Companion Engineering Projects Grid */
-    .comp-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .comp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
     @media (max-width:860px) { .comp-grid { grid-template-columns:1fr; } }
     .comp-card { background:var(--subtle); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.2rem; display:flex; flex-direction:column; }
     .comp-kicker { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-dark); margin-bottom:.25rem; }
@@ -99,7 +99,6 @@
         <a class="nav-pill current" href="#">Web3 &amp; RWA Hub</a>
         <a class="nav-pill" href="https://coderplayer66.github.io/due-diligence-agent/">Due Diligence Agent</a>
         <a class="nav-pill" href="https://coderplayer66.github.io/industrial-vision-qc/">Industrial Vision QC</a>
-        <a class="nav-pill" href="https://github.com/Coderplayer66/ticket-agent" target="_blank">Ticket Agent</a>
         <a class="nav-cta" href="https://github.com/Coderplayer66/hk-web3-portfolio" target="_blank">GitHub Repo ↗</a>
       </div>
     </div>
@@ -623,20 +622,11 @@ ORDER BY month DESC, total_volume_usd DESC;
               <a class="btn-ghost" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank">GitHub</a>
             </div>
           </div>
-
-          <div class="comp-card" id="ticket-agent">
-            <div class="comp-kicker">Workflow Agent · FastAPI + Redis + YAML Policy</div>
-            <h3>Ticket Agent</h3>
-            <p>Policy-gated support triage agent with rule + LLM extraction, pre-LLM PII redaction, bilingual reply guardrails, SQLite persistence, arq/Redis worker queue, and full CI eval gate.</p>
-            <div class="btn-row">
-              <a class="btn" href="https://github.com/Coderplayer66/ticket-agent" target="_blank">GitHub Repo</a>
-            </div>
-          </div>
         </div>
       </section>
     </main>
 
-    <footer><a href="https://github.com/Coderplayer66/hk-web3-portfolio" target="_blank">GitHub Source</a> · <a href="https://coderplayer66.github.io/due-diligence-agent/">Due Diligence Agent</a> · <a href="https://coderplayer66.github.io/industrial-vision-qc/">Industrial Vision QC</a> · <a href="https://github.com/Coderplayer66/ticket-agent" target="_blank">Ticket Agent</a></footer>
+    <footer><a href="https://github.com/Coderplayer66/hk-web3-portfolio" target="_blank">GitHub Source</a> · <a href="https://coderplayer66.github.io/due-diligence-agent/">Due Diligence Agent</a> · <a href="https://coderplayer66.github.io/industrial-vision-qc/">Industrial Vision QC</a></footer>
   </div>
 </body>
 </html>
