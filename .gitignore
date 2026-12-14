@@ -1,0 +1,23 @@
+# OS and Python artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+*.tmp
+
+# Local-only files
+private/
+local/
+*.private.*
+*.local.*
+*Resume*
+*.zip
+prior-*/
+hk-regulatory-research/old-versions/
+
+# Generated local variants
+custody-sales-support/generate_v2_docs.py
+custody-sales-support/*Sales-Support*.pdf
+custody-sales-support/*Sales-Support*.docx
+custody-sales-support/*Projects-First*
