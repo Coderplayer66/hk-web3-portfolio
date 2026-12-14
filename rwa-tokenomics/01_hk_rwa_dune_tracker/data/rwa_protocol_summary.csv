@@ -1,3 +1,7 @@
 protocol,vertical,latest_date,latest_tvl_usd,change_30d_pct,change_90d_pct,change_period_pct,market_share_pct
-Maple Finance,Institutional Credit,2026-12-04,1732163276.0,-33.02,-44.26,-37.29,99.97
-Ondo Finance,Tokenized Treasuries,2026-12-04,529619.0,-40.27,25.88,1787.38,0.03
+Maple Finance,Institutional Credit,2026-12-14,1801408719.0,-23.84,-36.93,-35.65,63.54
+Huma Finance,PayFi & Receivables Credit,2026-12-14,372033203.0,0.94,16.22,121.99,13.12
+Ethena USDtb,Tokenized Treasuries,2026-12-14,350565792.0,10.28,-27.37,-58.84,12.36
+RealT,Tokenized Real Estate,2026-12-14,155068847.0,0.02,-0.02,-0.41,5.47
+Frax USD,Tokenized Treasuries,2026-12-14,85971015.0,-8.99,-16.86,6.06,3.03
+Sky RWA,Tokenized Treasuries,2026-12-14,70100247.0,14.34,-2.95,-24.35,2.47

@@ -35,34 +35,34 @@ CHART_DIR = BASE_DIR / "charts"
 
 TARGET_PROTOCOLS = [
     {
-        "slugs": ["ondo-yield-assets", "ondo-global-markets", "ondo-finance"],
-        "name": "Ondo Finance",
-        "vertical": "Tokenized Treasuries",
-        "search_terms": ["ondo"],
-    },
-    {
-        "slugs": ["centrifuge", "centrifuge-protocol", "centrifuge-pools"],
-        "name": "Centrifuge",
-        "vertical": "Private Credit / RWA Infra",
-        "search_terms": ["centrifuge"],
-    },
-    {
-        "slugs": ["maple", "syrup"],
+        "slugs": ["maple"],
         "name": "Maple Finance",
         "vertical": "Institutional Credit",
-        "search_terms": ["maple"],
     },
     {
-        "slugs": ["openeden-tbill", "openeden-usdo", "openeden"],
-        "name": "OpenEden",
+        "slugs": ["huma"],
+        "name": "Huma Finance",
+        "vertical": "PayFi & Receivables Credit",
+    },
+    {
+        "slugs": ["ethena-usdtb"],
+        "name": "Ethena USDtb",
         "vertical": "Tokenized Treasuries",
-        "search_terms": ["openeden"],
     },
     {
-        "slugs": ["backedfi", "backed-assets", "xstocks"],
-        "name": "Backed Finance",
-        "vertical": "Tokenized Equities & Bonds",
-        "search_terms": ["backed"],
+        "slugs": ["realt-tokens"],
+        "name": "RealT",
+        "vertical": "Tokenized Real Estate",
+    },
+    {
+        "slugs": ["frax-usd"],
+        "name": "Frax USD",
+        "vertical": "Tokenized Treasuries",
+    },
+    {
+        "slugs": ["sky-rwa"],
+        "name": "Sky RWA",
+        "vertical": "Tokenized Treasuries",
     },
 ]
 
@@ -151,17 +151,15 @@ def _discover_slug_map(timeout: int = 45) -> list[dict[str, Any]]:
 
 
 def fetch_live_rwa_data(days: int = 365) -> pd.DataFrame:
-    """Fetch live TVL data across all configured RWA protocols with slug fallback."""
+    """Fetch live TVL data across configured RWA protocols using exact slug matching only."""
     frames: list[pd.DataFrame] = []
     cutoff = pd.Timestamp.now("UTC").tz_localize(None).normalize() - pd.Timedelta(days=days)
-    directory: list[dict[str, Any]] | None = None
 
     for proto in TARGET_PROTOCOLS:
         fetched = pd.DataFrame()
-        candidate_slugs = list(proto["slugs"])
         errors: list[str] = []
 
-        for slug in candidate_slugs:
+        for slug in proto["slugs"]:
             try:
                 df = fetch_defillama_protocol(slug)
                 if not df.empty:
@@ -171,25 +169,6 @@ def fetch_live_rwa_data(days: int = 365) -> pd.DataFrame:
             except Exception as exc:
                 errors.append(f"{slug}: {type(exc).__name__}({exc})")
                 continue
-
-        if fetched.empty:
-            if directory is None:
-                directory = _discover_slug_map()
-            terms = [t.lower() for t in proto["search_terms"]]
-            matches = [
-                p["slug"]
-                for p in directory
-                if any(term in (p.get("name", "") + " " + p.get("slug", "")).lower() for term in terms)
-            ]
-            for slug in matches[:5]:
-                try:
-                    df = fetch_defillama_protocol(slug)
-                    if not df.empty:
-                        fetched = df
-                        break
-                except Exception as exc:
-                    errors.append(f"{slug}: {type(exc).__name__}({exc})")
-                    continue
 
         if fetched.empty:
             print(f"[WARN] Could not fetch {proto['name']} from DefiLlama -> {'; '.join(errors[:3])}")

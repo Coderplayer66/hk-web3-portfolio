@@ -1,14 +1,938 @@
 date,tvl_usd,slug,protocol,vertical
-2025-12-04,2762011992,maple,Maple Finance,Institutional Credit
-2025-12-05,2683718548,maple,Maple Finance,Institutional Credit
-2025-12-06,2873738831,maple,Maple Finance,Institutional Credit
-2025-12-07,2769454914,maple,Maple Finance,Institutional Credit
-2025-12-08,2769482204,maple,Maple Finance,Institutional Credit
-2025-12-09,2836463386,maple,Maple Finance,Institutional Credit
-2025-12-10,2847185540,maple,Maple Finance,Institutional Credit
-2025-12-11,2816371553,maple,Maple Finance,Institutional Credit
-2025-12-12,2890660839,maple,Maple Finance,Institutional Credit
-2025-12-13,2683377226,maple,Maple Finance,Institutional Credit
+2025-12-14,851711602,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-15,851071003,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-16,851364876,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-17,850741265,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-18,851144842,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-19,851455660,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-20,851320022,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-21,851299776,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-22,851413231,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-23,851668137,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-24,842012256,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-25,840634502,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-26,841541331,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-27,841534168,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-28,841555746,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-29,842189845,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-30,842307472,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-31,843213802,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-01,842454270,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-02,843698299,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-03,844287916,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-04,844293662,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-05,844249040,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-06,843639843,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-07,844350575,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-08,844427959,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-09,849793634,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-10,848960657,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-11,849570446,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-12,849319819,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-13,849175126,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-14,843643338,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-15,851895175,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-16,855915437,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-17,856217675,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-18,856336518,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-19,854441084,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-20,856757891,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-21,849763311,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-22,850974885,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-23,852026589,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-24,852063424,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-25,851568732,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-26,853054219,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-27,856990159,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-28,857311071,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-29,856758568,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-30,864117303,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-01-31,864330215,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-01,864248895,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-02,864947551,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-03,890251148,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-04,888281803,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-05,894082607,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-06,887680677,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-07,859430174,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-08,859193680,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-09,859990105,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-10,858476144,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-11,853223814,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-12,853088864,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-13,824112078,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-14,834631416,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-15,833641101,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-16,833927014,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-17,834005115,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-18,834068004,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-19,833883850,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-20,834544557,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-21,834317303,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-22,834642589,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-23,834837767,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-24,834452849,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-25,835228115,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-26,834712967,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-27,835693217,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-02-28,835090290,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-01,835550762,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-02,835109222,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-03,834950946,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-04,834912549,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-05,835468705,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-06,835144628,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-07,834874834,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-08,834919390,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-09,834448203,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-10,835364661,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-11,835134234,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-12,835001060,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-13,835508066,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-14,836892637,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-15,835906433,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-16,835369559,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-17,834850377,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-18,835084979,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-19,836345919,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-20,827364927,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-21,827752780,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-22,825105575,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-23,828212293,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-24,827871765,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-25,827622983,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-26,878139541,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-27,877762937,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-28,878289998,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-29,877865935,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-30,877364520,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-03-31,868490921,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-01,862214070,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-02,863060529,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-03,863193337,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-04,863458205,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-05,863321606,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-06,863475908,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-07,863299222,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-08,865090761,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-09,865951332,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-10,866169354,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-11,866279652,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-12,865575631,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-13,865636102,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-14,865977140,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-15,871346182,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-16,866013120,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-17,869141308,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-18,869367041,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-19,869343207,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-20,869240184,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-21,873501974,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-22,880855874,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-23,882021867,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-24,580498986,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-25,588968037,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-26,588766374,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-27,589084526,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-28,584745926,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-29,584657801,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-04-30,584483270,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-01,585188202,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-02,580893408,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-03,581037133,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-04,580933642,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-05,581200830,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-06,627320594,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-07,627303744,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-08,627025720,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-09,627083946,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-10,626838578,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-11,640388720,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-12,531324267,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-13,626733239,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-14,813465403,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-15,811594276,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-16,1076241039,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-17,1076097177,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-18,1076658504,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-19,1076471217,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-20,1076022615,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-21,1079872496,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-22,1079692096,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-23,1085046678,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-24,1088276124,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-25,1088169092,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-26,1088239726,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-27,1088333944,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-28,1065971342,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-29,1059730234,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-30,1059523730,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-05-31,1060087547,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-01,1059488106,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-02,1059628017,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-03,1010333822,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-04,1011506249,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-05,1011407131,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-06,1007631217,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-07,1007643678,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-08,1007971012,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-09,1009127578,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-10,987542327,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-11,994067445,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-12,1015690255,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-13,915850298,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-14,916275867,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-15,916270954,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-16,915663680,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-17,915732148,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-18,915854671,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-19,916485558,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-20,916742742,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-21,916381697,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-22,916535384,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-23,916292283,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-24,919852175,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-25,919586405,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-26,923585491,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-27,735939377,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-28,735810278,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-29,735619161,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-06-30,735770118,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-01,735785898,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-02,726888354,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-03,726827781,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-04,726975488,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-05,726881369,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-06,727153509,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-07,727129456,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-08,727131486,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-09,726755426,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-10,727039598,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-11,727295293,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-12,727564043,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-13,727689744,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-14,727228129,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-15,727367062,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-16,452240574,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-17,452697648,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-18,454073735,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-19,454252439,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-20,454280099,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-21,354407032,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-22,354627631,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-23,355142902,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-24,356144851,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-25,356875001,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-26,354326644,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-27,354457663,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-28,355852272,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-29,355737428,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-30,355503632,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-07-31,355734644,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-01,352623160,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-02,353084210,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-03,353181690,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-04,352964434,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-05,352975711,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-06,352823516,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-07,353143242,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-08,352474667,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-09,352413308,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-10,352518504,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-11,352351497,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-12,352361092,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-13,355880546,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-14,357767090,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-15,357750569,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-16,357658581,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-17,357711659,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-18,357659870,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-19,357679890,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-20,357316315,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-21,357685733,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-22,287723300,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-23,287779393,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-24,287807760,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-25,334714506,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-26,484490650,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-27,483509286,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-28,483510318,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-29,483399685,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-30,483404721,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-08-31,483374231,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-01,483239359,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-02,482802273,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-03,482817516,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-04,482673463,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-05,482562880,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-06,482499726,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-07,482476716,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-08,483154952,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-09,483146273,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-10,483157424,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-11,483257513,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-12,483783255,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-13,483794796,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-14,483617764,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-15,482684283,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-16,482621295,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-17,482353842,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-18,482717472,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-19,482936558,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-20,482875222,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-21,482999965,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-22,481986992,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-23,475824848,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-24,475770046,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-25,475759146,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-26,475790756,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-27,490775151,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-28,491817101,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-29,492300924,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-09-30,492589640,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-01,496353179,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-02,492500445,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-03,492730375,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-04,492714816,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-05,492756849,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-06,488586518,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-07,488559607,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-08,454413679,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-09,454201546,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-10,470146822,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-11,470164017,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-12,470378241,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-13,470195054,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-14,473575518,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-15,472994230,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-16,475701321,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-17,475577434,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-18,475708907,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-19,475632111,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-20,475611019,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-21,477432830,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-22,477110904,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-23,476818013,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-24,476833912,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-25,476837838,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-26,476813344,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-27,476514010,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-28,476009066,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-29,474444456,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-30,474104884,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-10-31,484409527,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-01,484612596,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-02,484463185,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-03,484099093,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-04,484410204,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-05,417110501,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-06,416629345,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-07,416172778,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-08,416429043,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-09,416460528,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-10,416587209,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-11,416461747,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-12,416491975,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-13,317868756,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-14,317874127,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-15,317840199,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-16,317755442,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-17,317926770,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-18,324920186,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-19,314918046,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-20,314558864,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-21,314562297,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-22,314552054,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-23,314745003,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-24,313283390,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-25,312995178,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-26,312483915,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-27,321539927,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-28,309975794,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-29,309996106,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-11-30,309938874,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-01,309760740,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-02,317287846,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-03,317160612,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-04,317675175,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-05,317848783,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-06,317866016,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-07,317911907,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-08,318918855,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-09,318961367,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-10,318782883,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-11,320140212,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-12,320285234,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-13,320296148,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2026-12-14,350565792,ethena-usdtb,Ethena USDtb,Tokenized Treasuries
+2025-12-14,81061325,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-15,80968327,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-16,80941489,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-17,83101482,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-18,71797805,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-19,72384495,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-20,66777854,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-21,66483394,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-22,66583558,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-23,70866100,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-24,66506476,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-25,66223580,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-26,65886640,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-27,65779716,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-28,65770150,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-29,65911729,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-30,63346537,frax-usd,Frax USD,Tokenized Treasuries
+2025-12-31,62846332,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-01,60671478,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-02,60671478,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-03,63721310,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-04,63661251,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-05,64010814,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-06,67776823,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-07,68019252,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-08,64495190,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-09,62247646,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-10,62220054,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-11,62188322,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-12,62135483,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-13,62182035,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-14,66855995,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-15,70100951,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-16,69601798,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-17,69603713,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-18,69603792,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-19,69603921,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-20,68459563,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-21,63661419,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-22,65013319,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-23,64479948,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-24,71166603,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-25,70589832,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-26,70589784,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-27,70677790,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-28,68514731,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-29,68201316,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-30,64195210,frax-usd,Frax USD,Tokenized Treasuries
+2026-01-31,63273187,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-01,57289084,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-02,57200489,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-03,58470095,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-04,57504039,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-05,56566752,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-06,53009903,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-07,54578970,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-08,54352194,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-09,55296286,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-10,54646701,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-11,55370339,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-12,54717033,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-13,53176391,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-14,54064007,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-15,55066156,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-16,55058369,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-17,53407497,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-18,53392652,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-19,53595719,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-20,53626360,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-21,54590214,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-22,55260454,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-23,55127780,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-24,54421559,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-25,53600795,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-26,55417559,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-27,55561811,frax-usd,Frax USD,Tokenized Treasuries
+2026-02-28,54946409,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-01,55080316,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-02,55252226,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-03,55603961,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-04,55555642,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-05,59208989,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-06,58915025,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-07,58666424,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-08,58398281,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-09,56363372,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-10,56824806,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-11,58908662,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-12,59926133,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-13,61270932,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-14,64554642,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-15,64667360,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-16,65543700,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-17,68620101,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-18,68337085,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-19,69784231,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-20,68531543,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-21,68418004,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-22,68893912,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-23,67155019,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-24,66669778,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-25,125424247,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-26,126147654,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-27,124832260,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-28,123093385,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-29,122960788,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-30,122498031,frax-usd,Frax USD,Tokenized Treasuries
+2026-03-31,122315010,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-01,122260920,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-02,123706096,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-03,122346742,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-04,120937171,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-05,120986345,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-06,120867056,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-07,123659744,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-08,133313496,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-09,135495334,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-10,135294609,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-11,135587035,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-12,135353766,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-13,135088527,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-14,135388925,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-15,135046599,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-16,135342172,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-17,135671364,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-18,138326044,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-19,138794615,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-20,138729486,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-21,138657726,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-22,139393707,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-23,138767890,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-24,135875679,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-25,135097805,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-26,134918569,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-27,134815818,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-28,133697157,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-29,133909400,frax-usd,Frax USD,Tokenized Treasuries
+2026-04-30,135542227,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-01,137391129,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-02,138477132,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-03,138165300,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-04,139036793,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-05,139585377,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-06,139174090,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-07,139171948,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-08,139098488,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-09,140258309,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-10,139828115,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-11,139783659,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-12,139814302,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-13,139652924,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-14,139628321,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-15,139629351,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-16,138658169,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-17,134261755,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-18,133535086,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-19,131159870,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-20,131076169,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-21,132593651,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-22,135290227,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-23,133867867,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-24,133891783,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-25,134527033,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-26,134333776,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-27,133435166,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-28,133523112,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-29,133232109,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-30,132922390,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-31,132722490,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-01,132564503,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-02,132226761,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-03,127042130,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-04,129884174,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-05,129303451,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-06,129577513,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-07,129275897,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-08,129754388,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-09,129966895,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-10,128788407,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-11,127007421,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-12,125726645,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-13,125605556,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-14,125580541,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-15,125585511,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-16,124015840,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-17,123188888,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-18,122061793,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-19,117131252,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-20,116684465,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-21,116625509,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-22,116403714,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-23,116412357,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-24,113341285,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-25,114253135,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-26,115214827,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-27,114673310,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-28,115426117,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-29,115002600,frax-usd,Frax USD,Tokenized Treasuries
+2026-06-30,114864527,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-01,114439956,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-02,114652749,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-03,114992129,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-04,113821870,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-05,113580827,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-06,113458512,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-07,113295336,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-08,111228369,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-09,109435549,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-10,110335760,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-11,110449385,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-12,110383871,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-13,110957175,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-14,109372200,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-15,110468689,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-16,111310659,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-17,110558571,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-18,109197993,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-19,110135297,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-20,110021485,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-21,110482765,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-22,110571715,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-23,110195553,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-24,109933882,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-25,109230046,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-26,109287407,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-27,109424283,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-28,109480214,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-29,110519256,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-30,110567536,frax-usd,Frax USD,Tokenized Treasuries
+2026-07-31,111933893,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-01,110919355,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-02,110374406,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-03,110116179,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-04,110322472,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-05,109723843,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-06,109386715,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-07,110026663,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-08,112609396,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-09,112579717,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-10,112487155,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-11,112595693,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-12,112344889,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-13,111913909,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-14,111228515,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-15,112745204,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-16,112127150,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-17,111962965,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-18,111399367,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-19,110740402,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-20,113177386,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-21,113994480,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-22,113079475,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-23,113546459,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-24,113298715,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-25,112602502,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-26,110657366,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-27,112028353,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-28,113611907,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-29,112705220,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-30,112557728,frax-usd,Frax USD,Tokenized Treasuries
+2026-08-31,112174245,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-01,108967477,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-02,108671209,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-03,108242802,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-04,110422276,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-05,111915255,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-06,111945814,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-07,112108890,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-08,111724237,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-09,108630309,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-10,107600632,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-11,106421632,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-12,105392909,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-13,104426413,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-14,103815540,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-15,103400222,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-16,100913431,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-17,100662730,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-18,100341792,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-19,101868217,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-20,102492513,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-21,102030900,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-22,102384106,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-23,102889167,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-24,105847078,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-25,105899436,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-26,105685335,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-27,105757577,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-28,106214749,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-29,104850242,frax-usd,Frax USD,Tokenized Treasuries
+2026-09-30,103850525,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-01,102540204,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-02,105665648,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-03,107604987,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-04,107260056,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-05,107897897,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-06,109293002,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-07,110652515,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-08,109733856,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-09,106899919,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-10,106714601,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-11,106446918,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-12,106446704,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-13,106446704,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-14,105390727,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-15,104894023,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-16,104624651,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-17,104055133,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-18,103608477,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-19,103404049,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-20,103274251,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-21,103174633,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-22,103649519,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-23,102301979,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-24,101938029,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-25,101445100,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-26,102531858,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-27,100297484,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-28,100238433,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-29,100593998,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-30,99541507,frax-usd,Frax USD,Tokenized Treasuries
+2026-10-31,96359610,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-01,97538480,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-02,97144084,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-03,96013328,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-04,97678141,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-05,99095981,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-06,96381709,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-07,95882535,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-08,95885297,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-09,95048933,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-10,95380330,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-11,95372974,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-12,95160202,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-13,95093385,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-14,94466857,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-15,94093523,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-16,92665699,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-17,92112271,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-18,92609365,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-19,92485301,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-20,91829862,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-21,89547226,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-22,89693282,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-23,89045704,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-24,89931257,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-25,90604626,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-26,91267134,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-27,92540745,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-28,91905454,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-29,91535932,frax-usd,Frax USD,Tokenized Treasuries
+2026-11-30,91607675,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-01,91050924,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-02,91192071,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-03,90843270,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-04,89231048,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-05,89188690,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-06,88390614,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-07,88390642,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-08,86657693,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-09,86407117,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-10,86265150,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-11,86266938,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-12,85973727,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-13,86117827,frax-usd,Frax USD,Tokenized Treasuries
+2026-12-14,85971015,frax-usd,Frax USD,Tokenized Treasuries
+2026-05-27,167592451,huma,Huma Finance,PayFi & Receivables Credit
+2026-05-28,166723651,huma,Huma Finance,PayFi & Receivables Credit
+2026-05-29,164461029,huma,Huma Finance,PayFi & Receivables Credit
+2026-05-30,163836585,huma,Huma Finance,PayFi & Receivables Credit
+2026-05-31,162819777,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-01,162695989,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-02,162163239,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-03,161598524,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-04,158705968,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-05,158282401,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-06,157799634,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-07,157859049,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-08,155713422,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-09,152638498,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-10,152933884,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-11,158045451,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-12,158198295,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-13,159135744,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-14,164323425,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-15,168265402,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-16,168343100,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-17,169139417,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-18,169438392,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-19,169248634,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-20,169067867,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-21,168915779,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-22,168646675,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-23,168145740,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-24,173785877,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-25,175420893,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-26,179235985,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-27,180494144,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-28,180470486,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-29,180532168,huma,Huma Finance,PayFi & Receivables Credit
+2026-06-30,180144277,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-01,178278557,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-02,179996010,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-03,183140563,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-04,185505063,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-05,186056483,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-06,186838644,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-07,192736417,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-08,194711745,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-09,195414568,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-10,195885771,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-11,195521363,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-12,195935340,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-13,195982830,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-14,196018084,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-15,195581052,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-16,195400811,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-17,195152797,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-18,195879956,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-19,195514836,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-20,196333544,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-21,198905497,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-22,208798464,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-23,210046630,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-24,209847116,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-25,211147054,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-26,210798850,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-27,211170549,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-28,211150702,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-29,211957090,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-30,213653834,huma,Huma Finance,PayFi & Receivables Credit
+2026-07-31,215894215,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-01,217195846,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-02,218116203,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-03,218834445,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-04,219257197,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-05,219288221,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-06,216620085,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-07,211946554,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-08,210381759,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-09,211083650,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-10,211346538,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-11,213606547,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-12,214128350,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-13,213344359,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-14,212708565,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-15,214476842,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-16,215471172,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-17,216663668,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-18,216792647,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-19,217508118,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-20,217448044,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-21,217389707,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-22,220938774,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-23,220796629,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-24,221371124,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-25,223319656,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-26,225326792,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-27,231247574,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-28,233973741,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-29,236657632,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-30,236638633,huma,Huma Finance,PayFi & Receivables Credit
+2026-08-31,235934710,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-01,240617890,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-02,245540331,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-03,247355449,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-04,261271306,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-05,279897528,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-06,278231046,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-07,279689267,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-08,284386126,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-09,288996412,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-10,285019004,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-11,291342462,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-12,313956600,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-13,315302233,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-14,315483689,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-15,320117309,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-16,315866733,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-17,324982458,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-18,332738484,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-19,351788016,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-20,352690942,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-21,354578790,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-22,358434273,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-23,369237975,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-24,379611881,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-25,382196576,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-26,372863253,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-27,372674627,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-28,371991564,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-29,381527079,huma,Huma Finance,PayFi & Receivables Credit
+2026-09-30,378271581,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-01,362530383,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-02,381644716,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-03,415098409,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-04,414989785,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-05,414081517,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-06,414068199,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-07,410643908,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-08,412333510,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-09,411288910,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-10,400922452,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-11,400830003,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-12,398696964,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-13,406780681,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-14,403467232,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-15,408456020,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-16,410464399,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-17,405818874,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-18,405345078,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-19,404974344,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-20,398890909,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-21,378631414,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-22,381064641,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-23,374965280,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-24,375318292,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-25,374749606,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-26,374737917,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-27,380066326,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-28,376358816,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-29,367622572,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-30,368648038,huma,Huma Finance,PayFi & Receivables Credit
+2026-10-31,371666021,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-01,369997691,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-02,369823589,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-03,369223349,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-04,340693156,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-05,339333104,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-06,337145645,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-07,345682628,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-08,345023564,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-09,344795234,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-10,344767370,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-11,345754807,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-12,345668388,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-13,345032977,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-14,368562485,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-15,358837238,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-16,357262535,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-17,352642125,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-18,341035187,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-19,339418374,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-20,361284996,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-21,351260865,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-22,345211308,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-23,345050656,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-24,347631877,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-25,361446902,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-26,346743975,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-27,372449811,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-28,366837539,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-29,346454911,huma,Huma Finance,PayFi & Receivables Credit
+2026-11-30,347368583,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-01,354895394,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-02,403234358,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-03,406467215,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-04,395534525,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-05,362894999,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-06,352421214,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-07,352677430,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-08,358084298,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-09,385669876,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-10,390092814,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-11,356032019,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-12,369499702,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-13,372048005,huma,Huma Finance,PayFi & Receivables Credit
+2026-12-14,372033203,huma,Huma Finance,PayFi & Receivables Credit
 2025-12-14,2799549851,maple,Maple Finance,Institutional Credit
 2025-12-15,2804702800,maple,Maple Finance,Institutional Credit
 2025-12-16,2781551226,maple,Maple Finance,Institutional Credit
@@ -365,206 +1289,745 @@ date,tvl_usd,slug,protocol,vertical
 2026-12-02,1813104759,maple,Maple Finance,Institutional Credit
 2026-12-03,1791575616,maple,Maple Finance,Institutional Credit
 2026-12-04,1732163276,maple,Maple Finance,Institutional Credit
-2026-05-16,28061,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-17,26806,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-18,29418,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-19,31165,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-20,30029,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-21,29536,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-22,29322,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-23,27661,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-24,29520,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-25,31118,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-26,29263,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-27,27837,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-28,25961,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-29,27395,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-30,47787,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-05-31,47202,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-01,45810,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-02,25114,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-03,36927,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-04,39821,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-05,24407,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-06,22838,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-07,20810,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-08,19559,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-09,19912,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-10,11464,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-11,22827,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-12,16275,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-13,36030,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-14,26629,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-15,18660,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-16,25703,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-17,29335,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-18,28371,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-19,23116,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-20,21078,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-21,21214,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-22,19331,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-23,18499,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-24,18831,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-25,586505,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-26,594389,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-27,553151,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-28,532569,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-29,530167,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-06-30,536785,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-01,465039,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-02,430232,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-03,439458,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-04,439498,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-05,447729,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-06,445738,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-07,436715,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-08,430320,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-09,436530,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-10,428372,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-11,416026,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-12,412145,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-13,421714,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-14,417332,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-15,440470,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-16,417413,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-17,412633,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-18,415879,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-19,420268,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-20,421866,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-21,415550,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-22,402773,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-23,403461,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-24,418458,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-25,412406,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-26,424708,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-27,414901,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-28,398422,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-29,412968,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-30,396144,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-07-31,391636,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-01,380998,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-02,376447,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-03,374139,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-04,380896,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-05,388180,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-06,368835,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-07,372188,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-08,348204,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-09,357875,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-10,355191,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-11,357877,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-12,354110,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-13,355193,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-14,342700,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-15,351991,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-16,345103,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-17,342553,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-18,392013,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-19,395427,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-20,399972,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-21,395824,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-22,407568,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-23,425207,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-24,427652,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-25,426681,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-26,431231,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-27,446467,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-28,441680,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-29,425405,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-30,438231,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-08-31,427533,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-01,431284,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-02,416695,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-03,419151,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-04,424812,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-05,420734,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-06,422580,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-07,428276,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-08,432611,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-09,435447,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-10,432069,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-11,429490,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-12,422954,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-13,427206,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-14,422003,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-15,422973,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-16,399300,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-17,395104,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-18,397827,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-19,395488,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-20,397728,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-21,395195,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-22,424959,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-23,414592,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-24,626560,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-25,989016,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-26,694868,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-27,633757,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-28,606060,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-29,580951,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-09-30,610151,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-01,785264,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-02,675326,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-03,728722,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-04,718422,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-05,712487,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-06,678215,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-07,649521,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-08,714208,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-09,723667,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-10,759012,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-11,868035,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-12,799290,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-13,784704,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-14,940992,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-15,943710,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-16,1127401,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-17,1435965,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-18,1228081,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-19,1259753,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-20,1185777,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-21,1047662,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-22,922067,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-23,944631,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-24,836780,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-25,787157,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-26,804929,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-27,756573,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-28,703014,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-29,717809,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-30,676047,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-10-31,670143,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-01,754268,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-02,771612,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-03,830226,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-04,886752,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-05,855402,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-06,789665,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-07,782102,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-08,777336,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-09,730836,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-10,725728,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-11,719574,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-12,746053,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-13,708700,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-14,702688,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-15,660262,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-16,687246,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-17,729901,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-18,699990,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-19,692593,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-20,664399,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-21,647763,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-22,661797,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-23,645305,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-24,672217,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-25,647168,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-26,650166,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-27,647398,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-28,644515,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-29,644829,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-11-30,651007,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-12-01,633204,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-12-02,601315,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-12-03,568368,pondo-protocol,Ondo Finance,Tokenized Treasuries
-2026-12-04,529619,pondo-protocol,Ondo Finance,Tokenized Treasuries
+2026-12-05,1546946028,maple,Maple Finance,Institutional Credit
+2026-12-06,1468984167,maple,Maple Finance,Institutional Credit
+2026-12-07,1534399473,maple,Maple Finance,Institutional Credit
+2026-12-08,1629681068,maple,Maple Finance,Institutional Credit
+2026-12-09,1815776624,maple,Maple Finance,Institutional Credit
+2026-12-10,1887124103,maple,Maple Finance,Institutional Credit
+2026-12-11,1816042977,maple,Maple Finance,Institutional Credit
+2026-12-12,1786177485,maple,Maple Finance,Institutional Credit
+2026-12-13,1798449681,maple,Maple Finance,Institutional Credit
+2026-12-14,1801408719,maple,Maple Finance,Institutional Credit
+2025-12-14,155699765,realt-tokens,RealT,Tokenized Real Estate
+2025-12-15,155714333,realt-tokens,RealT,Tokenized Real Estate
+2025-12-16,155715008,realt-tokens,RealT,Tokenized Real Estate
+2025-12-17,155715346,realt-tokens,RealT,Tokenized Real Estate
+2025-12-18,155612220,realt-tokens,RealT,Tokenized Real Estate
+2025-12-19,155809369,realt-tokens,RealT,Tokenized Real Estate
+2025-12-20,155857464,realt-tokens,RealT,Tokenized Real Estate
+2025-12-21,155872003,realt-tokens,RealT,Tokenized Real Estate
+2025-12-22,155860079,realt-tokens,RealT,Tokenized Real Estate
+2025-12-23,155859208,realt-tokens,RealT,Tokenized Real Estate
+2025-12-24,155843707,realt-tokens,RealT,Tokenized Real Estate
+2025-12-25,155889464,realt-tokens,RealT,Tokenized Real Estate
+2025-12-26,155874982,realt-tokens,RealT,Tokenized Real Estate
+2025-12-27,155868005,realt-tokens,RealT,Tokenized Real Estate
+2025-12-28,155861130,realt-tokens,RealT,Tokenized Real Estate
+2025-12-29,155875788,realt-tokens,RealT,Tokenized Real Estate
+2025-12-30,155858306,realt-tokens,RealT,Tokenized Real Estate
+2025-12-31,155895629,realt-tokens,RealT,Tokenized Real Estate
+2026-01-01,155874469,realt-tokens,RealT,Tokenized Real Estate
+2026-01-02,155890166,realt-tokens,RealT,Tokenized Real Estate
+2026-01-03,155877117,realt-tokens,RealT,Tokenized Real Estate
+2026-01-04,155891027,realt-tokens,RealT,Tokenized Real Estate
+2026-01-05,155892410,realt-tokens,RealT,Tokenized Real Estate
+2026-01-06,155892850,realt-tokens,RealT,Tokenized Real Estate
+2026-01-07,155903107,realt-tokens,RealT,Tokenized Real Estate
+2026-01-08,155876392,realt-tokens,RealT,Tokenized Real Estate
+2026-01-09,155891941,realt-tokens,RealT,Tokenized Real Estate
+2026-01-10,155904852,realt-tokens,RealT,Tokenized Real Estate
+2026-01-11,155877906,realt-tokens,RealT,Tokenized Real Estate
+2026-01-12,155875996,realt-tokens,RealT,Tokenized Real Estate
+2026-01-13,155877847,realt-tokens,RealT,Tokenized Real Estate
+2026-01-14,155675602,realt-tokens,RealT,Tokenized Real Estate
+2026-01-15,156093606,realt-tokens,RealT,Tokenized Real Estate
+2026-01-16,156107028,realt-tokens,RealT,Tokenized Real Estate
+2026-01-17,156092061,realt-tokens,RealT,Tokenized Real Estate
+2026-01-18,156093710,realt-tokens,RealT,Tokenized Real Estate
+2026-01-19,156092072,realt-tokens,RealT,Tokenized Real Estate
+2026-01-20,156105814,realt-tokens,RealT,Tokenized Real Estate
+2026-01-21,156092209,realt-tokens,RealT,Tokenized Real Estate
+2026-01-22,156836451,realt-tokens,RealT,Tokenized Real Estate
+2026-01-23,156835533,realt-tokens,RealT,Tokenized Real Estate
+2026-01-24,156820476,realt-tokens,RealT,Tokenized Real Estate
+2026-01-25,156837649,realt-tokens,RealT,Tokenized Real Estate
+2026-01-26,156837734,realt-tokens,RealT,Tokenized Real Estate
+2026-01-27,156823904,realt-tokens,RealT,Tokenized Real Estate
+2026-01-28,156820662,realt-tokens,RealT,Tokenized Real Estate
+2026-01-29,156807555,realt-tokens,RealT,Tokenized Real Estate
+2026-01-30,156835746,realt-tokens,RealT,Tokenized Real Estate
+2026-01-31,157021274,realt-tokens,RealT,Tokenized Real Estate
+2026-02-01,157004722,realt-tokens,RealT,Tokenized Real Estate
+2026-02-02,157020801,realt-tokens,RealT,Tokenized Real Estate
+2026-02-03,157036113,realt-tokens,RealT,Tokenized Real Estate
+2026-02-04,157019512,realt-tokens,RealT,Tokenized Real Estate
+2026-02-05,157019325,realt-tokens,RealT,Tokenized Real Estate
+2026-02-06,157018436,realt-tokens,RealT,Tokenized Real Estate
+2026-02-07,157045657,realt-tokens,RealT,Tokenized Real Estate
+2026-02-08,157031982,realt-tokens,RealT,Tokenized Real Estate
+2026-02-09,157039442,realt-tokens,RealT,Tokenized Real Estate
+2026-02-10,157049073,realt-tokens,RealT,Tokenized Real Estate
+2026-02-11,156915828,realt-tokens,RealT,Tokenized Real Estate
+2026-02-12,156927101,realt-tokens,RealT,Tokenized Real Estate
+2026-02-13,156930284,realt-tokens,RealT,Tokenized Real Estate
+2026-02-14,156931918,realt-tokens,RealT,Tokenized Real Estate
+2026-02-15,156928834,realt-tokens,RealT,Tokenized Real Estate
+2026-02-16,156943490,realt-tokens,RealT,Tokenized Real Estate
+2026-02-17,156942880,realt-tokens,RealT,Tokenized Real Estate
+2026-02-18,156943362,realt-tokens,RealT,Tokenized Real Estate
+2026-02-19,156919691,realt-tokens,RealT,Tokenized Real Estate
+2026-02-20,156943012,realt-tokens,RealT,Tokenized Real Estate
+2026-02-21,156926093,realt-tokens,RealT,Tokenized Real Estate
+2026-02-22,156943021,realt-tokens,RealT,Tokenized Real Estate
+2026-02-23,156943280,realt-tokens,RealT,Tokenized Real Estate
+2026-02-24,156912447,realt-tokens,RealT,Tokenized Real Estate
+2026-02-25,156928667,realt-tokens,RealT,Tokenized Real Estate
+2026-02-26,156927874,realt-tokens,RealT,Tokenized Real Estate
+2026-02-27,156929037,realt-tokens,RealT,Tokenized Real Estate
+2026-02-28,156915009,realt-tokens,RealT,Tokenized Real Estate
+2026-03-01,156931006,realt-tokens,RealT,Tokenized Real Estate
+2026-03-02,156927164,realt-tokens,RealT,Tokenized Real Estate
+2026-03-03,156928250,realt-tokens,RealT,Tokenized Real Estate
+2026-03-04,156943038,realt-tokens,RealT,Tokenized Real Estate
+2026-03-05,156927212,realt-tokens,RealT,Tokenized Real Estate
+2026-03-06,156927834,realt-tokens,RealT,Tokenized Real Estate
+2026-03-07,156924740,realt-tokens,RealT,Tokenized Real Estate
+2026-03-08,156923936,realt-tokens,RealT,Tokenized Real Estate
+2026-03-09,156920997,realt-tokens,RealT,Tokenized Real Estate
+2026-03-10,156934351,realt-tokens,RealT,Tokenized Real Estate
+2026-03-11,156937031,realt-tokens,RealT,Tokenized Real Estate
+2026-03-12,156924414,realt-tokens,RealT,Tokenized Real Estate
+2026-03-13,156938355,realt-tokens,RealT,Tokenized Real Estate
+2026-03-14,156923672,realt-tokens,RealT,Tokenized Real Estate
+2026-03-15,156938479,realt-tokens,RealT,Tokenized Real Estate
+2026-03-16,156942344,realt-tokens,RealT,Tokenized Real Estate
+2026-03-17,156924686,realt-tokens,RealT,Tokenized Real Estate
+2026-03-18,156923551,realt-tokens,RealT,Tokenized Real Estate
+2026-03-19,156926313,realt-tokens,RealT,Tokenized Real Estate
+2026-03-20,156944157,realt-tokens,RealT,Tokenized Real Estate
+2026-03-21,156937381,realt-tokens,RealT,Tokenized Real Estate
+2026-03-22,156922448,realt-tokens,RealT,Tokenized Real Estate
+2026-03-23,156935976,realt-tokens,RealT,Tokenized Real Estate
+2026-03-24,156923358,realt-tokens,RealT,Tokenized Real Estate
+2026-03-25,156908868,realt-tokens,RealT,Tokenized Real Estate
+2026-03-26,156921021,realt-tokens,RealT,Tokenized Real Estate
+2026-03-27,156907770,realt-tokens,RealT,Tokenized Real Estate
+2026-03-28,156905687,realt-tokens,RealT,Tokenized Real Estate
+2026-03-29,156907501,realt-tokens,RealT,Tokenized Real Estate
+2026-03-30,156902130,realt-tokens,RealT,Tokenized Real Estate
+2026-03-31,156896115,realt-tokens,RealT,Tokenized Real Estate
+2026-04-01,156894975,realt-tokens,RealT,Tokenized Real Estate
+2026-04-02,156922946,realt-tokens,RealT,Tokenized Real Estate
+2026-04-03,156924830,realt-tokens,RealT,Tokenized Real Estate
+2026-04-04,156937667,realt-tokens,RealT,Tokenized Real Estate
+2026-04-05,156907969,realt-tokens,RealT,Tokenized Real Estate
+2026-04-06,156910566,realt-tokens,RealT,Tokenized Real Estate
+2026-04-07,156939767,realt-tokens,RealT,Tokenized Real Estate
+2026-04-08,156910578,realt-tokens,RealT,Tokenized Real Estate
+2026-04-09,156910317,realt-tokens,RealT,Tokenized Real Estate
+2026-04-10,156923828,realt-tokens,RealT,Tokenized Real Estate
+2026-04-11,156809447,realt-tokens,RealT,Tokenized Real Estate
+2026-04-12,156810331,realt-tokens,RealT,Tokenized Real Estate
+2026-04-13,156805651,realt-tokens,RealT,Tokenized Real Estate
+2026-04-14,156806741,realt-tokens,RealT,Tokenized Real Estate
+2026-04-15,156801240,realt-tokens,RealT,Tokenized Real Estate
+2026-04-16,156809552,realt-tokens,RealT,Tokenized Real Estate
+2026-04-17,156807658,realt-tokens,RealT,Tokenized Real Estate
+2026-04-18,156792943,realt-tokens,RealT,Tokenized Real Estate
+2026-04-19,156792732,realt-tokens,RealT,Tokenized Real Estate
+2026-04-20,156791109,realt-tokens,RealT,Tokenized Real Estate
+2026-04-21,156823601,realt-tokens,RealT,Tokenized Real Estate
+2026-04-22,156807450,realt-tokens,RealT,Tokenized Real Estate
+2026-04-23,156792562,realt-tokens,RealT,Tokenized Real Estate
+2026-04-24,156818996,realt-tokens,RealT,Tokenized Real Estate
+2026-04-25,156806154,realt-tokens,RealT,Tokenized Real Estate
+2026-04-26,156807440,realt-tokens,RealT,Tokenized Real Estate
+2026-04-27,156807445,realt-tokens,RealT,Tokenized Real Estate
+2026-04-28,156822765,realt-tokens,RealT,Tokenized Real Estate
+2026-04-29,156810560,realt-tokens,RealT,Tokenized Real Estate
+2026-04-30,156823402,realt-tokens,RealT,Tokenized Real Estate
+2026-05-01,156803899,realt-tokens,RealT,Tokenized Real Estate
+2026-05-02,156816411,realt-tokens,RealT,Tokenized Real Estate
+2026-05-03,156820032,realt-tokens,RealT,Tokenized Real Estate
+2026-05-04,156822788,realt-tokens,RealT,Tokenized Real Estate
+2026-05-05,156807355,realt-tokens,RealT,Tokenized Real Estate
+2026-05-06,156809196,realt-tokens,RealT,Tokenized Real Estate
+2026-05-07,156823325,realt-tokens,RealT,Tokenized Real Estate
+2026-05-08,156807137,realt-tokens,RealT,Tokenized Real Estate
+2026-05-09,156822517,realt-tokens,RealT,Tokenized Real Estate
+2026-05-10,156808339,realt-tokens,RealT,Tokenized Real Estate
+2026-05-11,156806648,realt-tokens,RealT,Tokenized Real Estate
+2026-05-12,156822685,realt-tokens,RealT,Tokenized Real Estate
+2026-05-13,156792176,realt-tokens,RealT,Tokenized Real Estate
+2026-05-14,156807597,realt-tokens,RealT,Tokenized Real Estate
+2026-05-15,156792159,realt-tokens,RealT,Tokenized Real Estate
+2026-05-16,156811201,realt-tokens,RealT,Tokenized Real Estate
+2026-05-17,156792905,realt-tokens,RealT,Tokenized Real Estate
+2026-05-18,156792314,realt-tokens,RealT,Tokenized Real Estate
+2026-05-19,156772451,realt-tokens,RealT,Tokenized Real Estate
+2026-05-20,156792499,realt-tokens,RealT,Tokenized Real Estate
+2026-05-21,156792499,realt-tokens,RealT,Tokenized Real Estate
+2026-05-22,156780101,realt-tokens,RealT,Tokenized Real Estate
+2026-05-23,155069266,realt-tokens,RealT,Tokenized Real Estate
+2026-05-24,156791159,realt-tokens,RealT,Tokenized Real Estate
+2026-05-25,156791944,realt-tokens,RealT,Tokenized Real Estate
+2026-05-26,156776026,realt-tokens,RealT,Tokenized Real Estate
+2026-05-27,156776903,realt-tokens,RealT,Tokenized Real Estate
+2026-05-28,156775697,realt-tokens,RealT,Tokenized Real Estate
+2026-05-29,156761112,realt-tokens,RealT,Tokenized Real Estate
+2026-05-30,156778614,realt-tokens,RealT,Tokenized Real Estate
+2026-05-31,156776712,realt-tokens,RealT,Tokenized Real Estate
+2026-06-01,156760560,realt-tokens,RealT,Tokenized Real Estate
+2026-06-02,156775866,realt-tokens,RealT,Tokenized Real Estate
+2026-06-03,156793860,realt-tokens,RealT,Tokenized Real Estate
+2026-06-04,156790745,realt-tokens,RealT,Tokenized Real Estate
+2026-06-05,156777816,realt-tokens,RealT,Tokenized Real Estate
+2026-06-06,156791890,realt-tokens,RealT,Tokenized Real Estate
+2026-06-07,156791046,realt-tokens,RealT,Tokenized Real Estate
+2026-06-08,156792529,realt-tokens,RealT,Tokenized Real Estate
+2026-06-09,156776150,realt-tokens,RealT,Tokenized Real Estate
+2026-06-10,156791353,realt-tokens,RealT,Tokenized Real Estate
+2026-06-11,156806665,realt-tokens,RealT,Tokenized Real Estate
+2026-06-12,156791115,realt-tokens,RealT,Tokenized Real Estate
+2026-06-13,156807028,realt-tokens,RealT,Tokenized Real Estate
+2026-06-14,156793821,realt-tokens,RealT,Tokenized Real Estate
+2026-06-15,156792158,realt-tokens,RealT,Tokenized Real Estate
+2026-06-16,156789768,realt-tokens,RealT,Tokenized Real Estate
+2026-06-17,156807365,realt-tokens,RealT,Tokenized Real Estate
+2026-06-18,156792143,realt-tokens,RealT,Tokenized Real Estate
+2026-06-19,156821815,realt-tokens,RealT,Tokenized Real Estate
+2026-06-20,156792517,realt-tokens,RealT,Tokenized Real Estate
+2026-06-21,156797945,realt-tokens,RealT,Tokenized Real Estate
+2026-06-22,156792012,realt-tokens,RealT,Tokenized Real Estate
+2026-06-23,156806516,realt-tokens,RealT,Tokenized Real Estate
+2026-06-24,156807187,realt-tokens,RealT,Tokenized Real Estate
+2026-06-25,156791712,realt-tokens,RealT,Tokenized Real Estate
+2026-06-26,156775982,realt-tokens,RealT,Tokenized Real Estate
+2026-06-27,156791489,realt-tokens,RealT,Tokenized Real Estate
+2026-06-28,156791265,realt-tokens,RealT,Tokenized Real Estate
+2026-06-29,156792950,realt-tokens,RealT,Tokenized Real Estate
+2026-06-30,156790728,realt-tokens,RealT,Tokenized Real Estate
+2026-07-01,156760680,realt-tokens,RealT,Tokenized Real Estate
+2026-07-02,156792336,realt-tokens,RealT,Tokenized Real Estate
+2026-07-03,156793847,realt-tokens,RealT,Tokenized Real Estate
+2026-07-04,156822600,realt-tokens,RealT,Tokenized Real Estate
+2026-07-05,156792116,realt-tokens,RealT,Tokenized Real Estate
+2026-07-06,156791845,realt-tokens,RealT,Tokenized Real Estate
+2026-07-07,156806720,realt-tokens,RealT,Tokenized Real Estate
+2026-07-08,156791866,realt-tokens,RealT,Tokenized Real Estate
+2026-07-09,156807239,realt-tokens,RealT,Tokenized Real Estate
+2026-07-10,156791819,realt-tokens,RealT,Tokenized Real Estate
+2026-07-11,156792373,realt-tokens,RealT,Tokenized Real Estate
+2026-07-12,156807149,realt-tokens,RealT,Tokenized Real Estate
+2026-07-13,156806920,realt-tokens,RealT,Tokenized Real Estate
+2026-07-14,156793047,realt-tokens,RealT,Tokenized Real Estate
+2026-07-15,156807621,realt-tokens,RealT,Tokenized Real Estate
+2026-07-16,156805894,realt-tokens,RealT,Tokenized Real Estate
+2026-07-17,156807911,realt-tokens,RealT,Tokenized Real Estate
+2026-07-18,156823042,realt-tokens,RealT,Tokenized Real Estate
+2026-07-19,156853298,realt-tokens,RealT,Tokenized Real Estate
+2026-07-20,156822054,realt-tokens,RealT,Tokenized Real Estate
+2026-07-21,156806862,realt-tokens,RealT,Tokenized Real Estate
+2026-07-22,156821937,realt-tokens,RealT,Tokenized Real Estate
+2026-07-23,156838311,realt-tokens,RealT,Tokenized Real Estate
+2026-07-24,156822741,realt-tokens,RealT,Tokenized Real Estate
+2026-07-25,156821777,realt-tokens,RealT,Tokenized Real Estate
+2026-07-26,156807198,realt-tokens,RealT,Tokenized Real Estate
+2026-07-27,156838508,realt-tokens,RealT,Tokenized Real Estate
+2026-07-28,156806883,realt-tokens,RealT,Tokenized Real Estate
+2026-07-29,156822655,realt-tokens,RealT,Tokenized Real Estate
+2026-07-30,156792953,realt-tokens,RealT,Tokenized Real Estate
+2026-07-31,156791048,realt-tokens,RealT,Tokenized Real Estate
+2026-08-01,156807600,realt-tokens,RealT,Tokenized Real Estate
+2026-08-02,156805035,realt-tokens,RealT,Tokenized Real Estate
+2026-08-03,156806894,realt-tokens,RealT,Tokenized Real Estate
+2026-08-04,156792566,realt-tokens,RealT,Tokenized Real Estate
+2026-08-05,156807331,realt-tokens,RealT,Tokenized Real Estate
+2026-08-06,157137741,realt-tokens,RealT,Tokenized Real Estate
+2026-08-07,157284474,realt-tokens,RealT,Tokenized Real Estate
+2026-08-08,157016272,realt-tokens,RealT,Tokenized Real Estate
+2026-08-09,155092360,realt-tokens,RealT,Tokenized Real Estate
+2026-08-10,154144065,realt-tokens,RealT,Tokenized Real Estate
+2026-08-11,155744992,realt-tokens,RealT,Tokenized Real Estate
+2026-08-12,154162433,realt-tokens,RealT,Tokenized Real Estate
+2026-08-13,155338319,realt-tokens,RealT,Tokenized Real Estate
+2026-08-14,154659663,realt-tokens,RealT,Tokenized Real Estate
+2026-08-15,154709403,realt-tokens,RealT,Tokenized Real Estate
+2026-08-16,154662778,realt-tokens,RealT,Tokenized Real Estate
+2026-08-17,155047067,realt-tokens,RealT,Tokenized Real Estate
+2026-08-18,155064118,realt-tokens,RealT,Tokenized Real Estate
+2026-08-19,155081854,realt-tokens,RealT,Tokenized Real Estate
+2026-08-20,155066192,realt-tokens,RealT,Tokenized Real Estate
+2026-08-21,155080241,realt-tokens,RealT,Tokenized Real Estate
+2026-08-22,155098691,realt-tokens,RealT,Tokenized Real Estate
+2026-08-23,155101477,realt-tokens,RealT,Tokenized Real Estate
+2026-08-24,155096362,realt-tokens,RealT,Tokenized Real Estate
+2026-08-25,155103693,realt-tokens,RealT,Tokenized Real Estate
+2026-08-26,155098545,realt-tokens,RealT,Tokenized Real Estate
+2026-08-27,155112220,realt-tokens,RealT,Tokenized Real Estate
+2026-08-28,155118005,realt-tokens,RealT,Tokenized Real Estate
+2026-08-29,155112278,realt-tokens,RealT,Tokenized Real Estate
+2026-08-30,155112743,realt-tokens,RealT,Tokenized Real Estate
+2026-08-31,155099492,realt-tokens,RealT,Tokenized Real Estate
+2026-09-01,155096349,realt-tokens,RealT,Tokenized Real Estate
+2026-09-02,155083414,realt-tokens,RealT,Tokenized Real Estate
+2026-09-03,155089845,realt-tokens,RealT,Tokenized Real Estate
+2026-09-04,155108971,realt-tokens,RealT,Tokenized Real Estate
+2026-09-05,155120312,realt-tokens,RealT,Tokenized Real Estate
+2026-09-06,155112952,realt-tokens,RealT,Tokenized Real Estate
+2026-09-07,155105130,realt-tokens,RealT,Tokenized Real Estate
+2026-09-08,155101028,realt-tokens,RealT,Tokenized Real Estate
+2026-09-09,155115170,realt-tokens,RealT,Tokenized Real Estate
+2026-09-10,155096107,realt-tokens,RealT,Tokenized Real Estate
+2026-09-11,155114314,realt-tokens,RealT,Tokenized Real Estate
+2026-09-12,155097272,realt-tokens,RealT,Tokenized Real Estate
+2026-09-13,155101030,realt-tokens,RealT,Tokenized Real Estate
+2026-09-14,155089231,realt-tokens,RealT,Tokenized Real Estate
+2026-09-15,155098851,realt-tokens,RealT,Tokenized Real Estate
+2026-09-16,155073854,realt-tokens,RealT,Tokenized Real Estate
+2026-09-17,155060528,realt-tokens,RealT,Tokenized Real Estate
+2026-09-18,155061830,realt-tokens,RealT,Tokenized Real Estate
+2026-09-19,155061367,realt-tokens,RealT,Tokenized Real Estate
+2026-09-20,155065614,realt-tokens,RealT,Tokenized Real Estate
+2026-09-21,155079024,realt-tokens,RealT,Tokenized Real Estate
+2026-09-22,155096367,realt-tokens,RealT,Tokenized Real Estate
+2026-09-23,155103674,realt-tokens,RealT,Tokenized Real Estate
+2026-09-24,155095351,realt-tokens,RealT,Tokenized Real Estate
+2026-09-25,155088429,realt-tokens,RealT,Tokenized Real Estate
+2026-09-26,155102400,realt-tokens,RealT,Tokenized Real Estate
+2026-09-27,155094336,realt-tokens,RealT,Tokenized Real Estate
+2026-09-28,155089398,realt-tokens,RealT,Tokenized Real Estate
+2026-09-29,155098054,realt-tokens,RealT,Tokenized Real Estate
+2026-09-30,155096732,realt-tokens,RealT,Tokenized Real Estate
+2026-10-01,155085830,realt-tokens,RealT,Tokenized Real Estate
+2026-10-02,155099887,realt-tokens,RealT,Tokenized Real Estate
+2026-10-03,155111396,realt-tokens,RealT,Tokenized Real Estate
+2026-10-04,155114097,realt-tokens,RealT,Tokenized Real Estate
+2026-10-05,155109940,realt-tokens,RealT,Tokenized Real Estate
+2026-10-06,155109703,realt-tokens,RealT,Tokenized Real Estate
+2026-10-07,155102511,realt-tokens,RealT,Tokenized Real Estate
+2026-10-08,155074543,realt-tokens,RealT,Tokenized Real Estate
+2026-10-09,155056312,realt-tokens,RealT,Tokenized Real Estate
+2026-10-10,155069177,realt-tokens,RealT,Tokenized Real Estate
+2026-10-11,155074888,realt-tokens,RealT,Tokenized Real Estate
+2026-10-12,155063200,realt-tokens,RealT,Tokenized Real Estate
+2026-10-13,155070481,realt-tokens,RealT,Tokenized Real Estate
+2026-10-14,155091069,realt-tokens,RealT,Tokenized Real Estate
+2026-10-15,155072736,realt-tokens,RealT,Tokenized Real Estate
+2026-10-16,155055105,realt-tokens,RealT,Tokenized Real Estate
+2026-10-17,155082439,realt-tokens,RealT,Tokenized Real Estate
+2026-10-18,155082963,realt-tokens,RealT,Tokenized Real Estate
+2026-10-19,155089735,realt-tokens,RealT,Tokenized Real Estate
+2026-10-20,155096856,realt-tokens,RealT,Tokenized Real Estate
+2026-10-21,155083731,realt-tokens,RealT,Tokenized Real Estate
+2026-10-22,155083417,realt-tokens,RealT,Tokenized Real Estate
+2026-10-23,155038051,realt-tokens,RealT,Tokenized Real Estate
+2026-10-24,155072446,realt-tokens,RealT,Tokenized Real Estate
+2026-10-25,155052727,realt-tokens,RealT,Tokenized Real Estate
+2026-10-26,155067186,realt-tokens,RealT,Tokenized Real Estate
+2026-10-27,155011159,realt-tokens,RealT,Tokenized Real Estate
+2026-10-28,155015992,realt-tokens,RealT,Tokenized Real Estate
+2026-10-29,155039747,realt-tokens,RealT,Tokenized Real Estate
+2026-10-30,154965545,realt-tokens,RealT,Tokenized Real Estate
+2026-10-31,155086629,realt-tokens,RealT,Tokenized Real Estate
+2026-11-01,155126111,realt-tokens,RealT,Tokenized Real Estate
+2026-11-02,155078997,realt-tokens,RealT,Tokenized Real Estate
+2026-11-03,155014226,realt-tokens,RealT,Tokenized Real Estate
+2026-11-04,155044720,realt-tokens,RealT,Tokenized Real Estate
+2026-11-05,155075226,realt-tokens,RealT,Tokenized Real Estate
+2026-11-06,155038842,realt-tokens,RealT,Tokenized Real Estate
+2026-11-07,155061200,realt-tokens,RealT,Tokenized Real Estate
+2026-11-08,155038060,realt-tokens,RealT,Tokenized Real Estate
+2026-11-09,155032826,realt-tokens,RealT,Tokenized Real Estate
+2026-11-10,155038523,realt-tokens,RealT,Tokenized Real Estate
+2026-11-11,155044020,realt-tokens,RealT,Tokenized Real Estate
+2026-11-12,155050522,realt-tokens,RealT,Tokenized Real Estate
+2026-11-13,155041517,realt-tokens,RealT,Tokenized Real Estate
+2026-11-14,155039770,realt-tokens,RealT,Tokenized Real Estate
+2026-11-15,155074981,realt-tokens,RealT,Tokenized Real Estate
+2026-11-16,155082231,realt-tokens,RealT,Tokenized Real Estate
+2026-11-17,155066034,realt-tokens,RealT,Tokenized Real Estate
+2026-11-18,155050577,realt-tokens,RealT,Tokenized Real Estate
+2026-11-19,155046325,realt-tokens,RealT,Tokenized Real Estate
+2026-11-20,155054007,realt-tokens,RealT,Tokenized Real Estate
+2026-11-21,154992703,realt-tokens,RealT,Tokenized Real Estate
+2026-11-22,155004553,realt-tokens,RealT,Tokenized Real Estate
+2026-11-23,155008456,realt-tokens,RealT,Tokenized Real Estate
+2026-11-24,155057580,realt-tokens,RealT,Tokenized Real Estate
+2026-11-25,155041704,realt-tokens,RealT,Tokenized Real Estate
+2026-11-26,155032762,realt-tokens,RealT,Tokenized Real Estate
+2026-11-27,155048816,realt-tokens,RealT,Tokenized Real Estate
+2026-11-28,155078840,realt-tokens,RealT,Tokenized Real Estate
+2026-11-29,155074233,realt-tokens,RealT,Tokenized Real Estate
+2026-11-30,155054879,realt-tokens,RealT,Tokenized Real Estate
+2026-12-01,155032910,realt-tokens,RealT,Tokenized Real Estate
+2026-12-02,155051428,realt-tokens,RealT,Tokenized Real Estate
+2026-12-03,155030693,realt-tokens,RealT,Tokenized Real Estate
+2026-12-04,154992506,realt-tokens,RealT,Tokenized Real Estate
+2026-12-05,155098880,realt-tokens,RealT,Tokenized Real Estate
+2026-12-06,155051497,realt-tokens,RealT,Tokenized Real Estate
+2026-12-07,155065362,realt-tokens,RealT,Tokenized Real Estate
+2026-12-08,155083398,realt-tokens,RealT,Tokenized Real Estate
+2026-12-09,155069935,realt-tokens,RealT,Tokenized Real Estate
+2026-12-10,155107388,realt-tokens,RealT,Tokenized Real Estate
+2026-12-11,155063987,realt-tokens,RealT,Tokenized Real Estate
+2026-12-12,155088144,realt-tokens,RealT,Tokenized Real Estate
+2026-12-13,155096674,realt-tokens,RealT,Tokenized Real Estate
+2026-12-14,155068847,realt-tokens,RealT,Tokenized Real Estate
+2025-12-14,92662600,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-15,92653437,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-16,92249811,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-17,92220812,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-18,92193264,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-19,92124677,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-20,93264358,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-21,93308123,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-22,93323822,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-23,93283098,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-24,94715782,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-25,93410871,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-26,93379377,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-27,93204879,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-28,93223021,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-29,93229048,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-30,89432169,sky-rwa,Sky RWA,Tokenized Treasuries
+2025-12-31,89462621,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-01,88532662,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-02,88546365,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-03,88474275,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-04,88578226,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-05,88553579,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-06,87572308,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-07,90625306,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-08,90589322,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-09,90542657,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-10,90643015,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-11,90578874,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-12,90752045,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-13,90641252,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-14,90646490,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-15,90421856,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-16,90415608,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-17,90292038,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-18,90296780,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-19,90274525,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-20,90284363,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-21,90363220,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-22,90447400,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-23,90418662,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-24,90140210,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-25,90150768,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-26,90153699,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-27,89728363,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-28,89616592,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-29,89765824,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-30,87335831,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-01-31,87246451,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-01,87375462,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-02,87295411,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-03,87318528,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-04,87349186,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-05,87316647,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-06,88440427,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-07,88884378,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-08,88822048,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-09,88854875,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-10,88855415,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-11,88843913,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-12,88875099,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-13,88853184,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-14,88875889,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-15,88897367,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-16,88867761,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-17,88869949,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-18,88614971,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-19,88551432,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-20,89985158,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-21,90069053,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-22,90062145,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-23,90037699,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-24,90049688,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-25,90066136,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-26,89878148,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-27,89870446,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-02-28,89883139,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-01,89910665,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-02,89850007,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-03,88693887,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-04,88655201,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-05,88665769,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-06,88784767,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-07,88588598,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-08,88570663,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-09,88577770,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-10,88608472,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-11,88551855,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-12,90138403,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-13,90144070,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-14,90135387,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-15,90142216,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-16,90149879,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-17,90152098,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-18,90877921,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-19,90876257,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-20,90884025,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-21,90888801,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-22,90881863,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-23,90882169,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-24,91613443,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-25,91090552,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-26,91096742,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-27,91392004,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-28,92371606,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-29,93625230,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-30,93600852,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-03-31,93595208,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-01,91845790,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-02,91847655,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-03,93259064,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-04,93071088,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-05,93073537,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-06,93065200,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-07,93019484,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-08,93147202,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-09,93089291,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-10,94232738,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-11,94949813,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-12,94950877,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-13,95153917,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-14,94793642,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-15,94751228,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-16,94367157,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-17,94335066,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-18,94416360,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-19,94387134,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-20,94386809,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-21,94388311,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-22,94716015,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-23,94712726,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-24,94733817,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-25,94423037,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-26,94441236,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-27,94439382,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-28,94455204,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-29,95384934,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-04-30,94478113,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-01,93874296,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-02,95416039,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-03,95409639,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-04,95417098,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-05,95165636,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-06,94929606,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-07,94899546,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-08,94905061,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-09,94884009,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-10,94902881,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-11,94901529,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-12,94891111,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-13,94888208,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-14,94898717,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-15,95202781,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-16,95209920,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-17,95203726,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-18,95200248,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-19,95104560,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-20,94947208,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-21,95531831,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-22,95417859,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-23,95560110,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-24,95564324,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-25,95572065,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-26,95560768,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-27,96494990,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-28,92692398,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-29,94188535,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-30,94898731,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-05-31,95652420,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-01,95684452,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-02,93814853,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-03,93106208,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-04,93093526,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-05,94845709,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-06,94855565,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-07,94846693,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-08,94866288,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-09,82186570,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-10,82174656,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-11,84096121,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-12,84092415,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-13,84095267,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-14,84107152,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-15,84092719,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-16,84107925,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-17,84080971,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-18,84083741,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-19,83468505,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-20,83456615,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-21,83450931,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-22,83451084,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-23,83439128,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-24,83455136,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-25,83036166,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-26,83023047,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-27,82596330,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-28,82581663,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-29,82583378,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-06-30,83178153,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-01,83154949,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-02,83178155,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-03,83180848,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-04,83049528,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-05,83035931,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-06,83038667,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-07,83037772,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-08,84586221,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-09,84604101,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-10,84590729,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-11,84576009,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-12,84562031,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-13,84578861,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-14,85537121,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-15,85393548,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-16,85397539,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-17,85737764,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-18,85825487,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-19,85812308,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-20,85807660,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-21,83214875,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-22,83363611,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-23,83375169,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-24,83357257,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-25,82146447,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-26,82166282,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-27,82161530,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-28,82396862,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-29,82376825,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-30,82390814,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-07-31,80520267,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-01,80090827,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-02,80081950,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-03,80084301,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-04,79639564,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-05,79303281,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-06,78662246,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-07,78653758,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-08,78654580,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-09,78641069,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-10,78668229,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-11,77069360,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-12,76821560,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-13,74572621,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-14,74574912,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-15,73719407,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-16,73714383,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-17,73714479,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-18,73617315,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-19,73610294,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-20,74225278,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-21,74206415,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-22,73811213,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-23,73807887,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-24,73799207,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-25,73804565,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-26,72509730,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-27,73805212,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-28,73816222,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-29,73750448,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-30,73759318,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-08-31,73755453,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-01,73763810,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-02,73768514,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-03,71392485,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-04,71393021,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-05,71379451,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-06,71378646,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-07,71382744,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-08,71380983,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-09,71166479,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-10,71904341,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-11,71905862,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-12,71914332,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-13,71903219,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-14,71910835,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-15,72232464,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-16,72237547,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-17,72243728,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-18,72244373,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-19,72230409,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-20,72241677,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-21,72239814,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-22,72005016,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-23,72133888,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-24,72130367,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-25,72132065,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-26,73649365,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-27,73646860,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-28,73646722,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-29,73465983,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-09-30,73453002,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-01,76053520,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-02,76047091,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-03,75346352,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-04,75329793,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-05,75339302,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-06,74761213,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-07,74752388,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-08,73832259,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-09,73845194,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-10,73843273,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-11,73846564,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-12,73858983,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-13,72750322,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-14,72339321,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-15,71317490,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-16,70292082,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-17,69663736,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-18,69668751,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-19,69667705,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-20,69667673,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-21,71141509,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-22,71119704,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-23,71138020,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-24,69421243,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-25,69420479,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-26,69406569,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-27,65695744,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-28,65675645,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-29,64957436,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-30,64949767,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-10-31,64998318,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-01,65006489,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-02,64977224,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-03,63653425,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-04,65333180,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-05,65336999,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-06,65157006,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-07,61214404,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-08,61196874,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-09,61210404,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-10,60143896,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-11,59675315,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-12,59669479,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-13,61310104,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-14,61305988,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-15,61300392,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-16,61286727,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-17,61305546,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-18,61311473,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-19,61299779,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-20,62794117,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-21,62820776,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-22,62811858,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-23,62791881,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-24,62797764,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-25,62539777,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-26,63796935,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-27,63786697,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-28,63785706,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-29,63784788,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-11-30,63808678,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-01,63821758,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-02,62861574,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-03,62839468,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-04,62861639,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-05,64373119,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-06,66660826,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-07,66662766,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-08,66319501,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-09,67584677,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-10,69803004,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-11,69798568,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-12,70124706,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-13,70101070,sky-rwa,Sky RWA,Tokenized Treasuries
+2026-12-14,70100247,sky-rwa,Sky RWA,Tokenized Treasuries
