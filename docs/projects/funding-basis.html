@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1: Perpetual Funding Rate &amp; Basis Risk Monitor | Zhikang Xu</title>
+  <meta name="description" content="Quantitative research study on 35 months of Binance USD-M perpetual funding rates, spot-futures basis, crowding drawdown risk, and cost-adjusted carry out-of-sample performance." />
+  <meta property="og:title" content="F1: Perpetual Funding Rate & Basis Risk Monitor — Zhikang Xu" />
+  <meta property="og:description" content="1,065 trading days, 19,170 8h funding settlements, strict shift(1) anti-lookahead backtest, 5-config sensitivity analysis, and crowding risk monitor." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/funding-basis.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Portfolio</a>
+        <a class="nav-link active" href="funding-basis.html">F1 Funding &amp; Basis</a>
+        <a class="nav-link" href="../index.html#flagships">All Flagships</a>
+        <a class="nav-link" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/quant-funding-basis" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Flagship F1 · Quantitative Research · Personal Research Project</div>
+      <h1>Perpetual Funding Rate &amp; Spot-Futures Basis Risk Monitor</h1>
+      <p class="lead">Statistical analysis of 35 months of Binance USD-M perpetual funding and spot-futures basis across 6 major liquid contracts (2024-01-01 to 2026-11-30), pairing a cross-sectional crowding risk monitor with a cost-adjusted, anti-lookahead carry backtest.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/quant-funding-basis" target="_blank" rel="noopener">View Source Code</a>
+        <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/quant-funding-basis/outputs" target="_blank" rel="noopener">Inspect Output CSVs</a>
+        <a class="btn btn-secondary" href="../index.html">Back to Portfolio</a>
+      </div>
+      <div class="kpi-strip">
+        <a class="kpi-card" href="#data">
+          <div class="kpi-val">19,170</div>
+          <div class="kpi-lbl">8h Funding Observations</div>
+          <div class="kpi-meta">1,065 days × 6 assets · 0 nulls</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">+0.51% / -0.10%</div>
+          <div class="kpi-lbl">OOS Carry Ann. Ret / MaxDD</div>
+          <div class="kpi-meta">vs BTC -33.84% / -52.97%</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">32.3% vs 13.0%</div>
+          <div class="kpi-lbl">7d &ge;5% BTC Drop Prob.</div>
+          <div class="kpi-meta">Discount CRI vs Overheated CRI</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">5 Configs / 5 Tests</div>
+          <div class="kpi-lbl">Sensitivity &amp; Unit Tests</div>
+          <div class="kpi-meta">As of 2026-11-30 (UTC)</div>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Research question:</strong> Do elevated perpetual funding rates and positive spot-futures basis on major crypto contracts signal imminent spot drawdowns or harvestable delta-neutral carry — and after realistic execution fees, slippage, and mark-to-market basis moves, does a regime-filtered carry strategy outperform passive benchmarks out of sample?</p>
+        <p><strong>Why it matters:</strong> Market-making, treasury, and risk teams at Hong Kong virtual asset exchanges and crypto funds routinely monitor funding and basis both as a crowding risk indicator and as a yield source. Evaluating both hypotheses under strict causal rules separates genuine structural carry from fee-eroded noise.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <div class="callout"><strong>Research disclaimer:</strong> Personal quantitative research study using historical public exchange archives. It reports backtested research metrics — not live trading returns or investment advice.</div>
+        <ul>
+          <li><strong>Honest full-sample trade-off (2024-01-01 to 2026-11-30):</strong> On an unlevered 1.0x total-equity basis (0.50x spot + 0.50x perpetual margin, 24 bps round-trip friction), Regime-Filtered Carry earned <strong>+2.14% annualized</strong> (Sharpe Rf=0: <strong>7.80</strong>, MaxDD: <strong>-0.10%</strong>, cost drag: 0.83%). It <strong>trailed</strong> Always-On Equal-Weight Carry (+2.62% ann., MaxDD -0.32%) due to 0.83% switching cost drag and idle 0%-yield reserve, and <strong>trailed</strong> BTC Spot Buy-and-Hold (+10.77% ann., MaxDD -52.97%).</li>
+          <li><strong>Out-of-sample downside protection &amp; hurdle reality (2025-07-01 to 2026-11-30, 518 days):</strong> During the OOS drawdown when BTC Spot fell <strong>-33.84% annualized</strong> (MaxDD -52.97%) and Equal-Weight 6-Asset Spot fell -34.17%, Regime-Filtered Carry remained positive (<strong>+0.51% ann.</strong>, Sharpe Rf=0: 5.09) and cut MaxDD by 3x vs Always-On Carry (<strong>-0.10%</strong> vs -0.32%). However, unlevered carry alone <strong>underperformed a 4% US Treasury risk-free hurdle</strong> (Sharpe Rf=4% &lt; 0) once funding compressed in late 2025–2026, showing why production desks pair carry collateral with yield-bearing T-bill tokens or portfolio margin.</li>
+          <li><strong>Crowding Risk Monitor refutes a common retail cliché:</strong> Across 1,039 valid signal days, <strong>Discount / Stress regimes</strong> (CRI &lt; -1.5, 62 days, avg funding -2.29%) preceded a <strong>32.3% probability</strong> of a &ge;5% BTC drop within 7 days (median 7d BTC return -1.07%), whereas <strong>Overheated regimes</strong> (CRI &gt; +1.5, 69 days, avg funding +16.68%) exhibited short-term momentum persistence (+1.50% median 7d BTC return, 13.0% drop probability).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Definitions</h2>
+        <ul>
+          <li><strong>Primary source:</strong> Binance Vision public AWS S3 historical archives (<code>data.binance.vision</code>) — USD-M Futures monthly <code>fundingRate</code> and <code>1d</code> klines paired with Spot monthly <code>1d</code> klines. Fetched UTC <code>2026-12-14T08:14:46Z</code>.</li>
+          <li><strong>Sample &amp; window:</strong> Fixed 6-asset liquid universe (<code>BTC, ETH, SOL, BNB, XRP, DOGE</code>) from <strong>2024-01-01</strong> through <strong>2026-11-30</strong> (1,065 consecutive UTC days, 6,390 asset-days, 19,170 8-hour funding settlements).</li>
+          <li><strong>Exact field definitions:</strong>
+            <ul>
+              <li><code>funding_daily</code>: Exact sum of the 3 realized 8-hour funding rates (00:00, 08:00, 16:00 UTC) on UTC date <em>t</em>.</li>
+              <li><code>annualized_funding_pct</code>: Simple annualized rate <code>funding_daily × 365 × 100</code>.</li>
+              <li><code>basis_bps</code>: Daily UTC close spread <code>((perp_close - spot_close) / spot_close) × 10,000</code>.</li>
+              <li><code>CRI</code> (Crowding Risk Index): <code>0.6 × z_30d(universe_funding) + 0.4 × z_30d(universe_basis)</code>, strictly trailing 30-day rolling z-scores.</li>
+            </ul>
+          </li>
+          <li><strong>Cleaning &amp; data-quality audit:</strong> Binance Spot switched kline timestamps from milliseconds to microseconds in 2025; <code>fetch_binance_vision.py</code> normalizes all timestamps to UTC milliseconds before inner-joining spot, perpetual, and funding tables. Automated audit confirmed <strong>0 missing grid cells</strong>, <strong>0 duplicates</strong>, <strong>0 nulls</strong>, <strong>0 non-3-settlement days</strong>, and <strong>0 basis outliers &gt;500 bps</strong>.</li>
+          <li><strong>Difference vs. external dashboards:</strong> Exchange UI APYs often compound 8h funding rates and assume 100% notional utilization or 2–5x cross-margin; this study uses simple annualization and conservative unlevered <code>0.50x</code> effective notional (50% spot + 50% perp margin = 1.0x total equity).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology</h2>
+        <ul>
+          <li><strong>Strict anti-lookahead (<code>shift(1)</code>):</strong> Portfolio weights active during UTC day <em>t</em> depend strictly on the trailing <em>L</em>-day mean annualized funding observed through UTC close <em>t-1</em>. Verified programmatically by a future-mutation invariance unit test.</li>
+          <li><strong>Hysteresis entry/exit rule (Base <code>C1</code>):</strong> Enter a 1/6th slot (Long Spot + Short 1x Perp) when lagged 7-day annualized funding &ge; <code>8.0%</code>; hold until lagged 7-day funding falls below <code>2.0%</code>. Unallocated slots sit in idle USDT at 0% yield.</li>
+          <li><strong>Mark-to-market basis &amp; transaction costs:</strong> Daily gross return includes realized funding plus exact basis MTM <code>-w_(t-1) × (basis_t - basis_(t-1))</code>. Turnover incurs <code>12 bps</code> one-way per notional switch (<code>24 bps</code> round-trip covering spot + perp execution and slippage). Benchmarks (BTC Spot and monthly-rebalanced 6-asset Equal-Weight Spot) incur matching 12 bps one-way spot costs on entry/rebalance.</li>
+          <li><strong>Why this design (and rejected alternatives):</strong> A hysteresis band cuts churn versus a single threshold (<code>C3</code> aggressive filter incurs 2.54% cost drag vs 0.83% for <code>C1</code>). Unlevered 0.50x collateral avoids hiding liquidation tail risk behind artificial leverage; black-box ML classifiers were rejected because 1,065 daily observations across one macro cycle cannot reliably support high-dimensional non-linear fits without overfitting.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        <svg viewBox="0 0 820 138" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F1 Funding and Basis pipeline architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="136" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <rect x="18" y="26" width="142" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="89" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">1. INGESTION</text>
+  <text x="89" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Binance Vision S3</text>
+  <text x="89" y="86" text-anchor="middle" fill="#475569" font-size="9.5">8h funding + 1d klines</text>
+  <text x="89" y="100" text-anchor="middle" fill="#64748b" font-size="9">fetch_binance_vision.py</text>
+
+  <rect x="182" y="26" width="142" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="253" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">2. STORAGE &amp; DQ</text>
+  <text x="253" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Aligned Daily Panel</text>
+  <text x="253" y="86" text-anchor="middle" fill="#475569" font-size="9.5">6,390 rows, 0 nulls</text>
+  <text x="253" y="100" text-anchor="middle" fill="#64748b" font-size="9">binance_daily_panel.csv</text>
+
+  <rect x="346" y="26" width="148" height="84" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="420" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">3. SIGNAL &amp; RISK</text>
+  <text x="420" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Shift(1) Carry + CRI</text>
+  <text x="420" y="86" text-anchor="middle" fill="#475569" font-size="9.5">Basis MTM + 24 bps RT</text>
+  <text x="420" y="100" text-anchor="middle" fill="#64748b" font-size="9">run_analysis.py</text>
+
+  <rect x="516" y="26" width="136" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="584" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">4. VALIDATION</text>
+  <text x="584" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">OOS + Sensitivity</text>
+  <text x="584" y="86" text-anchor="middle" fill="#475569" font-size="9.5">5 configs, 5/5 tests</text>
+  <text x="584" y="100" text-anchor="middle" fill="#64748b" font-size="9">test_funding_basis.py</text>
+
+  <rect x="674" y="26" width="128" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="738" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">5. PRESENTATION</text>
+  <text x="738" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Static Research</text>
+  <text x="738" y="86" text-anchor="middle" fill="#475569" font-size="9.5">PNG charts + CSVs</text>
+  <text x="738" y="100" text-anchor="middle" fill="#64748b" font-size="9">GitHub Pages</text>
+
+  <line x1="160" y1="68" x2="180" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="324" y1="68" x2="344" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="494" y1="68" x2="514" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="652" y1="68" x2="672" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results</h2>
+
+        <h3>6.1 Funding Rate Cycles &amp; Crowding Risk Regimes</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Perpetual funding compressed structurally from 15–60% annualized peaks in 2024 to mostly 0–10% across the 2025–2026 out-of-sample window, with repeated negative-funding stress episodes in late 2025 and early 2026.</div>
+        <figure>
+          <img src="../assets/quant/fig1_funding_basis_regimes.png" alt="Perpetual funding rates and Crowding Risk Index time series from 2024-01 to 2026-11 showing in-sample and out-of-sample split" loading="lazy" />
+          <figcaption>Source: Binance Vision USD-M Futures &amp; Spot (2024-01-01 to 2026-11-30, n = 1,065 trading days). Dotted line marks Out-of-Sample start (2025-07-01).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Asset</th><th class="num">Days</th><th class="num">Mean Ann. Funding</th><th class="num">Median Ann. Funding</th><th class="num">Positive Days</th><th class="num">Mean Basis (bps)</th><th class="num">P05 / P95 Basis (bps)</th></tr>
+            </thead>
+            <tbody><tr><td><strong>BNB</strong></td><td class='num'>1065</td><td class='num'>-0.97%</td><td class='num'>0.00%</td><td class='num'>41.5%</td><td class='num'>1.30</td><td class='num'>-8.3 / 7.7</td></tr><tr><td><strong>BTC</strong></td><td class='num'>1065</td><td class='num'>6.92%</td><td class='num'>6.02%</td><td class='num'>88.3%</td><td class='num'>-3.19</td><td class='num'>-6.0 / 6.2</td></tr><tr><td><strong>DOGE</strong></td><td class='num'>1065</td><td class='num'>7.30%</td><td class='num'>6.07%</td><td class='num'>82.6%</td><td class='num'>-3.44</td><td class='num'>-7.5 / 7.4</td></tr><tr><td><strong>ETH</strong></td><td class='num'>1065</td><td class='num'>6.83%</td><td class='num'>5.78%</td><td class='num'>86.4%</td><td class='num'>-3.15</td><td class='num'>-6.0 / 6.9</td></tr><tr><td><strong>SOL</strong></td><td class='num'>1065</td><td class='num'>4.70%</td><td class='num'>4.09%</td><td class='num'>70.0%</td><td class='num'>-3.52</td><td class='num'>-7.6 / 7.4</td></tr><tr><td><strong>XRP</strong></td><td class='num'>1065</td><td class='num'>6.28%</td><td class='num'>5.45%</td><td class='num'>76.0%</td><td class='num'>-3.42</td><td class='num'>-7.7 / 7.5</td></tr></tbody>
+          </table>
+        </div>
+
+        <h3>6.2 Strategy vs. Same-Window Benchmarks (Full, In-Sample &amp; Out-of-Sample)</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Regime-Filtered Carry avoided BTC's -52.97% out-of-sample crash and cut carry drawdown 3x versus Always-On Carry (-0.10% vs -0.32%), but switching costs and idle 0% cash caused it to trail Always-On Carry on raw return (+2.14% vs +2.62% full-period) and trail a 4% T-bill benchmark in OOS.</div>
+        <figure>
+          <img src="../assets/quant/fig2_equity_drawdown_oos.png" alt="Zoomed delta-neutral carry cumulative equity curves compared against BTC and 6-asset equal-weight spot underwater drawdowns" loading="lazy" />
+          <figcaption>Source: run_analysis.py on Binance Vision panel (2024-01-01 to 2026-11-30). Carry assumes 0.50x effective notional (zero leverage) and 24 bps round-trip cost.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strategy / Benchmark</th><th>Window</th><th class="num">Ann. Return</th><th class="num">Ann. Vol</th><th class="num">Sharpe (Rf=0)</th><th class="num">Sharpe (Rf=4%)</th><th class="num">Max DD</th><th class="num">Ann. Turnover</th><th class="num">Cost Drag</th></tr>
+            </thead>
+            <tbody><tr><td><strong>Regime-Filtered Carry (Base, Net)</strong></td><td>Full (2024-01 to 2026-11)</td><td class='num pos'>+2.14%</td><td class='num'>0.27%</td><td class='num'>7.80</td><td class='num'>-6.77</td><td class='num neg'>-0.10%</td><td class='num'>2.37x</td><td class='num'>0.83%</td></tr><tr><td><strong>Regime-Filtered Carry (Base, Net)</strong></td><td>In-Sample (2024-01 to 2025-06)</td><td class='num pos'>+3.71%</td><td class='num'>0.35%</td><td class='num'>10.52</td><td class='num'>-0.84</td><td class='num neg'>-0.07%</td><td class='num'>2.45x</td><td class='num'>0.44%</td></tr><tr><td><strong>Regime-Filtered Carry (Base, Net)</strong></td><td>Out-of-Sample (2025-07 to 2026-11)</td><td class='num pos'>+0.51%</td><td class='num'>0.10%</td><td class='num'>5.09</td><td class='num'>-34.45</td><td class='num neg'>-0.10%</td><td class='num'>2.29x</td><td class='num'>0.39%</td></tr><tr><td><strong>Always-On Equal-Weight Carry (Net)</strong></td><td>Full (2024-01 to 2026-11)</td><td class='num pos'>+2.62%</td><td class='num'>0.32%</td><td class='num'>8.21</td><td class='num'>-4.31</td><td class='num neg'>-0.32%</td><td class='num'>0.17x</td><td class='num'>0.06%</td></tr><tr><td><strong>Always-On Equal-Weight Carry (Net)</strong></td><td>In-Sample (2024-01 to 2025-06)</td><td class='num pos'>+3.88%</td><td class='num'>0.39%</td><td class='num'>9.99</td><td class='num'>-0.32</td><td class='num neg'>-0.13%</td><td class='num'>0.33x</td><td class='num'>0.06%</td></tr><tr><td><strong>Always-On Equal-Weight Carry (Net)</strong></td><td>Out-of-Sample (2025-07 to 2026-11)</td><td class='num pos'>+1.31%</td><td class='num'>0.20%</td><td class='num'>6.41</td><td class='num'>-13.11</td><td class='num neg'>-0.32%</td><td class='num'>0.00x</td><td class='num'>0.00%</td></tr><tr><td><strong>BTC Spot Buy-and-Hold</strong></td><td>Full (2024-01 to 2026-11)</td><td class='num pos'>+10.77%</td><td class='num'>46.77%</td><td class='num'>0.23</td><td class='num'>0.14</td><td class='num neg'>-52.97%</td><td class='num'>0.34x</td><td class='num'>0.12%</td></tr><tr><td><strong>BTC Spot Buy-and-Hold</strong></td><td>In-Sample (2024-01 to 2025-06)</td><td class='num pos'>+80.46%</td><td class='num'>50.94%</td><td class='num'>1.58</td><td class='num'>1.50</td><td class='num neg'>-28.10%</td><td class='num'>0.67x</td><td class='num'>0.12%</td></tr><tr><td><strong>BTC Spot Buy-and-Hold</strong></td><td>Out-of-Sample (2025-07 to 2026-11)</td><td class='num neg'>-33.84%</td><td class='num'>41.80%</td><td class='num'>-0.81</td><td class='num'>-0.91</td><td class='num neg'>-52.97%</td><td class='num'>0.00x</td><td class='num'>0.00%</td></tr><tr><td><strong>6-Asset Equal-Weight Spot (Monthly Rebal)</strong></td><td>Full (2024-01 to 2026-11)</td><td class='num pos'>+9.85%</td><td class='num'>59.60%</td><td class='num'>0.17</td><td class='num'>0.10</td><td class='num neg'>-65.97%</td><td class='num'>0.83x</td><td class='num'>0.29%</td></tr><tr><td><strong>6-Asset Equal-Weight Spot (Monthly Rebal)</strong></td><td>In-Sample (2024-01 to 2025-06)</td><td class='num pos'>+78.39%</td><td class='num'>63.26%</td><td class='num'>1.24</td><td class='num'>1.18</td><td class='num neg'>-47.43%</td><td class='num'>1.30x</td><td class='num'>0.23%</td></tr><tr><td><strong>6-Asset Equal-Weight Spot (Monthly Rebal)</strong></td><td>Out-of-Sample (2025-07 to 2026-11)</td><td class='num neg'>-34.17%</td><td class='num'>55.41%</td><td class='num'>-0.62</td><td class='num'>-0.69</td><td class='num neg'>-65.97%</td><td class='num'>0.33x</td><td class='num'>0.06%</td></tr></tbody>
+          </table>
+        </div>
+
+        <h3>6.3 Crowding Regime Forward Risk &amp; Parameter Sensitivity</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Left: OOS Sharpe stays positive across all 5 parameter/fee configurations (1.47 to 5.09 at Rf=0) but drops nearly in half under 40 bps retail friction. Right: Discount/Stress regimes (CRI &lt; -1.5) show 2.5x higher 7-day &ge;5% BTC crash frequency (32.3%) than Overheated regimes (13.0%).</div>
+        <figure>
+          <img src="../assets/quant/fig3_crowding_and_sensitivity.png" alt="Left panel shows IS vs OOS net Sharpe across 5 strategy configurations; right panel shows forward 7-day BTC drop probability by crowding regime" loading="lazy" />
+          <figcaption>Source: run_analysis.py (n = 1,039 valid CRI signal days; 5 configurations evaluated identically on IS and OOS windows).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Crowding Regime</th><th class="num">Days (Share)</th><th class="num">Avg Funding</th><th class="num">Avg Basis</th><th class="num">Median 7d BTC</th><th class="num">Mean 7d EW Spot</th><th class="num">Median 7d BTC DD</th><th class="num">Prob(&ge;5% Drop)</th></tr>
+            </thead>
+            <tbody><tr><td><strong>Overheated (CRI &gt; +1.5)</strong></td><td class='num'>69 (6.6%)</td><td class='num'>16.68%</td><td class='num'>2.05 bps</td><td class='num pos'>+1.50%</td><td class='num pos'>+4.62%</td><td class='num neg'>-1.14%</td><td class='num'><strong>13.0%</strong></td></tr><tr><td><strong>Neutral</strong></td><td class='num'>908 (87.4%)</td><td class='num'>4.77%</td><td class='num'>-2.86 bps</td><td class='num pos'>+0.06%</td><td class='num pos'>+0.35%</td><td class='num neg'>-2.26%</td><td class='num'><strong>25.1%</strong></td></tr><tr><td><strong>Discount / Stress (CRI &lt; -1.5)</strong></td><td class='num'>62 (6.0%)</td><td class='num'>-2.29%</td><td class='num'>-4.46 bps</td><td class='num neg'>-1.07%</td><td class='num neg'>-1.04%</td><td class='num neg'>-2.76%</td><td class='num'><strong>32.3%</strong></td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation, Sensitivity &amp; Test Coverage</h2>
+        <ul>
+          <li><strong>Out-of-sample discipline:</strong> In-Sample calibration window is <code>2024-01-01</code> to <code>2025-06-30</code> (547 days); Out-of-Sample evaluation window is <code>2025-07-01</code> to <code>2026-11-30</code> (518 days). Thresholds were frozen prior to OOS evaluation.</li>
+          <li><strong>Parameter &amp; fee sensitivity (all 5 tested configs reported, not only the optimum):</strong></li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Config</th><th>Specification</th><th class="num">IS Ann. Ret</th><th class="num">IS Sharpe</th><th class="num">OOS Ann. Ret</th><th class="num">OOS Sharpe</th><th class="num">OOS MaxDD</th><th class="num">Ann. Turn</th><th class="num">Cost Drag</th></tr>
+            </thead>
+            <tbody><tr><td><strong>C1_Base</strong></td><td>Base (7d, &gt;8% / &lt;2%, 24 bps RT)</td><td class='num'>+3.71%</td><td class='num'>10.52</td><td class='num'>+0.51%</td><td class='num'><strong>5.09</strong></td><td class='num neg'>-0.10%</td><td class='num'>2.37x</td><td class='num'>0.83%</td></tr><tr><td><strong>C2_Conservative</strong></td><td>Conservative (7d, &gt;12% / &lt;4%, 24 bps RT)</td><td class='num'>+3.06%</td><td class='num'>8.81</td><td class='num'>+0.03%</td><td class='num'><strong>1.47</strong></td><td class='num neg'>-0.01%</td><td class='num'>1.09x</td><td class='num'>0.38%</td></tr><tr><td><strong>C3_Aggressive</strong></td><td>Aggressive (3d, &gt;4% / &lt;0%, 24 bps RT)</td><td class='num'>+3.50%</td><td class='num'>9.43</td><td class='num'>+0.62%</td><td class='num'><strong>3.60</strong></td><td class='num neg'>-0.31%</td><td class='num'>7.25x</td><td class='num'>2.54%</td></tr><tr><td><strong>C4_Slow_14d</strong></td><td>Slow Filter (14d, &gt;8% / &lt;2%, 24 bps RT)</td><td class='num'>+3.62%</td><td class='num'>10.71</td><td class='num'>+0.40%</td><td class='num'><strong>4.86</strong></td><td class='num neg'>-0.07%</td><td class='num'>1.29x</td><td class='num'>0.45%</td></tr><tr><td><strong>C5_High_Friction</strong></td><td>High Cost Stress (7d, &gt;8% / &lt;2%, 40 bps RT)</td><td class='num'>+3.50%</td><td class='num'>9.55</td><td class='num'>+0.33%</td><td class='num'><strong>2.67</strong></td><td class='num neg'>-0.17%</td><td class='num'>2.37x</td><td class='num'>1.38%</td></tr></tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Automated unit tests (<code>tests/test_funding_basis.py</code> — 5/5 passing in 0.15s):</strong> (1) full panel DQ check (0 nulls/dupes/gaps); (2) strict anti-lookahead mutation test confirming future data edits after <code>2025-06-30</code> leave historical weights and returns bit-identical; (3) exact sign verification of Short-Perp basis MTM loss on +100 bps premium widening; (4) monotonic net-return degradation from 10 bps to 40 bps fees; (5) utilization bounded within <code>[0, 1]</code>.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Survivorship &amp; selection bias:</strong> Universe is fixed to 6 large-cap tokens continuously listed on Binance from 2024–2026. Including mid/small-cap perpetuals would increase both gross funding dispersion and delisting/ADL tail risk.</li>
+          <li><strong>Idle collateral assumption:</strong> Unallocated slots earn 0% in this model; real institutional desks deploy idle margin into yield-bearing collateral (e.g., tokenized T-bills or exchange earn vaults) or cross-margin to clear the 4% risk-free hurdle.</li>
+          <li><strong>Daily close vs. intraday liquidation risk:</strong> Basis MTM is marked on UTC daily closes. During flash crashes, intraday basis blowouts can trigger margin calls on the short perpetual leg even if end-of-day basis mean-reverts.</li>
+          <li><strong>When conclusions fail:</strong> Carry turns negative during sustained bear markets with persistent negative funding; net alpha disappears completely if execution costs exceed ~40 bps round-trip (retail taker tier) or if exchange counterparty risk materializes.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Tested on Python 3.12 with <code>pandas&gt;=2.2</code>, <code>numpy&gt;=1.26</code>, <code>matplotlib&gt;=3.9</code>, and <code>requests&gt;=2.32</code>. No API key required.</p>
+<pre><code>cd quant-funding-basis
+python3 fetch_binance_vision.py --start 2024-01 --end 2026-11   # optional: refreshes data/binance_daily_panel.csv
+python3 run_analysis.py                                         # regenerates outputs/*.csv, analysis_summary.json &amp; charts/*.png
+python3 -m unittest discover -s tests -v                        # verifies 5/5 anti-lookahead &amp; accounting tests</code></pre>
+        <p>Expected output: <code>DATA QUALITY passed=True (1065 days, 6390 asset-days, 0 missing)</code>, comparison &amp; sensitivity tables printed to stdout, 3 PNG charts saved to <code>charts/</code>, and <code>Ran 5 tests ... OK</code>.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Source Code &amp; Deliverables</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/quant-funding-basis" target="_blank" rel="noopener">View Code on GitHub</a>
+          <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/quant-funding-basis/outputs" target="_blank" rel="noopener">Download Output CSVs &amp; JSON</a>
+          <a class="btn btn-secondary" href="../index.html">Return to Portfolio</a>
+        </div>
+        <p style="margin-top:0.7rem;font-size:0.83rem;color:var(--faint)">Published as a reproducible static research page with downloadable CSV outputs rather than a hosted interactive server to keep hosting zero-cost and deterministic.</p>
+      </section>
+    </main>
+
+    <footer>
+      Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+regime,days,share_pct,avg_ann_funding_pct,avg_basis_bps,median_fwd7_btc_pct,mean_fwd7_ew_pct,median_fwd7_btc_dd_pct,prob_5pct_drop_7d_pct
+Overheated (CRI > +1.5),69,6.6,16.68,2.05,1.5,4.62,-1.14,13.0
+Neutral,908,87.4,4.77,-2.86,0.06,0.35,-2.26,25.1
+Discount / Stress (CRI < -1.5),62,6.0,-2.29,-4.46,-1.07,-1.04,-2.76,32.3

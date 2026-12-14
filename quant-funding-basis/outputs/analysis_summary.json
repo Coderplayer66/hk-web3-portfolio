@@ -1,0 +1,131 @@
+{
+  "metadata": {
+    "fetched_at_utc": "2026-12-14T08:14:46Z",
+    "source": "Binance Vision Public Archive (https://data.binance.vision \u2014 USD-M Futures fundingRate + 1d klines, Spot 1d klines)",
+    "universe": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "BNB",
+      "XRP",
+      "DOGE"
+    ],
+    "date_start": "2024-01-01",
+    "date_end": "2026-11-30",
+    "trading_days": 1065,
+    "total_asset_days": 6390,
+    "total_8h_funding_obs": 19170,
+    "missing_day_cells": 0
+  },
+  "data_quality": {
+    "trading_days": 1065,
+    "symbols": 6,
+    "asset_days": 6390,
+    "missing_grid_cells": 0,
+    "duplicate_rows": 0,
+    "null_values": 0,
+    "non_3_settlement_days": 0,
+    "basis_gt_500bps_days": 0,
+    "passed": true
+  },
+  "split": {
+    "in_sample_end": "2025-06-30",
+    "out_of_sample_start": "2025-07-01"
+  },
+  "base_full": {
+    "days": 1065,
+    "total_return_pct": 6.38,
+    "ann_return_pct": 2.14,
+    "ann_vol_pct": 0.27,
+    "sharpe_rf0": 7.8,
+    "sharpe_rf4": -6.77,
+    "max_drawdown_pct": -0.1,
+    "ann_turnover_x": 2.37,
+    "cost_drag_pct": 0.83,
+    "avg_utilization_pct": 41.7
+  },
+  "base_is": {
+    "days": 547,
+    "total_return_pct": 5.6,
+    "ann_return_pct": 3.71,
+    "ann_vol_pct": 0.35,
+    "sharpe_rf0": 10.52,
+    "sharpe_rf4": -0.84,
+    "max_drawdown_pct": -0.07,
+    "ann_turnover_x": 2.45,
+    "cost_drag_pct": 0.44,
+    "avg_utilization_pct": 57.9
+  },
+  "base_oos": {
+    "days": 518,
+    "total_return_pct": 0.73,
+    "ann_return_pct": 0.51,
+    "ann_vol_pct": 0.1,
+    "sharpe_rf0": 5.09,
+    "sharpe_rf4": -34.45,
+    "max_drawdown_pct": -0.1,
+    "ann_turnover_x": 2.29,
+    "cost_drag_pct": 0.39,
+    "avg_utilization_pct": 24.6
+  },
+  "naive_oos": {
+    "days": 518,
+    "total_return_pct": 1.87,
+    "ann_return_pct": 1.31,
+    "ann_vol_pct": 0.2,
+    "sharpe_rf0": 6.41,
+    "sharpe_rf4": -13.11,
+    "max_drawdown_pct": -0.32,
+    "ann_turnover_x": 0.0,
+    "cost_drag_pct": 0.0,
+    "avg_utilization_pct": 100.0
+  },
+  "btc_full": {
+    "days": 1065,
+    "total_return_pct": 34.77,
+    "ann_return_pct": 10.77,
+    "ann_vol_pct": 46.77,
+    "sharpe_rf0": 0.23,
+    "sharpe_rf4": 0.14,
+    "max_drawdown_pct": -52.97,
+    "ann_turnover_x": 0.34,
+    "cost_drag_pct": 0.12,
+    "avg_utilization_pct": 100.0
+  },
+  "btc_oos": {
+    "days": 518,
+    "total_return_pct": -44.36,
+    "ann_return_pct": -33.84,
+    "ann_vol_pct": 41.8,
+    "sharpe_rf0": -0.81,
+    "sharpe_rf4": -0.91,
+    "max_drawdown_pct": -52.97,
+    "ann_turnover_x": 0.0,
+    "cost_drag_pct": 0.0,
+    "avg_utilization_pct": 100.0
+  },
+  "ew_spot_full": {
+    "days": 1065,
+    "total_return_pct": 31.53,
+    "ann_return_pct": 9.85,
+    "ann_vol_pct": 59.6,
+    "sharpe_rf0": 0.17,
+    "sharpe_rf4": 0.1,
+    "max_drawdown_pct": -65.97,
+    "ann_turnover_x": 0.83,
+    "cost_drag_pct": 0.29,
+    "avg_utilization_pct": 100.0
+  },
+  "ew_spot_oos": {
+    "days": 518,
+    "total_return_pct": -44.75,
+    "ann_return_pct": -34.17,
+    "ann_vol_pct": 55.41,
+    "sharpe_rf0": -0.62,
+    "sharpe_rf4": -0.69,
+    "max_drawdown_pct": -65.97,
+    "ann_turnover_x": 0.33,
+    "cost_drag_pct": 0.06,
+    "avg_utilization_pct": 100.0
+  }
+}

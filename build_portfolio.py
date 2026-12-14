@@ -1,0 +1,1100 @@
+"""Reproducible static site builder for Zhikang Xu's Web3 / FinTech Data & Engineering Portfolio.
+
+Generates:
+  - docs/assets/style.css
+  - docs/index.html                     (Homepage: Hero + 4 Flagships + Filterable Index + Method + Contact)
+  - docs/projects/funding-basis.html    (F1 Standalone 10-Section Quantitative Research Page)
+
+Usage:
+    python3 build_portfolio.py
+"""
+
+from __future__ import annotations
+
+import csv
+import html
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+DOCS = ROOT / "docs"
+PROJECTS_DIR = DOCS / "projects"
+ASSETS_DIR = DOCS / "assets"
+
+QUANT_OUT = ROOT / "quant-funding-basis" / "outputs"
+RWA_DATA = ROOT / "rwa-tokenomics" / "01_hk_rwa_dune_tracker" / "data"
+
+GITHUB_USER = "https://github.com/Coderplayer66"
+REPO_WEB3 = "https://github.com/Coderplayer66/hk-web3-portfolio"
+REPO_VISION = "https://github.com/Coderplayer66/industrial-vision-qc"
+SITE_VISION = "https://coderplayer66.github.io/industrial-vision-qc/"
+REPO_DD = "https://github.com/Coderplayer66/due-diligence-agent"
+SITE_DD = "https://coderplayer66.github.io/due-diligence-agent/"
+HF_DD = "https://huggingface.co/spaces/KentXU8/Due_diligence_agent"
+LINKEDIN_URL = "https://www.linkedin.com/in/zhikang-xu"
+EMAIL = "zhikangxu66@gmail.com"
+SITE_URL = "https://coderplayer66.github.io/hk-web3-portfolio/"
+
+
+SHARED_CSS = """/* Restrained editorial card design system — Web3 / FinTech Data Portfolio */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --subtle: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --faint: #64748b;
+  --accent: #0369a1;
+  --accent-dark: #0c4a6e;
+  --accent-soft: #e0f2fe;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --amber-bg: #fffbeb;
+  --amber-border: #d97706;
+  --amber-ink: #78350f;
+  --pos: #15803d;
+  --neg: #b91c1c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.7rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.brand {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.nav-link {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+}
+.nav-link:hover { background: var(--subtle); color: var(--ink); text-decoration: none; }
+.nav-link.active { background: var(--accent-soft); color: var(--accent-dark); }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Hero */
+.hero { padding: 2.8rem 0 2.2rem; border-bottom: 1px solid var(--border); }
+.eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 0.22rem 0.65rem;
+  border-radius: 4px;
+  margin-bottom: 0.85rem;
+}
+h1 {
+  margin: 0 0 0.65rem;
+  font-size: 2.15rem;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.lead {
+  margin: 0 0 1.1rem;
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 68ch;
+}
+.cap-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.35rem; }
+.cap-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 0.24rem 0.7rem;
+  border-radius: 4px;
+}
+.hero-links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.5rem; }
+.btn {
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.48rem 0.95rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--ink); color: #ffffff; }
+.btn-primary:hover { background: #1e293b; text-decoration: none; }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+.btn-secondary:hover { background: var(--subtle); text-decoration: none; }
+
+/* Clickable Verifiable KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (max-width: 780px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+.kpi-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+  color: var(--ink);
+  transition: border-color 0.15s;
+}
+.kpi-card:hover { border-color: var(--accent); text-decoration: none; }
+.kpi-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.kpi-lbl { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-top: 0.2rem; }
+.kpi-meta { font-size: 0.72rem; color: var(--faint); margin-top: 0.18rem; font-variant-numeric: tabular-nums; }
+
+/* Sections */
+main { padding: 2rem 0 3rem; }
+.section-block { margin-bottom: 2.6rem; }
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+.sec-head h2 { margin: 0; font-size: 1.32rem; letter-spacing: -0.015em; }
+.sec-sub { font-size: 0.86rem; color: var(--faint); }
+
+/* Flagship Grid */
+.flagship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+@media (max-width: 820px) { .flagship-grid { grid-template-columns: 1fr; } }
+.fcard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.3rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+}
+.fcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+.fcard-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+.fcard-scope { font-size: 0.74rem; color: var(--faint); font-weight: 600; }
+.fcard h3 { margin: 0.1rem 0 0.5rem; font-size: 1.12rem; line-height: 1.3; }
+.fcard p { margin: 0 0 0.55rem; font-size: 0.88rem; color: var(--muted); }
+.fcard p strong { color: var(--ink); }
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.6rem 0 0.85rem;
+  padding: 0.65rem;
+  background: var(--subtle);
+  border-radius: 6px;
+}
+@media (max-width: 520px) { .metric-row { grid-template-columns: 1fr; } }
+.mitem .mv { font-size: 0.92rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mitem .ml { font-size: 0.71rem; color: var(--faint); line-height: 1.3; }
+.stack-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.95rem; }
+.pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  padding: 0.14rem 0.52rem;
+  border-radius: 4px;
+}
+.fcard-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+
+/* Filterable Secondary Index */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.fbtn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.32rem 0.72rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.fbtn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.index-list { display: flex; flex-direction: column; gap: 0.65rem; }
+.index-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.95rem 1.15rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+@media (max-width: 700px) { .index-row { grid-template-columns: 1fr; } }
+.index-row h3 { margin: 0 0 0.25rem; font-size: 0.98rem; }
+.index-row p { margin: 0 0 0.25rem; font-size: 0.85rem; color: var(--muted); }
+.index-meta { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+.index-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+/* Method & Contact Cards */
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+@media (max-width: 820px) { .method-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .method-grid { grid-template-columns: 1fr; } }
+.method-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.method-card h3 { margin: 0 0 0.35rem; font-size: 0.94rem; }
+.method-card p { margin: 0; font-size: 0.83rem; color: var(--muted); }
+
+/* Standalone Project Page Elements */
+.proj-shell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.65rem; margin-bottom: 1.35rem; }
+.proj-shell h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.18rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: -0.01em;
+}
+.proj-shell h3 { margin: 1.1rem 0 0.45rem; font-size: 0.98rem; color: var(--ink); }
+.proj-shell p, .proj-shell li { font-size: 0.9rem; color: var(--muted); }
+.proj-shell strong { color: var(--ink); }
+.callout {
+  background: var(--amber-bg);
+  border-left: 3px solid var(--amber-border);
+  padding: 0.8rem 1rem;
+  border-radius: 4px;
+  font-size: 0.87rem;
+  color: var(--amber-ink);
+  margin: 0.75rem 0;
+}
+.takeaway {
+  background: var(--subtle);
+  border-left: 3px solid var(--accent);
+  padding: 0.65rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.87rem;
+  color: var(--ink);
+  margin: 0.6rem 0 0.75rem;
+}
+figure { margin: 0 0 1.25rem; }
+figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: block;
+}
+figcaption { font-size: 0.78rem; color: var(--faint); margin-top: 0.35rem; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; margin: 0.75rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.5rem 0.68rem; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--ink); color: #ffffff; font-weight: 600; font-size: 0.78rem; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) { background: #f8fafc; }
+td.num, th.num { text-align: right; }
+td.pos { color: var(--pos); font-weight: 600; }
+td.neg { color: var(--neg); font-weight: 600; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--subtle);
+  padding: 0.08rem 0.32rem;
+  border-radius: 4px;
+  font-size: 0.84em;
+  color: var(--ink);
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 0.95rem 1.05rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  margin: 0.5rem 0;
+}
+pre code { background: none; color: inherit; padding: 0; }
+
+.contact-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.4rem 0 2.4rem;
+  font-size: 0.82rem;
+  color: var(--faint);
+  text-align: center;
+}
+"""
+
+
+def _read_csv(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _fmt_signed(val: str | float, suffix: str = "%") -> tuple[str, str]:
+    v = float(val)
+    cls = "pos" if v > 0 else ("neg" if v < 0 else "")
+    sign = "+" if v > 0 else ""
+    return f"{sign}{v:.2f}{suffix}", cls
+
+
+def build_f1_architecture_svg() -> str:
+    return """<svg viewBox="0 0 820 138" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F1 Funding and Basis pipeline architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="136" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <rect x="18" y="26" width="142" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="89" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">1. INGESTION</text>
+  <text x="89" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Binance Vision S3</text>
+  <text x="89" y="86" text-anchor="middle" fill="#475569" font-size="9.5">8h funding + 1d klines</text>
+  <text x="89" y="100" text-anchor="middle" fill="#64748b" font-size="9">fetch_binance_vision.py</text>
+
+  <rect x="182" y="26" width="142" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="253" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">2. STORAGE &amp; DQ</text>
+  <text x="253" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Aligned Daily Panel</text>
+  <text x="253" y="86" text-anchor="middle" fill="#475569" font-size="9.5">6,390 rows, 0 nulls</text>
+  <text x="253" y="100" text-anchor="middle" fill="#64748b" font-size="9">binance_daily_panel.csv</text>
+
+  <rect x="346" y="26" width="148" height="84" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="420" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">3. SIGNAL &amp; RISK</text>
+  <text x="420" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Shift(1) Carry + CRI</text>
+  <text x="420" y="86" text-anchor="middle" fill="#475569" font-size="9.5">Basis MTM + 24 bps RT</text>
+  <text x="420" y="100" text-anchor="middle" fill="#64748b" font-size="9">run_analysis.py</text>
+
+  <rect x="516" y="26" width="136" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="584" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">4. VALIDATION</text>
+  <text x="584" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">OOS + Sensitivity</text>
+  <text x="584" y="86" text-anchor="middle" fill="#475569" font-size="9.5">5 configs, 5/5 tests</text>
+  <text x="584" y="100" text-anchor="middle" fill="#64748b" font-size="9">test_funding_basis.py</text>
+
+  <rect x="674" y="26" width="128" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="738" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">5. PRESENTATION</text>
+  <text x="738" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Static Research</text>
+  <text x="738" y="86" text-anchor="middle" fill="#475569" font-size="9.5">PNG charts + CSVs</text>
+  <text x="738" y="100" text-anchor="middle" fill="#64748b" font-size="9">GitHub Pages</text>
+
+  <line x1="160" y1="68" x2="180" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="324" y1="68" x2="344" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="494" y1="68" x2="514" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="652" y1="68" x2="672" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>"""
+
+
+def build_f1_page(summary: dict) -> str:
+    comp_rows = _read_csv(QUANT_OUT / "strategy_comparison.csv")
+    sens_rows = _read_csv(QUANT_OUT / "sensitivity_grid.csv")
+    asset_rows = _read_csv(QUANT_OUT / "asset_funding_summary.csv")
+    cri_rows = _read_csv(QUANT_OUT / "crowding_regime_summary.csv")
+
+    meta = summary["metadata"]
+    dq = summary["data_quality"]
+    base_full = summary["base_full"]
+    base_oos = summary["base_oos"]
+    naive_oos = summary["naive_oos"]
+    btc_oos = summary["btc_oos"]
+    btc_full = summary["btc_full"]
+
+    # Table 1: Per-asset descriptive funding & basis
+    asset_trs = []
+    for r in asset_rows:
+        asset_trs.append(
+            f"<tr><td><strong>{html.escape(r['symbol'])}</strong></td>"
+            f"<td class='num'>{r['days']}</td>"
+            f"<td class='num'>{float(r['mean_ann_funding_pct']):.2f}%</td>"
+            f"<td class='num'>{float(r['median_ann_funding_pct']):.2f}%</td>"
+            f"<td class='num'>{float(r['pct_days_positive_funding']):.1f}%</td>"
+            f"<td class='num'>{float(r['mean_basis_bps']):.2f}</td>"
+            f"<td class='num'>{float(r['p05_basis_bps']):.1f} / {float(r['p95_basis_bps']):.1f}</td></tr>"
+        )
+
+    # Table 2: Strategy vs Benchmark comparison (Full / IS / OOS)
+    comp_trs = []
+    for r in comp_rows:
+        ann_str, ann_cls = _fmt_signed(r["ann_return_pct"])
+        sh0 = float(r["sharpe_rf0"])
+        sh4 = float(r["sharpe_rf4"])
+        comp_trs.append(
+            f"<tr><td><strong>{html.escape(r['strategy'])}</strong></td>"
+            f"<td>{html.escape(r['window'])}</td>"
+            f"<td class='num {ann_cls}'>{ann_str}</td>"
+            f"<td class='num'>{float(r['ann_vol_pct']):.2f}%</td>"
+            f"<td class='num'>{sh0:.2f}</td>"
+            f"<td class='num'>{sh4:.2f}</td>"
+            f"<td class='num neg'>{float(r['max_drawdown_pct']):.2f}%</td>"
+            f"<td class='num'>{float(r['ann_turnover_x']):.2f}x</td>"
+            f"<td class='num'>{float(r['cost_drag_pct']):.2f}%</td></tr>"
+        )
+
+    # Table 3: Crowding Risk Monitor
+    cri_trs = []
+    for r in cri_rows:
+        med7, c7 = _fmt_signed(r["median_fwd7_btc_pct"])
+        ew7, cew = _fmt_signed(r["mean_fwd7_ew_pct"])
+        cri_trs.append(
+            f"<tr><td><strong>{html.escape(r['regime'])}</strong></td>"
+            f"<td class='num'>{r['days']} ({float(r['share_pct']):.1f}%)</td>"
+            f"<td class='num'>{float(r['avg_ann_funding_pct']):.2f}%</td>"
+            f"<td class='num'>{float(r['avg_basis_bps']):.2f} bps</td>"
+            f"<td class='num {c7}'>{med7}</td>"
+            f"<td class='num {cew}'>{ew7}</td>"
+            f"<td class='num neg'>{float(r['median_fwd7_btc_dd_pct']):.2f}%</td>"
+            f"<td class='num'><strong>{float(r['prob_5pct_drop_7d_pct']):.1f}%</strong></td></tr>"
+        )
+
+    # Table 4: 5-Config Parameter & Fee Sensitivity
+    sens_trs = []
+    for r in sens_rows:
+        sens_trs.append(
+            f"<tr><td><strong>{html.escape(r['config'])}</strong></td>"
+            f"<td>{html.escape(r['label'])}</td>"
+            f"<td class='num'>{float(r['is_ann_ret_pct']):+.2f}%</td>"
+            f"<td class='num'>{float(r['is_sharpe_rf0']):.2f}</td>"
+            f"<td class='num'>{float(r['oos_ann_ret_pct']):+.2f}%</td>"
+            f"<td class='num'><strong>{float(r['oos_sharpe_rf0']):.2f}</strong></td>"
+            f"<td class='num neg'>{float(r['oos_max_dd_pct']):.2f}%</td>"
+            f"<td class='num'>{float(r['ann_turnover_x']):.2f}x</td>"
+            f"<td class='num'>{float(r['cost_drag_pct']):.2f}%</td></tr>"
+        )
+
+    code_url = f"{REPO_WEB3}/tree/main/quant-funding-basis"
+    data_url = f"{REPO_WEB3}/tree/main/quant-funding-basis/outputs"
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1: Perpetual Funding Rate &amp; Basis Risk Monitor | Zhikang Xu</title>
+  <meta name="description" content="Quantitative research study on 35 months of Binance USD-M perpetual funding rates, spot-futures basis, crowding drawdown risk, and cost-adjusted carry out-of-sample performance." />
+  <meta property="og:title" content="F1: Perpetual Funding Rate & Basis Risk Monitor — Zhikang Xu" />
+  <meta property="og:description" content="1,065 trading days, 19,170 8h funding settlements, strict shift(1) anti-lookahead backtest, 5-config sensitivity analysis, and crowding risk monitor." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="{SITE_URL}projects/funding-basis.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Portfolio</a>
+        <a class="nav-link active" href="funding-basis.html">F1 Funding &amp; Basis</a>
+        <a class="nav-link" href="../index.html#flagships">All Flagships</a>
+        <a class="nav-link" href="{code_url}" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Flagship F1 · Quantitative Research · Personal Research Project</div>
+      <h1>Perpetual Funding Rate &amp; Spot-Futures Basis Risk Monitor</h1>
+      <p class="lead">Statistical analysis of 35 months of Binance USD-M perpetual funding and spot-futures basis across 6 major liquid contracts (2024-01-01 to 2026-11-30), pairing a cross-sectional crowding risk monitor with a cost-adjusted, anti-lookahead carry backtest.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="{code_url}" target="_blank" rel="noopener">View Source Code</a>
+        <a class="btn btn-secondary" href="{data_url}" target="_blank" rel="noopener">Inspect Output CSVs</a>
+        <a class="btn btn-secondary" href="../index.html">Back to Portfolio</a>
+      </div>
+      <div class="kpi-strip">
+        <a class="kpi-card" href="#data">
+          <div class="kpi-val">{meta['total_8h_funding_obs']:,}</div>
+          <div class="kpi-lbl">8h Funding Observations</div>
+          <div class="kpi-meta">{meta['trading_days']:,} days × 6 assets · 0 nulls</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">{base_oos['ann_return_pct']:+.2f}% / {base_oos['max_drawdown_pct']:.2f}%</div>
+          <div class="kpi-lbl">OOS Carry Ann. Ret / MaxDD</div>
+          <div class="kpi-meta">vs BTC {btc_oos['ann_return_pct']:+.2f}% / {btc_oos['max_drawdown_pct']:.2f}%</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">32.3% vs 13.0%</div>
+          <div class="kpi-lbl">7d &ge;5% BTC Drop Prob.</div>
+          <div class="kpi-meta">Discount CRI vs Overheated CRI</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">5 Configs / 5 Tests</div>
+          <div class="kpi-lbl">Sensitivity &amp; Unit Tests</div>
+          <div class="kpi-meta">As of {meta['date_end']} (UTC)</div>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Research question:</strong> Do elevated perpetual funding rates and positive spot-futures basis on major crypto contracts signal imminent spot drawdowns or harvestable delta-neutral carry — and after realistic execution fees, slippage, and mark-to-market basis moves, does a regime-filtered carry strategy outperform passive benchmarks out of sample?</p>
+        <p><strong>Why it matters:</strong> Market-making, treasury, and risk teams at Hong Kong virtual asset exchanges and crypto funds routinely monitor funding and basis both as a crowding risk indicator and as a yield source. Evaluating both hypotheses under strict causal rules separates genuine structural carry from fee-eroded noise.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <div class="callout"><strong>Research disclaimer:</strong> Personal quantitative research study using historical public exchange archives. It reports backtested research metrics — not live trading returns or investment advice.</div>
+        <ul>
+          <li><strong>Honest full-sample trade-off (2024-01-01 to 2026-11-30):</strong> On an unlevered 1.0x total-equity basis (0.50x spot + 0.50x perpetual margin, 24 bps round-trip friction), Regime-Filtered Carry earned <strong>{base_full['ann_return_pct']:+.2f}% annualized</strong> (Sharpe Rf=0: <strong>{base_full['sharpe_rf0']:.2f}</strong>, MaxDD: <strong>{base_full['max_drawdown_pct']:.2f}%</strong>, cost drag: {base_full['cost_drag_pct']:.2f}%). It <strong>trailed</strong> Always-On Equal-Weight Carry (+2.62% ann., MaxDD -0.32%) due to 0.83% switching cost drag and idle 0%-yield reserve, and <strong>trailed</strong> BTC Spot Buy-and-Hold ({btc_full['ann_return_pct']:+.2f}% ann., MaxDD {btc_full['max_drawdown_pct']:.2f}%).</li>
+          <li><strong>Out-of-sample downside protection &amp; hurdle reality (2025-07-01 to 2026-11-30, 518 days):</strong> During the OOS drawdown when BTC Spot fell <strong>{btc_oos['ann_return_pct']:.2f}% annualized</strong> (MaxDD {btc_oos['max_drawdown_pct']:.2f}%) and Equal-Weight 6-Asset Spot fell -34.17%, Regime-Filtered Carry remained positive (<strong>{base_oos['ann_return_pct']:+.2f}% ann.</strong>, Sharpe Rf=0: {base_oos['sharpe_rf0']:.2f}) and cut MaxDD by 3x vs Always-On Carry (<strong>{base_oos['max_drawdown_pct']:.2f}%</strong> vs {naive_oos['max_drawdown_pct']:.2f}%). However, unlevered carry alone <strong>underperformed a 4% US Treasury risk-free hurdle</strong> (Sharpe Rf=4% &lt; 0) once funding compressed in late 2025–2026, showing why production desks pair carry collateral with yield-bearing T-bill tokens or portfolio margin.</li>
+          <li><strong>Crowding Risk Monitor refutes a common retail cliché:</strong> Across 1,039 valid signal days, <strong>Discount / Stress regimes</strong> (CRI &lt; -1.5, 62 days, avg funding -2.29%) preceded a <strong>32.3% probability</strong> of a &ge;5% BTC drop within 7 days (median 7d BTC return -1.07%), whereas <strong>Overheated regimes</strong> (CRI &gt; +1.5, 69 days, avg funding +16.68%) exhibited short-term momentum persistence (+1.50% median 7d BTC return, 13.0% drop probability).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Definitions</h2>
+        <ul>
+          <li><strong>Primary source:</strong> Binance Vision public AWS S3 historical archives (<code>data.binance.vision</code>) — USD-M Futures monthly <code>fundingRate</code> and <code>1d</code> klines paired with Spot monthly <code>1d</code> klines. Fetched UTC <code>{meta['fetched_at_utc']}</code>.</li>
+          <li><strong>Sample &amp; window:</strong> Fixed 6-asset liquid universe (<code>BTC, ETH, SOL, BNB, XRP, DOGE</code>) from <strong>{meta['date_start']}</strong> through <strong>{meta['date_end']}</strong> ({meta['trading_days']:,} consecutive UTC days, {meta['total_asset_days']:,} asset-days, {meta['total_8h_funding_obs']:,} 8-hour funding settlements).</li>
+          <li><strong>Exact field definitions:</strong>
+            <ul>
+              <li><code>funding_daily</code>: Exact sum of the 3 realized 8-hour funding rates (00:00, 08:00, 16:00 UTC) on UTC date <em>t</em>.</li>
+              <li><code>annualized_funding_pct</code>: Simple annualized rate <code>funding_daily × 365 × 100</code>.</li>
+              <li><code>basis_bps</code>: Daily UTC close spread <code>((perp_close - spot_close) / spot_close) × 10,000</code>.</li>
+              <li><code>CRI</code> (Crowding Risk Index): <code>0.6 × z_30d(universe_funding) + 0.4 × z_30d(universe_basis)</code>, strictly trailing 30-day rolling z-scores.</li>
+            </ul>
+          </li>
+          <li><strong>Cleaning &amp; data-quality audit:</strong> Binance Spot switched kline timestamps from milliseconds to microseconds in 2025; <code>fetch_binance_vision.py</code> normalizes all timestamps to UTC milliseconds before inner-joining spot, perpetual, and funding tables. Automated audit confirmed <strong>{dq['missing_grid_cells']} missing grid cells</strong>, <strong>{dq['duplicate_rows']} duplicates</strong>, <strong>{dq['null_values']} nulls</strong>, <strong>{dq['non_3_settlement_days']} non-3-settlement days</strong>, and <strong>{dq['basis_gt_500bps_days']} basis outliers &gt;500 bps</strong>.</li>
+          <li><strong>Difference vs. external dashboards:</strong> Exchange UI APYs often compound 8h funding rates and assume 100% notional utilization or 2–5x cross-margin; this study uses simple annualization and conservative unlevered <code>0.50x</code> effective notional (50% spot + 50% perp margin = 1.0x total equity).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology</h2>
+        <ul>
+          <li><strong>Strict anti-lookahead (<code>shift(1)</code>):</strong> Portfolio weights active during UTC day <em>t</em> depend strictly on the trailing <em>L</em>-day mean annualized funding observed through UTC close <em>t-1</em>. Verified programmatically by a future-mutation invariance unit test.</li>
+          <li><strong>Hysteresis entry/exit rule (Base <code>C1</code>):</strong> Enter a 1/6th slot (Long Spot + Short 1x Perp) when lagged 7-day annualized funding &ge; <code>8.0%</code>; hold until lagged 7-day funding falls below <code>2.0%</code>. Unallocated slots sit in idle USDT at 0% yield.</li>
+          <li><strong>Mark-to-market basis &amp; transaction costs:</strong> Daily gross return includes realized funding plus exact basis MTM <code>-w_(t-1) × (basis_t - basis_(t-1))</code>. Turnover incurs <code>12 bps</code> one-way per notional switch (<code>24 bps</code> round-trip covering spot + perp execution and slippage). Benchmarks (BTC Spot and monthly-rebalanced 6-asset Equal-Weight Spot) incur matching 12 bps one-way spot costs on entry/rebalance.</li>
+          <li><strong>Why this design (and rejected alternatives):</strong> A hysteresis band cuts churn versus a single threshold (<code>C3</code> aggressive filter incurs 2.54% cost drag vs 0.83% for <code>C1</code>). Unlevered 0.50x collateral avoids hiding liquidation tail risk behind artificial leverage; black-box ML classifiers were rejected because 1,065 daily observations across one macro cycle cannot reliably support high-dimensional non-linear fits without overfitting.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        {build_f1_architecture_svg()}
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results</h2>
+
+        <h3>6.1 Funding Rate Cycles &amp; Crowding Risk Regimes</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Perpetual funding compressed structurally from 15–60% annualized peaks in 2024 to mostly 0–10% across the 2025–2026 out-of-sample window, with repeated negative-funding stress episodes in late 2025 and early 2026.</div>
+        <figure>
+          <img src="../assets/quant/fig1_funding_basis_regimes.png" alt="Perpetual funding rates and Crowding Risk Index time series from 2024-01 to 2026-11 showing in-sample and out-of-sample split" loading="lazy" />
+          <figcaption>Source: Binance Vision USD-M Futures &amp; Spot (2024-01-01 to 2026-11-30, n = 1,065 trading days). Dotted line marks Out-of-Sample start (2025-07-01).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Asset</th><th class="num">Days</th><th class="num">Mean Ann. Funding</th><th class="num">Median Ann. Funding</th><th class="num">Positive Days</th><th class="num">Mean Basis (bps)</th><th class="num">P05 / P95 Basis (bps)</th></tr>
+            </thead>
+            <tbody>{''.join(asset_trs)}</tbody>
+          </table>
+        </div>
+
+        <h3>6.2 Strategy vs. Same-Window Benchmarks (Full, In-Sample &amp; Out-of-Sample)</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Regime-Filtered Carry avoided BTC's -52.97% out-of-sample crash and cut carry drawdown 3x versus Always-On Carry (-0.10% vs -0.32%), but switching costs and idle 0% cash caused it to trail Always-On Carry on raw return (+2.14% vs +2.62% full-period) and trail a 4% T-bill benchmark in OOS.</div>
+        <figure>
+          <img src="../assets/quant/fig2_equity_drawdown_oos.png" alt="Zoomed delta-neutral carry cumulative equity curves compared against BTC and 6-asset equal-weight spot underwater drawdowns" loading="lazy" />
+          <figcaption>Source: run_analysis.py on Binance Vision panel (2024-01-01 to 2026-11-30). Carry assumes 0.50x effective notional (zero leverage) and 24 bps round-trip cost.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strategy / Benchmark</th><th>Window</th><th class="num">Ann. Return</th><th class="num">Ann. Vol</th><th class="num">Sharpe (Rf=0)</th><th class="num">Sharpe (Rf=4%)</th><th class="num">Max DD</th><th class="num">Ann. Turnover</th><th class="num">Cost Drag</th></tr>
+            </thead>
+            <tbody>{''.join(comp_trs)}</tbody>
+          </table>
+        </div>
+
+        <h3>6.3 Crowding Regime Forward Risk &amp; Parameter Sensitivity</h3>
+        <div class="takeaway"><strong>What this tells you:</strong> Left: OOS Sharpe stays positive across all 5 parameter/fee configurations (1.47 to 5.09 at Rf=0) but drops nearly in half under 40 bps retail friction. Right: Discount/Stress regimes (CRI &lt; -1.5) show 2.5x higher 7-day &ge;5% BTC crash frequency (32.3%) than Overheated regimes (13.0%).</div>
+        <figure>
+          <img src="../assets/quant/fig3_crowding_and_sensitivity.png" alt="Left panel shows IS vs OOS net Sharpe across 5 strategy configurations; right panel shows forward 7-day BTC drop probability by crowding regime" loading="lazy" />
+          <figcaption>Source: run_analysis.py (n = 1,039 valid CRI signal days; 5 configurations evaluated identically on IS and OOS windows).</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Crowding Regime</th><th class="num">Days (Share)</th><th class="num">Avg Funding</th><th class="num">Avg Basis</th><th class="num">Median 7d BTC</th><th class="num">Mean 7d EW Spot</th><th class="num">Median 7d BTC DD</th><th class="num">Prob(&ge;5% Drop)</th></tr>
+            </thead>
+            <tbody>{''.join(cri_trs)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation, Sensitivity &amp; Test Coverage</h2>
+        <ul>
+          <li><strong>Out-of-sample discipline:</strong> In-Sample calibration window is <code>2024-01-01</code> to <code>2025-06-30</code> (547 days); Out-of-Sample evaluation window is <code>2025-07-01</code> to <code>2026-11-30</code> (518 days). Thresholds were frozen prior to OOS evaluation.</li>
+          <li><strong>Parameter &amp; fee sensitivity (all 5 tested configs reported, not only the optimum):</strong></li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Config</th><th>Specification</th><th class="num">IS Ann. Ret</th><th class="num">IS Sharpe</th><th class="num">OOS Ann. Ret</th><th class="num">OOS Sharpe</th><th class="num">OOS MaxDD</th><th class="num">Ann. Turn</th><th class="num">Cost Drag</th></tr>
+            </thead>
+            <tbody>{''.join(sens_trs)}</tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Automated unit tests (<code>tests/test_funding_basis.py</code> — 5/5 passing in 0.15s):</strong> (1) full panel DQ check (0 nulls/dupes/gaps); (2) strict anti-lookahead mutation test confirming future data edits after <code>2025-06-30</code> leave historical weights and returns bit-identical; (3) exact sign verification of Short-Perp basis MTM loss on +100 bps premium widening; (4) monotonic net-return degradation from 10 bps to 40 bps fees; (5) utilization bounded within <code>[0, 1]</code>.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Survivorship &amp; selection bias:</strong> Universe is fixed to 6 large-cap tokens continuously listed on Binance from 2024–2026. Including mid/small-cap perpetuals would increase both gross funding dispersion and delisting/ADL tail risk.</li>
+          <li><strong>Idle collateral assumption:</strong> Unallocated slots earn 0% in this model; real institutional desks deploy idle margin into yield-bearing collateral (e.g., tokenized T-bills or exchange earn vaults) or cross-margin to clear the 4% risk-free hurdle.</li>
+          <li><strong>Daily close vs. intraday liquidation risk:</strong> Basis MTM is marked on UTC daily closes. During flash crashes, intraday basis blowouts can trigger margin calls on the short perpetual leg even if end-of-day basis mean-reverts.</li>
+          <li><strong>When conclusions fail:</strong> Carry turns negative during sustained bear markets with persistent negative funding; net alpha disappears completely if execution costs exceed ~40 bps round-trip (retail taker tier) or if exchange counterparty risk materializes.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Tested on Python 3.12 with <code>pandas&gt;=2.2</code>, <code>numpy&gt;=1.26</code>, <code>matplotlib&gt;=3.9</code>, and <code>requests&gt;=2.32</code>. No API key required.</p>
+<pre><code>cd quant-funding-basis
+python3 fetch_binance_vision.py --start 2024-01 --end 2026-11   # optional: refreshes data/binance_daily_panel.csv
+python3 run_analysis.py                                         # regenerates outputs/*.csv, analysis_summary.json &amp; charts/*.png
+python3 -m unittest discover -s tests -v                        # verifies 5/5 anti-lookahead &amp; accounting tests</code></pre>
+        <p>Expected output: <code>DATA QUALITY passed=True (1065 days, 6390 asset-days, 0 missing)</code>, comparison &amp; sensitivity tables printed to stdout, 3 PNG charts saved to <code>charts/</code>, and <code>Ran 5 tests ... OK</code>.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Source Code &amp; Deliverables</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="{code_url}" target="_blank" rel="noopener">View Code on GitHub</a>
+          <a class="btn btn-secondary" href="{data_url}" target="_blank" rel="noopener">Download Output CSVs &amp; JSON</a>
+          <a class="btn btn-secondary" href="../index.html">Return to Portfolio</a>
+        </div>
+        <p style="margin-top:0.7rem;font-size:0.83rem;color:var(--faint)">Published as a reproducible static research page with downloadable CSV outputs rather than a hosted interactive server to keep hosting zero-cost and deterministic.</p>
+      </section>
+    </main>
+
+    <footer>
+      Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a> · <a href="{LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:{EMAIL}">{EMAIL}</a>
+    </footer>
+  </div>
+</body>
+</html>
+"""
+
+
+def build_homepage(quant_summary: dict, rwa_kpis: dict) -> str:
+    q_meta = quant_summary["metadata"]
+    q_oos = quant_summary["base_oos"]
+    btc_oos = quant_summary["btc_oos"]
+    rwa_tvl_b = rwa_kpis["total_tracked_tvl_usd"] / 1e9
+    rwa_date = rwa_kpis["generated_at_utc"][:10]
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhikang Xu — Web3 &amp; FinTech Data Engineering, Quant Research &amp; AI Portfolio</title>
+  <meta name="description" content="Evidence-backed portfolio of Zhikang Xu covering perpetual funding & basis research, Hong Kong RWA on-chain analytics, OFAC compliance screening, and real metal casting computer vision." />
+  <meta property="og:title" content="Zhikang Xu — Web3 & FinTech Data & Technical Portfolio" />
+  <meta property="og:description" content="Data engineering, quantitative research, on-chain analytics, and applied AI with verifiable sources, out-of-sample validation, and reproducible code." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{SITE_URL}" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="#">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link active" href="#flagships">Flagships</a>
+        <a class="nav-link" href="#index">Project Index</a>
+        <a class="nav-link" href="#methodology">Methodology</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Hong Kong · Web3 &amp; FinTech Data / Technical Portfolio</div>
+      <h1>Zhikang Xu</h1>
+      <p class="lead">Data engineering, quantitative research, and applied AI for Web3 and FinTech — built around verifiable primary data, out-of-sample validation, explicit costs, and reproducible pipelines.</p>
+      <div class="cap-row">
+        <span class="cap-tag">On-chain &amp; Market Data</span>
+        <span class="cap-tag">Quantitative Research</span>
+        <span class="cap-tag">AI Automation</span>
+      </div>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary" href="{LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="mailto:{EMAIL}">Email</a>
+      </div>
+
+      <div class="kpi-strip" aria-label="Verifiable portfolio evidence metrics">
+        <a class="kpi-card" href="projects/funding-basis.html#data">
+          <div class="kpi-val">{q_meta['total_8h_funding_obs']:,}</div>
+          <div class="kpi-lbl">8h Funding Settlements</div>
+          <div class="kpi-meta">Binance Vision · {q_meta['date_start']} to {q_meta['date_end']}</div>
+        </a>
+        <a class="kpi-card" href="{REPO_WEB3}/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">
+          <div class="kpi-val">${rwa_tvl_b:.2f}B</div>
+          <div class="kpi-lbl">Tracked RWA Protocol TVL</div>
+          <div class="kpi-meta">DefiLlama exact-slug ETL (6 protocols) · {rwa_date}</div>
+        </a>
+        <a class="kpi-card" href="{REPO_WEB3}/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">
+          <div class="kpi-val">67 / 67</div>
+          <div class="kpi-lbl">Multi-Chain Crypto Checks</div>
+          <div class="kpi-meta">OFAC SDN XML + HKDAP · as of 2026-12-02</div>
+        </a>
+        <a class="kpi-card" href="{SITE_VISION}#benchmark" target="_blank" rel="noopener">
+          <div class="kpi-val">90.2% F1</div>
+          <div class="kpi-lbl">Real Casting Vision AOI</div>
+          <div class="kpi-meta">800 unseen castings · 12.4 ms CPU</div>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-block" id="flagships">
+        <div class="sec-head">
+          <h2>Flagship Projects</h2>
+          <span class="sec-sub">4 selected studies across quantitative risk, on-chain RWA, compliance data, and industrial vision</span>
+        </div>
+
+        <div class="flagship-grid">
+          <!-- F1 -->
+          <article class="fcard" id="flagship-f1">
+            <div class="fcard-top">
+              <span class="fcard-id">F1 · QUANTITATIVE RESEARCH</span>
+              <span class="fcard-scope">Personal Research Project</span>
+            </div>
+            <h3>Perpetual Funding Rate &amp; Basis Risk Monitor</h3>
+            <p><strong>Question:</strong> Do extreme perpetual funding rates and basis predict crowding drawdowns or sustainable carry net of execution costs?</p>
+            <p><strong>Method:</strong> Built an anti-lookahead <code>shift(1)</code> carry backtest (basis MTM + 24 bps RT friction) and 30d z-score Crowding Risk Index across 6 Binance USD-M contracts.</p>
+            <div class="metric-row">
+              <div class="mitem"><div class="mv">{q_oos['ann_return_pct']:+.2f}% / {q_oos['max_drawdown_pct']:.2f}%</div><div class="ml">OOS Carry Ret / MaxDD (vs BTC {btc_oos['max_drawdown_pct']:.1f}%)</div></div>
+              <div class="mitem"><div class="mv">32.3% vs 13.0%</div><div class="ml">7d &ge;5% BTC drop: Discount vs Overheated</div></div>
+              <div class="mitem"><div class="mv">1,065 days · 5/5</div><div class="ml">2024-01 to 2026-11 · Unit tests</div></div>
+            </div>
+            <div class="stack-row">
+              <span class="pill">Python</span>
+              <span class="pill">Pandas / NumPy</span>
+              <span class="pill">Binance Vision S3</span>
+              <span class="pill">OOS + Sensitivity</span>
+            </div>
+            <div class="fcard-actions">
+              <a class="btn btn-primary" href="projects/funding-basis.html">Read Research Page</a>
+              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/quant-funding-basis" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+
+          <!-- F2 -->
+          <article class="fcard" id="flagship-f2">
+            <div class="fcard-top">
+              <span class="fcard-id">F2 · ON-CHAIN &amp; RWA DATA</span>
+              <span class="fcard-scope">Personal Project</span>
+            </div>
+            <h3>Hong Kong RWA &amp; On-Chain Supply Tracker</h3>
+            <p><strong>Question:</strong> How can tokenized credit, Treasury wrappers, and HKMA-licensed stablecoins be reconciled transparently across API and RPC layers?</p>
+            <p><strong>Method:</strong> Built an exact-slug DefiLlama ETL, Ethereum JSON-RPC contract probe (HKDAP <code>FRS01</code>), 4 Trino DuneSQL templates, and a 3-layer supply audit framework.</p>
+            <div class="metric-row">
+              <div class="mitem"><div class="mv">${rwa_tvl_b:.2f}B</div><div class="ml">Live TVL, 6 protocols ({rwa_date})</div></div>
+              <div class="mitem"><div class="mv">68.10M HKDAP</div><div class="ml">RPC totalSupply (Block #26,554,484)</div></div>
+              <div class="mitem"><div class="mv">4/4 Tests</div><div class="ml">ETL &amp; schema validation passing</div></div>
+            </div>
+            <div class="stack-row">
+              <span class="pill">Python ETL</span>
+              <span class="pill">DuneSQL (Trino)</span>
+              <span class="pill">Ethereum JSON-RPC</span>
+              <span class="pill">DefiLlama API</span>
+            </div>
+            <div class="fcard-actions">
+              <a class="btn btn-primary" href="{REPO_WEB3}/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Code &amp; SQL</a>
+              <a class="btn btn-secondary" href="{REPO_WEB3}/blob/main/rwa-tokenomics/01_hk_rwa_dune_tracker/data/rwa_protocol_summary.csv" target="_blank" rel="noopener">Inspect Data CSV</a>
+            </div>
+          </article>
+
+          <!-- F3 -->
+          <article class="fcard" id="flagship-f3">
+            <div class="fcard-top">
+              <span class="fcard-id">F3 · COMPLIANCE &amp; FORENSICS</span>
+              <span class="fcard-scope">Personal Project</span>
+            </div>
+            <h3>OFAC SDN Screening &amp; Hong Kong Compliance Audit</h3>
+            <p><strong>Question:</strong> Where do standard sanctions CSV feeds drop sanctioned crypto addresses, and what address attribution boundaries hold under HK regulation?</p>
+            <p><strong>Method:</strong> Audited official Treasury <code>sdn.csv</code> 1,000-character truncation against full <code>sdn.xml</code>, built a zero-dependency Keccak-256 / Base58Check validator, and mapped HK SFC VATPs.</p>
+            <div class="metric-row">
+              <div class="mitem"><div class="mv">67 / 67</div><div class="ml">ETH/BTC/TRX/USDT checks (2026-12-02)</div></div>
+              <div class="mitem"><div class="mv">19,630 XML</div><div class="ml">OFAC SDN records vs 1,000-char CSV</div></div>
+              <div class="mitem"><div class="mv">13 VATP + 2 FRS</div><div class="ml">SFC &amp; HKMA registers verified</div></div>
+            </div>
+            <div class="stack-row">
+              <span class="pill">Python</span>
+              <span class="pill">Keccak-256 / EIP-55</span>
+              <span class="pill">Base58Check</span>
+              <span class="pill">OFAC XML / SFC</span>
+            </div>
+            <div class="fcard-actions">
+              <a class="btn btn-primary" href="{REPO_WEB3}/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">View Code &amp; Evidence</a>
+              <a class="btn btn-secondary" href="{REPO_WEB3}/blob/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/tools/address_check.py" target="_blank" rel="noopener">Validator Source</a>
+            </div>
+          </article>
+
+          <!-- F4 -->
+          <article class="fcard" id="flagship-f4">
+            <div class="fcard-top">
+              <span class="fcard-id">F4 · COMPUTER VISION AOI</span>
+              <span class="fcard-scope">Personal Project</span>
+            </div>
+            <h3>Industrial Vision QC — Real Metal Casting AOI</h3>
+            <p><strong>Question:</strong> Can classical, explainable OpenCV metrology detect real factory blowholes and rim burrs on metal castings at line speed without neural weights?</p>
+            <p><strong>Method:</strong> Built dual-center parallax-corrected localization and polar rotational-median residual filtering evaluated out-of-sample on 800 unseen factory impeller photos.</p>
+            <div class="metric-row">
+              <div class="mitem"><div class="mv">86.9% / 90.2%</div><div class="ml">Unseen Acc / F1 (n = 800 castings)</div></div>
+              <div class="mitem"><div class="mv">12.4 ms / img</div><div class="ml">~80 FPS CPU · Zero neural nets</div></div>
+              <div class="mitem"><div class="mv">7 / 7 Tests</div><div class="ml">Real casting fixtures + Streamlit UI</div></div>
+            </div>
+            <div class="stack-row">
+              <span class="pill">Python</span>
+              <span class="pill">OpenCV</span>
+              <span class="pill">NumPy / Pandas</span>
+              <span class="pill">Streamlit</span>
+            </div>
+            <div class="fcard-actions">
+              <a class="btn btn-primary" href="{SITE_VISION}" target="_blank" rel="noopener">Live Project Showcase</a>
+              <a class="btn btn-secondary" href="{REPO_VISION}" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="index">
+        <div class="sec-head">
+          <h2>Additional Projects Index</h2>
+          <span class="sec-sub">Filter by domain, technology, or live demonstration availability</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="fbtn active" type="button" onclick="filterIndex('all', this)">All (3)</button>
+          <button class="fbtn" type="button" onclick="filterIndex('quant', this)">Quantitative Research</button>
+          <button class="fbtn" type="button" onclick="filterIndex('compliance', this)">Regulatory Data</button>
+          <button class="fbtn" type="button" onclick="filterIndex('ai', this)">AI Automation</button>
+          <button class="fbtn" type="button" onclick="filterIndex('demo', this)">Has Live Demo</button>
+        </div>
+
+        <div class="index-list">
+          <article class="index-row" data-tags="quant python">
+            <div>
+              <h3>TokenSim — ARB vs. ONDO Unlock Event Study &amp; Supply Model</h3>
+              <p><strong>Problem:</strong> Measure whether scheduled token unlocks predict negative excess returns and model vesting overhang trajectories.</p>
+              <p><strong>Method:</strong> Measured 43 real ARB unlock windows vs. ETH (-0.64% avg 7d excess return, r = -0.0797) alongside a parametric 500-path Monte Carlo simulator (5/5 unit tests).</p>
+              <div class="index-meta">
+                <span class="pill">Quantitative Research</span>
+                <span class="pill">Python / NumPy / Streamlit</span>
+                <span class="pill">Personal Project</span>
+              </div>
+            </div>
+            <div class="index-links">
+              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/rwa-tokenomics/03_tokensim_arbitrum" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+
+          <article class="index-row" data-tags="compliance python">
+            <div>
+              <h3>Hong Kong Virtual Asset Regulatory Register &amp; Cap. 615 Timeline</h3>
+              <p><strong>Problem:</strong> Track SFC VATP licensing status, HKMA Cap. 656 stablecoin approvals, and Cap. 615 amendments in a machine-readable audit dataset.</p>
+              <p><strong>Method:</strong> Compiled 13 SFC-licensed VATPs, 2 HKMA stablecoin licensees, and 14 regulatory milestones with primary source URLs and schema dictionaries (as of 2026-12-02).</p>
+              <div class="index-meta">
+                <span class="pill">Regulatory Data</span>
+                <span class="pill">CSV / Primary Registers</span>
+                <span class="pill">Personal Project</span>
+              </div>
+            </div>
+            <div class="index-links">
+              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View Data &amp; Code</a>
+            </div>
+          </article>
+
+          <article class="index-row" data-tags="ai python demo">
+            <div>
+              <h3>Due Diligence Agent — Multi-Agent Company Research App</h3>
+              <p><strong>Problem:</strong> Automate structured multi-source company due diligence with explicit citations, peer benchmarking, and timeout fault isolation.</p>
+              <p><strong>Method:</strong> Built a 5-parallel Phase-1 + 3-peer Phase-2 DeepAgents workflow with Tavily/Parallel search fallback, 240s guardrails, 7/7 offline unit tests, and live Gradio Space.</p>
+              <div class="index-meta">
+                <span class="pill">AI Automation</span>
+                <span class="pill">Python / DeepAgents / Gradio</span>
+                <span class="pill">Live Demo</span>
+              </div>
+            </div>
+            <div class="index-links">
+              <a class="btn btn-primary" href="{HF_DD}" target="_blank" rel="noopener">Live Space</a>
+              <a class="btn btn-secondary" href="{SITE_DD}" target="_blank" rel="noopener">Project Page</a>
+              <a class="btn btn-secondary" href="{REPO_DD}" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="methodology">
+        <div class="sec-head">
+          <h2>How I Work</h2>
+          <span class="sec-sub">Evidence standards applied across every study in this portfolio</span>
+        </div>
+        <div class="method-grid">
+          <div class="method-card">
+            <h3>1. Definitions First</h3>
+            <p>Every metric states its primary source, as-of timestamp, exact formula, and how it differs from external dashboards.</p>
+          </div>
+          <div class="method-card">
+            <h3>2. Out-of-Sample Discipline</h3>
+            <p>Parameters are calibrated on fixed development splits and evaluated strictly out of sample with anti-lookahead unit tests.</p>
+          </div>
+          <div class="method-card">
+            <h3>3. Explicit Costs &amp; Limits</h3>
+            <p>Execution fees, slippage, turnover drag, survivorship bias, and failure modes are reported alongside headline results — including underperformance.</p>
+          </div>
+          <div class="method-card">
+            <h3>4. Reproducible Artifacts</h3>
+            <p>Each repository ships deterministic scripts, pinned schemas, automated unit tests, and single-command local reproduction.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="contact">
+        <div class="sec-head">
+          <h2>Contact</h2>
+          <span class="sec-sub">Open to Web3 &amp; FinTech Data Analyst, Quantitative Research, and Technical roles in Hong Kong</span>
+        </div>
+        <div class="contact-box">
+          <div>
+            <strong>Zhikang Xu</strong><br />
+            <span style="font-size:0.86rem;color:var(--muted)">Direct email: <a href="mailto:{EMAIL}">{EMAIL}</a></span>
+          </div>
+          <div class="hero-links" style="margin:0">
+            <a class="btn btn-primary" href="mailto:{EMAIL}">Email</a>
+            <a class="btn btn-secondary" href="{LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-secondary" href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Zhikang Xu · Built with static semantic HTML/CSS · <a href="{REPO_WEB3}" target="_blank" rel="noopener">Portfolio Source</a>
+    </footer>
+  </div>
+
+  <script>
+  function filterIndex(tag, btn) {{
+    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.index-row').forEach(row => {{
+      const tags = (row.dataset.tags || '').split(' ');
+      row.style.display = (tag === 'all' || tags.includes(tag)) ? '' : 'none';
+    }});
+  }}
+  </script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    DOCS.mkdir(parents=True, exist_ok=True)
+    PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Remove legacy PDFs from docs/assets/ (all content migrated to web pages)
+    for old_pdf in ASSETS_DIR.glob("*.pdf"):
+        old_pdf.unlink()
+
+    quant_summary = json.loads((QUANT_OUT / "analysis_summary.json").read_text(encoding="utf-8"))
+    rwa_kpis = json.loads((RWA_DATA / "rwa_kpis.json").read_text(encoding="utf-8"))
+
+    (ASSETS_DIR / "style.css").write_text(SHARED_CSS, encoding="utf-8")
+    (DOCS / "index.html").write_text(build_homepage(quant_summary, rwa_kpis), encoding="utf-8")
+    (PROJECTS_DIR / "funding-basis.html").write_text(build_f1_page(quant_summary), encoding="utf-8")
+
+    print("Built portfolio site:")
+    print(" ", ASSETS_DIR / "style.css")
+    print(" ", DOCS / "index.html")
+    print(" ", PROJECTS_DIR / "funding-basis.html")
+
+
+if __name__ == "__main__":
+    main()

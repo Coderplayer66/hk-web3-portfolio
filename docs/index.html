@@ -3,645 +3,307 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hong Kong Web3 Research Portfolio — RWA, Tokenomics &amp; Regulatory Analytics</title>
-  <style>
-    :root {
-      --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9;
-      --ink:#0f172a; --muted:#475569; --faint:#64748b;
-      --accent:#0f766e; --accent-dark:#115e59; --accent-soft:#ccfbf1;
-      --navy:#0f172a; --border:#e2e8f0;
-      --pos:#15803d; --neg:#b91c1c;
-      --shadow:0 1px 3px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.04);
-    }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-    a { color:var(--accent-dark); }
-
-    /* Sticky Navbar (Shared Portfolio Design System) */
-    .topbar { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
-    .topbar-inner { max-width:1160px; margin:0 auto; padding:.65rem 1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; }
-    .brand { font-weight:700; color:var(--ink); text-decoration:none; font-size:.95rem; display:flex; align-items:center; gap:.5rem; }
-    .brand-dot { width:9px; height:9px; border-radius:50%; background:var(--accent); display:inline-block; }
-    .nav-links { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; }
-    .nav-pill { text-decoration:none; color:var(--muted); font-size:.84rem; font-weight:600; padding:.36rem .75rem; border-radius:7px; transition:all .15s; }
-    .nav-pill:hover { background:var(--subtle); color:var(--ink); }
-    .nav-pill.current { background:var(--accent-soft); color:var(--accent-dark); }
-    .nav-cta { background:var(--ink); color:#fff; text-decoration:none; font-size:.82rem; font-weight:600; padding:.38rem .85rem; border-radius:7px; }
-    .nav-cta:hover { opacity:.9; }
-
-    .wrap { max-width:1160px; margin:0 auto; padding:0 1.25rem; }
-
-    /* Modern Light Hero */
-    .hero { padding:2.5rem 0 2rem; }
-    .eyebrow { display:inline-block; font-size:.76rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-dark); background:var(--accent-soft); padding:.26rem .7rem; border-radius:999px; margin-bottom:.75rem; }
-    h1 { margin:0 0 .6rem; font-size:2.2rem; line-height:1.15; letter-spacing:-.02em; }
-    .subtitle { color:var(--muted); font-size:1.02rem; max-width:72ch; margin:0 0 1.15rem; }
-    .jump-nav { display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.35rem; }
-    .jump-nav a { background:var(--surface); border:1px solid var(--border); color:var(--muted); text-decoration:none; padding:.38rem .8rem; border-radius:8px; font-size:.83rem; font-weight:600; transition:all .15s; }
-    .jump-nav a:hover { border-color:var(--accent); color:var(--accent-dark); background:var(--accent-soft); }
-    .hero-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; }
-    @media (max-width:720px) { .hero-kpis { grid-template-columns:repeat(2,1fr); } }
-    .hkpi { background:var(--surface); border:1px solid var(--border); border-radius:11px; padding:.8rem 1rem; box-shadow:var(--shadow); }
-    .hkpi .n { font-size:1.3rem; font-weight:800; color:var(--ink); }
-    .hkpi .l { font-size:.75rem; color:var(--faint); font-weight:600; margin-top:.1rem; }
-
-    /* Sections */
-    main { padding:0 0 2rem; }
-    section { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:1.75rem; margin-bottom:1.6rem; box-shadow:var(--shadow); }
-    h2 { margin:0 0 .9rem; color:var(--ink); border-bottom:1px solid var(--border); padding-bottom:.6rem; font-size:1.3rem; letter-spacing:-.01em; }
-    h3 { color:var(--accent-dark); font-size:1.02rem; margin:1.25rem 0 .5rem; }
-    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.85rem; margin:1rem 0; }
-    .kpi { background:var(--subtle); padding:.85rem 1rem; border-radius:10px; border-left:4px solid var(--accent); }
-    .kpi .lbl { font-size:.74rem; color:var(--faint); text-transform:uppercase; font-weight:700; letter-spacing:.03em; }
-    .kpi .val { font-size:1.28rem; font-weight:800; color:var(--ink); margin-top:.18rem; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1rem; margin:1rem 0; }
-    img { width:100%; height:auto; border:1px solid var(--border); border-radius:8px; display:block; }
-    .table-wrap { overflow-x:auto; margin:.8rem 0; border:1px solid var(--border); border-radius:10px; }
-    table { width:100%; border-collapse:collapse; font-size:.85rem; }
-    th, td { border-bottom:1px solid var(--border); padding:.52rem .7rem; text-align:left; }
-    th { background:var(--ink); color:#fff; font-weight:600; font-size:.8rem; }
-    tr:last-child td { border-bottom:none; }
-    tr:nth-child(even) { background:#f8fafc; }
-    td.num { font-variant-numeric:tabular-nums; }
-    td.pos { color:var(--pos); font-weight:600; font-variant-numeric:tabular-nums; }
-    td.neg { color:var(--neg); font-weight:600; font-variant-numeric:tabular-nums; }
-    details { margin:.6rem 0; border:1px solid var(--border); border-radius:8px; padding:.55rem .85rem; background:var(--subtle); }
-    summary { cursor:pointer; font-weight:600; color:var(--ink); font-size:.88rem; }
-    code { background:#e2e8f0; padding:.06rem .28rem; border-radius:4px; font-size:.84em; }
-    pre { overflow-x:auto; background:#0f172a; color:#e2e8f0; padding:1rem; border-radius:8px; font-size:.8rem; margin:.6rem 0 0; }
-    pre code { background:none; color:inherit; padding:0; }
-    .btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.9rem; }
-    .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:.48rem .95rem; border-radius:8px; font-size:.85rem; font-weight:600; }
-    .btn:hover { background:var(--accent-dark); }
-    .btn-ghost { display:inline-block; background:var(--surface); color:var(--ink); border:1px solid var(--border); text-decoration:none; padding:.46rem .9rem; border-radius:8px; font-size:.85rem; font-weight:600; }
-    .btn-ghost:hover { background:var(--subtle); }
-    .muted { color:var(--muted); font-size:.88rem; }
-
-    /* Companion Engineering Projects Grid */
-    .comp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-    @media (max-width:860px) { .comp-grid { grid-template-columns:1fr; } }
-    .comp-card { background:var(--subtle); border:1px solid var(--border); border-radius:12px; padding:1.1rem 1.2rem; display:flex; flex-direction:column; }
-    .comp-kicker { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-dark); margin-bottom:.25rem; }
-    .comp-card h3 { margin:.1rem 0 .45rem; color:var(--ink); font-size:1.05rem; }
-    .comp-card p { margin:0 0 .9rem; font-size:.85rem; color:var(--muted); flex:1; }
-    footer { text-align:center; color:var(--faint); font-size:.84rem; padding:1rem 0 2.5rem; }
-    footer a { color:var(--accent-dark); text-decoration:none; font-weight:600; }
-    footer a:hover { text-decoration:underline; }
-  </style>
+  <title>Zhikang Xu — Web3 &amp; FinTech Data Engineering, Quant Research &amp; AI Portfolio</title>
+  <meta name="description" content="Evidence-backed portfolio of Zhikang Xu covering perpetual funding & basis research, Hong Kong RWA on-chain analytics, OFAC compliance screening, and real metal casting computer vision." />
+  <meta property="og:title" content="Zhikang Xu — Web3 & FinTech Data & Technical Portfolio" />
+  <meta property="og:description" content="Data engineering, quantitative research, on-chain analytics, and applied AI with verifiable sources, out-of-sample validation, and reproducible code." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/" />
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-
-  <nav class="topbar">
+  <nav class="topbar" aria-label="Primary navigation">
     <div class="topbar-inner">
-      <a class="brand" href="#"><span class="brand-dot"></span>Kent_XU · Portfolio</a>
+      <a class="brand" href="#">Zhikang Xu</a>
       <div class="nav-links">
-        <a class="nav-pill current" href="#">Web3 &amp; RWA Hub</a>
-        <a class="nav-pill" href="https://coderplayer66.github.io/due-diligence-agent/">Due Diligence Agent</a>
-        <a class="nav-pill" href="https://coderplayer66.github.io/industrial-vision-qc/">Industrial Vision QC</a>
-        <a class="nav-cta" href="https://github.com/Coderplayer66/hk-web3-portfolio" target="_blank">GitHub Repo ↗</a>
+        <a class="nav-link active" href="#flagships">Flagships</a>
+        <a class="nav-link" href="#index">Project Index</a>
+        <a class="nav-link" href="#methodology">Methodology</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </nav>
 
   <div class="wrap">
     <header class="hero">
-      <div class="eyebrow">On-Chain Research · RWA, Tokenomics &amp; HK Regulation</div>
-      <h1>Hong Kong Web3 Research Portfolio</h1>
-      <p class="subtitle">On-chain RWA tokenization tracking, multi-token vesting &amp; Monte Carlo modeling, Hong Kong regulatory verification, and institutional custody analytics.</p>
-      <div class="jump-nav">
-        <a href="#rwa-tracker">1. RWA &amp; HKDAP Tracker</a>
-        <a href="#rwa-report">2. HK RWA &amp; GBA Report</a>
-        <a href="#tokensim">3. TokenSim (ARB vs ONDO)</a>
-        <a href="#hk-reg">4. HK Regulatory &amp; Forensics</a>
-        <a href="#custody">5. Custody Enablement</a>
-        <a href="#data-verification">6. Data Verification &amp; Reconciliation</a>
-        <a href="#companion-projects">7. Companion Projects</a>
+      <div class="eyebrow">Hong Kong · Web3 &amp; FinTech Data / Technical Portfolio</div>
+      <h1>Zhikang Xu</h1>
+      <p class="lead">Data engineering, quantitative research, and applied AI for Web3 and FinTech — built around verifiable primary data, out-of-sample validation, explicit costs, and reproducible pipelines.</p>
+      <div class="cap-row">
+        <span class="cap-tag">On-chain &amp; Market Data</span>
+        <span class="cap-tag">Quantitative Research</span>
+        <span class="cap-tag">AI Automation</span>
       </div>
-      <div class="hero-kpis">
-        <div class="hkpi"><div class="n">$2.84B</div><div class="l">Live DefiLlama RWA TVL (6 Protocols)</div></div>
-        <div class="hkpi"><div class="n">67 / 67</div><div class="l">Multi-Chain Crypto Checks</div></div>
-        <div class="hkpi"><div class="n">13 VATP + 2 FRS</div><div class="l">HK Regulatory Perimeter</div></div>
-        <div class="hkpi"><div class="n">500 Paths</div><div class="l">TokenSim Monte Carlo / Regime</div></div>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="mailto:zhikangxu66@gmail.com">Email</a>
+      </div>
+
+      <div class="kpi-strip" aria-label="Verifiable portfolio evidence metrics">
+        <a class="kpi-card" href="projects/funding-basis.html#data">
+          <div class="kpi-val">19,170</div>
+          <div class="kpi-lbl">8h Funding Settlements</div>
+          <div class="kpi-meta">Binance Vision · 2024-01-01 to 2026-11-30</div>
+        </a>
+        <a class="kpi-card" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">
+          <div class="kpi-val">$2.84B</div>
+          <div class="kpi-lbl">Tracked RWA Protocol TVL</div>
+          <div class="kpi-meta">DefiLlama exact-slug ETL (6 protocols) · 2026-12-14</div>
+        </a>
+        <a class="kpi-card" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">
+          <div class="kpi-val">67 / 67</div>
+          <div class="kpi-lbl">Multi-Chain Crypto Checks</div>
+          <div class="kpi-meta">OFAC SDN XML + HKDAP · as of 2026-12-02</div>
+        </a>
+        <a class="kpi-card" href="https://coderplayer66.github.io/industrial-vision-qc/#benchmark" target="_blank" rel="noopener">
+          <div class="kpi-val">90.2% F1</div>
+          <div class="kpi-lbl">Real Casting Vision AOI</div>
+          <div class="kpi-meta">800 unseen castings · 12.4 ms CPU</div>
+        </a>
       </div>
     </header>
 
     <main>
-      <section id="rwa-tracker">
-        <h2>1. Hong Kong RWA &amp; Stablecoin On-Chain Tracker (DefiLlama ETL + DuneSQL)</h2>
-        <p class="muted">Mode: <strong>LIVE_DEFILLAMA</strong> · Generated: 2026-12-14T05:33:44Z · Exact-slug DefiLlama ETL across 6 active RWA/credit protocols; tokenized T-bill wrappers (OUSG/USDY/HKDAP) whose legacy DefiLlama TVL returns empty are tracked directly on Ethereum via DuneSQL &amp; JSON-RPC.</p>
-        <div class="kpis">
-          <div class="kpi"><div class="lbl">Tracked RWA TVL</div><div class="val">$2.84B</div></div>
-          <div class="kpi"><div class="lbl">Protocols Tracked</div><div class="val">6</div></div>
-          <div class="kpi"><div class="lbl">Leading Protocol</div><div class="val">Maple Finance</div></div>
-          <div class="kpi"><div class="lbl">HKDAP Contract</div><div class="val" style="font-size:.95rem">0x8762...6cA (FRS01)</div></div>
+      <section class="section-block" id="flagships">
+        <div class="sec-head">
+          <h2>Flagship Projects</h2>
+          <span class="sec-sub">4 selected studies across quantitative risk, on-chain RWA, compliance data, and industrial vision</span>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Protocol</th><th>Vertical</th><th>As Of</th><th>TVL (USD)</th><th>30d</th><th>90d</th><th>Period</th><th>Share</th></tr>
-            </thead>
-            <tbody><tr><td><strong>Maple Finance</strong></td><td>Institutional Credit</td><td>2026-12-14</td><td class="num"><strong>$1,801.4M</strong></td><td class="neg">-23.84%</td><td class="neg">-36.93%</td><td class="neg">-35.65%</td><td class="num">63.54%</td></tr><tr><td><strong>Huma Finance</strong></td><td>PayFi &amp; Receivables Credit</td><td>2026-12-14</td><td class="num"><strong>$372.0M</strong></td><td class="pos">+0.94%</td><td class="pos">+16.22%</td><td class="pos">+121.99%</td><td class="num">13.12%</td></tr><tr><td><strong>Ethena USDtb</strong></td><td>Tokenized Treasuries</td><td>2026-12-14</td><td class="num"><strong>$350.6M</strong></td><td class="pos">+10.28%</td><td class="neg">-27.37%</td><td class="neg">-58.84%</td><td class="num">12.36%</td></tr><tr><td><strong>RealT</strong></td><td>Tokenized Real Estate</td><td>2026-12-14</td><td class="num"><strong>$155.1M</strong></td><td class="pos">+0.02%</td><td class="neg">-0.02%</td><td class="neg">-0.41%</td><td class="num">5.47%</td></tr><tr><td><strong>Frax USD</strong></td><td>Tokenized Treasuries</td><td>2026-12-14</td><td class="num"><strong>$86.0M</strong></td><td class="neg">-8.99%</td><td class="neg">-16.86%</td><td class="pos">+6.06%</td><td class="num">3.03%</td></tr><tr><td><strong>Sky RWA</strong></td><td>Tokenized Treasuries</td><td>2026-12-14</td><td class="num"><strong>$70.1M</strong></td><td class="pos">+14.34%</td><td class="neg">-2.95%</td><td class="neg">-24.35%</td><td class="num">2.47%</td></tr></tbody>
-          </table>
-        </div>
-        <div class="grid-2">
-          <img src="assets/rwa_tvl_growth.png" alt="RWA TVL Growth" />
-          <img src="assets/rwa_protocol_share.png" alt="RWA Protocol Share" />
-        </div>
-        <h3>DuneSQL (Trino) Query Suite</h3>
-      <details><summary>01_rwa_token_supply_tvl.sql</summary><pre><code>-- ============================================================================
--- Query 1: RWA &amp; HK Regulated Stablecoin On-Chain Supply / Mint-Burn Flows
--- Target Platform: Dune Analytics (DuneSQL / Trino)
--- Description:
---   Tracks daily net mint/burn volume, cumulative circulating supply, and
---   estimated USD value for institutional RWA tokens &amp; HKMA-licensed FRS01
---   stablecoin on Ethereum Mainnet:
---     - Ondo OUSG (Short-Term US Treasuries): 0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa
---     - Ondo USDY (US Dollar Yield - Accumulating): 0x96F6eF951840721AdBF46Ac996b59E0235CB985C
---     - Ondo rUSDY (US Dollar Yield - Rebasing): 0xaf37c1167910ebC994e266949387d2c7C326b879
---     - Centrifuge CFG (Ecosystem / Governance): 0xcccCCCcCCC33D538DBC2EE4fEab0a7A1FF4e8A94
---     - Maple MPL (Legacy Governance): 0x33349B282065b0284d756F0577FB39c158F935e6
---     - Anchorpoint HKDAP (HKMA FRS01 Beta Access): 0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA
---   Uses `tokens.erc20` dynamically to resolve token decimals with fallback.
--- ============================================================================
 
-WITH rwa_tokens_base AS (
-    SELECT contract_address, symbol, fallback_decimals, category, fallback_usd_price
-    FROM (
-        VALUES
-            (0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa, &#x27;OUSG&#x27;,  18, &#x27;Tokenized Treasury&#x27;,           105.0),
-            (0x96F6eF951840721AdBF46Ac996b59E0235CB985C, &#x27;USDY&#x27;,  18, &#x27;Tokenized Treasury&#x27;,             1.05),
-            (0xaf37c1167910ebC994e266949387d2c7C326b879, &#x27;rUSDY&#x27;, 18, &#x27;Tokenized Treasury&#x27;,             1.00),
-            (0xcccCCCcCCC33D538DBC2EE4fEab0a7A1FF4e8A94, &#x27;CFG&#x27;,   18, &#x27;Private Credit / RWA Infra&#x27;,     0.40),
-            (0x33349B282065b0284d756F0577FB39c158F935e6, &#x27;MPL&#x27;,   18, &#x27;Private Credit&#x27;,                15.0),
-            (0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA, &#x27;HKDAP&#x27;,  6, &#x27;HKMA FRS01 Stablecoin (HKD)&#x27;,   0.128)
-    ) AS t(contract_address, symbol, fallback_decimals, category, fallback_usd_price)
-),
-
-rwa_tokens AS (
-    SELECT
-        b.contract_address,
-        b.symbol,
-        COALESCE(e.decimals, b.fallback_decimals) AS decimals,
-        b.category,
-        b.fallback_usd_price
-    FROM rwa_tokens_base b
-    LEFT JOIN tokens.erc20 e
-        ON b.contract_address = e.contract_address
-       AND e.blockchain = &#x27;ethereum&#x27;
-),
-
-mint_burn_events AS (
-    SELECT
-        date_trunc(&#x27;day&#x27;, t.evt_block_time) AS day,
-        r.symbol,
-        r.category,
-        r.contract_address,
-        MAX(r.fallback_usd_price) AS fallback_usd_price,
-        SUM(
-            CASE
-                WHEN t.&quot;from&quot; = 0x0000000000000000000000000000000000000000
-                    THEN CAST(t.value AS DOUBLE) / POWER(10, r.decimals)
-                WHEN t.&quot;to&quot; = 0x0000000000000000000000000000000000000000
-                    THEN -CAST(t.value AS DOUBLE) / POWER(10, r.decimals)
-                ELSE 0
-            END
-        ) AS net_supply_change,
-        SUM(
-            CASE
-                WHEN t.&quot;from&quot; = 0x0000000000000000000000000000000000000000
-                    THEN CAST(t.value AS DOUBLE) / POWER(10, r.decimals)
-                ELSE 0
-            END
-        ) AS daily_minted,
-        SUM(
-            CASE
-                WHEN t.&quot;to&quot; = 0x0000000000000000000000000000000000000000
-                    THEN CAST(t.value AS DOUBLE) / POWER(10, r.decimals)
-                ELSE 0
-            END
-        ) AS daily_burned
-    FROM erc20_ethereum.evt_Transfer t
-    INNER JOIN rwa_tokens r
-        ON t.contract_address = r.contract_address
-    WHERE (
-        t.&quot;from&quot; = 0x0000000000000000000000000000000000000000
-        OR t.&quot;to&quot; = 0x0000000000000000000000000000000000000000
-    )
-      AND t.evt_block_time &gt;= DATE &#x27;2024-01-01&#x27;
-    GROUP BY 1, 2, 3, 4
-),
-
-daily_prices AS (
-    SELECT
-        date_trunc(&#x27;day&#x27;, minute) AS day,
-        contract_address,
-        AVG(price) AS avg_usd_price
-    FROM prices.usd
-    WHERE blockchain = &#x27;ethereum&#x27;
-      AND minute &gt;= DATE &#x27;2024-01-01&#x27;
-      AND contract_address IN (SELECT contract_address FROM rwa_tokens)
-    GROUP BY 1, 2
-),
-
-cumulative_supply AS (
-    SELECT
-        m.day,
-        m.symbol,
-        m.category,
-        m.contract_address,
-        m.fallback_usd_price,
-        m.daily_minted,
-        m.daily_burned,
-        m.net_supply_change,
-        SUM(m.net_supply_change) OVER (
-            PARTITION BY m.contract_address
-            ORDER BY m.day ASC
-            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-        ) AS total_supply_tokens
-    FROM mint_burn_events m
-)
-
-SELECT
-    c.day,
-    c.symbol,
-    c.category,
-    ROUND(c.daily_minted, 2) AS daily_minted_tokens,
-    ROUND(c.daily_burned, 2) AS daily_burned_tokens,
-    ROUND(c.net_supply_change, 2) AS net_supply_change_tokens,
-    ROUND(c.total_supply_tokens, 2) AS circulating_supply_tokens,
-    ROUND(COALESCE(p.avg_usd_price, c.fallback_usd_price), 4) AS usd_price,
-    ROUND(c.total_supply_tokens * COALESCE(p.avg_usd_price, c.fallback_usd_price), 2) AS estimated_tvl_usd
-FROM cumulative_supply c
-LEFT JOIN daily_prices p
-    ON c.day = p.day
-   AND c.contract_address = p.contract_address
-ORDER BY c.day DESC, estimated_tvl_usd DESC;
-</code></pre></details><details><summary>02_rwa_holder_concentration.sql</summary><pre><code>-- ============================================================================
--- Query 2: Multi-Token RWA &amp; HKDAP Holder Concentration Distribution
--- Target Platform: Dune Analytics (DuneSQL / Trino)
--- Description:
---   Compares holder balance distributions and Top-10 concentration across
---   Ondo OUSG, Ondo USDY, and Anchorpoint HKDAP (HKMA FRS01).
---   Resolves decimals dynamically via `tokens.erc20`.
--- ============================================================================
-
-WITH target_tokens_base AS (
-    SELECT contract_address, symbol, fallback_decimals
-    FROM (
-        VALUES
-            (0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa, &#x27;OUSG&#x27;,  18),
-            (0x96F6eF951840721AdBF46Ac996b59E0235CB985C, &#x27;USDY&#x27;,  18),
-            (0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA, &#x27;HKDAP&#x27;,  6)
-    ) AS t(contract_address, symbol, fallback_decimals)
-),
-
-target_tokens AS (
-    SELECT
-        b.contract_address,
-        b.symbol,
-        COALESCE(e.decimals, b.fallback_decimals) AS decimals
-    FROM target_tokens_base b
-    LEFT JOIN tokens.erc20 e
-        ON b.contract_address = e.contract_address
-       AND e.blockchain = &#x27;ethereum&#x27;
-),
-
-inflows AS (
-    SELECT
-        tt.symbol,
-        tt.contract_address,
-        t.&quot;to&quot; AS holder,
-        SUM(CAST(t.value AS DOUBLE) / POWER(10, tt.decimals)) AS received
-    FROM erc20_ethereum.evt_Transfer t
-    INNER JOIN target_tokens tt ON t.contract_address = tt.contract_address
-    WHERE t.&quot;to&quot; &lt;&gt; 0x0000000000000000000000000000000000000000
-    GROUP BY 1, 2, 3
-),
-
-outflows AS (
-    SELECT
-        tt.symbol,
-        tt.contract_address,
-        t.&quot;from&quot; AS holder,
-        SUM(CAST(t.value AS DOUBLE) / POWER(10, tt.decimals)) AS sent
-    FROM erc20_ethereum.evt_Transfer t
-    INNER JOIN target_tokens tt ON t.contract_address = tt.contract_address
-    WHERE t.&quot;from&quot; &lt;&gt; 0x0000000000000000000000000000000000000000
-    GROUP BY 1, 2, 3
-),
-
-balances AS (
-    SELECT
-        COALESCE(i.symbol, o.symbol) AS symbol,
-        COALESCE(i.contract_address, o.contract_address) AS contract_address,
-        COALESCE(i.holder, o.holder) AS holder_address,
-        COALESCE(i.received, 0) - COALESCE(o.sent, 0) AS balance_tokens
-    FROM inflows i
-    FULL OUTER JOIN outflows o
-        ON i.contract_address = o.contract_address
-       AND i.holder = o.holder
-    WHERE COALESCE(i.received, 0) - COALESCE(o.sent, 0) &gt; 0.01
-),
-
-ranked_holders AS (
-    SELECT
-        symbol,
-        holder_address,
-        balance_tokens,
-        SUM(balance_tokens) OVER (PARTITION BY symbol) AS total_tracked_supply,
-        ROW_NUMBER() OVER (PARTITION BY symbol ORDER BY balance_tokens DESC) AS holder_rank,
-        CASE
-            WHEN balance_tokens &gt;= 1000000 THEN &#x27;1. Whale / Institutional (&gt;= 1M tokens)&#x27;
-            WHEN balance_tokens &gt;= 100000  THEN &#x27;2. Fund / Corporate (100k - 1M tokens)&#x27;
-            WHEN balance_tokens &gt;= 10000   THEN &#x27;3. HNW / Accredited (10k - 100k tokens)&#x27;
-            ELSE &#x27;4. Retail (&lt; 10k tokens)&#x27;
-        END AS holder_tier
-    FROM balances
-)
-
-SELECT
-    symbol,
-    holder_tier,
-    COUNT(*) AS address_count,
-    ROUND(SUM(balance_tokens), 2) AS tier_balance_tokens,
-    ROUND(100.0 * SUM(balance_tokens) / MAX(total_tracked_supply), 2) AS share_of_supply_pct,
-    ROUND(
-        100.0 * SUM(CASE WHEN holder_rank &lt;= 10 THEN balance_tokens ELSE 0 END)
-        / MAX(total_tracked_supply),
-        2
-    ) AS top10_contribution_pct
-FROM ranked_holders
-GROUP BY symbol, holder_tier
-ORDER BY symbol ASC, holder_tier ASC;
-</code></pre></details><details><summary>03_stablecoin_hk_flow_monitor.sql</summary><pre><code>-- ============================================================================
--- Query 3: Stablecoin (USDC / USDT / HKDAP) &amp; HK Ecosystem Liquidity Flow Monitor
--- Target Platform: Dune Analytics (DuneSQL / Trino)
--- Description:
---   Tracks daily transfer volumes, large institutional transfers (&gt;= $100k eq.),
---   and net flows into/out of Dune community-labeled APAC/HK exchange &amp; issuer
---   clusters via `labels.addresses`.
---   Coverage Note: Only entities labeled in Dune&#x27;s public `labels.addresses`
---   table are tracked here; unlabeled HK VATPs are intentionally excluded rather
---   than guessed. Also tracks Anchorpoint HKDAP (HKMA FRS01) contract transfers.
--- ============================================================================
-
-WITH tracked_stablecoins_base AS (
-    SELECT contract_address, symbol, fallback_decimals, usd_peg_approx
-    FROM (
-        VALUES
-            (0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48, &#x27;USDC&#x27;,  6, 1.0),
-            (0xdAC17F958D2ee523a2206206994597C13D831ec7, &#x27;USDT&#x27;,  6, 1.0),
-            (0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA, &#x27;HKDAP&#x27;,  6, 0.128)
-    ) AS s(contract_address, symbol, fallback_decimals, usd_peg_approx)
-),
-
-tracked_stablecoins AS (
-    SELECT
-        b.contract_address,
-        b.symbol,
-        COALESCE(e.decimals, b.fallback_decimals) AS decimals,
-        b.usd_peg_approx
-    FROM tracked_stablecoins_base b
-    LEFT JOIN tokens.erc20 e
-        ON b.contract_address = e.contract_address
-       AND e.blockchain = &#x27;ethereum&#x27;
-),
-
-labeled_entities AS (
-    SELECT DISTINCT
-        address,
-        name AS entity_label
-    FROM labels.addresses
-    WHERE blockchain = &#x27;ethereum&#x27;
-      AND (
-          LOWER(name) LIKE &#x27;%hashkey%&#x27;
-          OR LOWER(name) LIKE &#x27;%osl%&#x27;
-          OR LOWER(name) LIKE &#x27;%crypto.com%&#x27;
-          OR LOWER(name) LIKE &#x27;%okx%&#x27;
-          OR LOWER(name) LIKE &#x27;%ondo%&#x27;
-          OR LOWER(name) LIKE &#x27;%anchorpoint%&#x27;
-      )
-),
-
-transfers AS (
-    SELECT
-        date_trunc(&#x27;day&#x27;, t.evt_block_time) AS day,
-        s.symbol,
-        (CAST(t.value AS DOUBLE) / POWER(10, s.decimals)) * s.usd_peg_approx AS amount_usd_eq,
-        lf.entity_label AS from_entity,
-        lt.entity_label AS to_entity
-    FROM erc20_ethereum.evt_Transfer t
-    INNER JOIN tracked_stablecoins s
-        ON t.contract_address = s.contract_address
-    LEFT JOIN labeled_entities lf ON t.&quot;from&quot; = lf.address
-    LEFT JOIN labeled_entities lt ON t.&quot;to&quot;   = lt.address
-    WHERE t.evt_block_time &gt;= CURRENT_TIMESTAMP - INTERVAL &#x27;90&#x27; DAY
-      AND (
-          lf.entity_label IS NOT NULL
-          OR lt.entity_label IS NOT NULL
-          OR s.symbol = &#x27;HKDAP&#x27;
-      )
-)
-
-SELECT
-    day,
-    symbol,
-    COALESCE(to_entity, from_entity, &#x27;HKDAP On-Chain Transfer (Unlabeled Peer)&#x27;) AS tracked_entity,
-    ROUND(SUM(CASE WHEN to_entity IS NOT NULL OR symbol = &#x27;HKDAP&#x27; THEN amount_usd_eq ELSE 0 END), 2) AS gross_inflow_usd_eq,
-    ROUND(SUM(CASE WHEN from_entity IS NOT NULL THEN amount_usd_eq ELSE 0 END), 2) AS gross_outflow_usd_eq,
-    ROUND(
-        SUM(CASE WHEN to_entity IS NOT NULL THEN amount_usd_eq ELSE 0 END)
-        - SUM(CASE WHEN from_entity IS NOT NULL THEN amount_usd_eq ELSE 0 END),
-        2
-    ) AS labeled_net_flow_usd_eq,
-    COUNT(*) FILTER (WHERE amount_usd_eq &gt;= 100000) AS institutional_tx_count_100k_plus
-FROM transfers
-GROUP BY 1, 2, 3
-ORDER BY day DESC, gross_inflow_usd_eq DESC;
-</code></pre></details><details><summary>04_rwa_protocol_comparison.sql</summary><pre><code>-- ============================================================================
--- Query 4: RWA Protocol Activity &amp; Ticket-Size Comparison (Retail vs Institutional)
--- Target Platform: Dune Analytics (DuneSQL / Trino)
--- Description:
---   Compares monthly transaction counts, active senders, total transfer volume,
---   and median/average ticket sizes across permissioned (OUSG) vs.
---   permissionless/yield-bearing (USDY) RWA tokens.
--- ============================================================================
-
-WITH rwa_tokens AS (
-    SELECT contract_address, symbol, decimals, access_model
-    FROM (
-        VALUES
-            (0x1b19C19393e2d034D8Ff81fb393082FcbBEE92fa, &#x27;OUSG&#x27;, 18, &#x27;Permissioned (KYC Whitelisted)&#x27;),
-            (0x96F6eF951840721AdBF46Ac996b59E0235CB985C, &#x27;USDY&#x27;, 18, &#x27;Hybrid / Transferable Yield&#x27;),
-            (0xaf37c1167910ebC994e266949387d2c7C326b879, &#x27;rUSDY&#x27;, 18, &#x27;Rebasing Yield&#x27;)
-    ) AS t(contract_address, symbol, decimals, access_model)
-),
-
-daily_prices AS (
-    SELECT
-        date_trunc(&#x27;day&#x27;, minute) AS day,
-        contract_address,
-        AVG(price) AS usd_price
-    FROM prices.usd
-    WHERE blockchain = &#x27;ethereum&#x27;
-      AND minute &gt;= CURRENT_TIMESTAMP - INTERVAL &#x27;180&#x27; DAY
-      AND contract_address IN (SELECT contract_address FROM rwa_tokens)
-    GROUP BY 1, 2
-),
-
-tx_enriched AS (
-    SELECT
-        date_trunc(&#x27;month&#x27;, t.evt_block_time) AS month,
-        r.symbol,
-        r.access_model,
-        t.&quot;from&quot; AS sender,
-        (CAST(t.value AS DOUBLE) / POWER(10, r.decimals)) * COALESCE(p.usd_price, 1.0) AS tx_usd_value
-    FROM erc20_ethereum.evt_Transfer t
-    INNER JOIN rwa_tokens r
-        ON t.contract_address = r.contract_address
-    LEFT JOIN daily_prices p
-        ON date_trunc(&#x27;day&#x27;, t.evt_block_time) = p.day
-       AND t.contract_address = p.contract_address
-    WHERE t.evt_block_time &gt;= CURRENT_TIMESTAMP - INTERVAL &#x27;180&#x27; DAY
-      AND t.value &gt; UINT256 &#x27;0&#x27;
-)
-
-SELECT
-    month,
-    symbol,
-    access_model,
-    COUNT(*) AS transfer_count,
-    COUNT(DISTINCT sender) AS unique_senders,
-    ROUND(SUM(tx_usd_value), 2) AS total_volume_usd,
-    ROUND(AVG(tx_usd_value), 2) AS avg_ticket_size_usd,
-    ROUND(APPROX_PERCENTILE(tx_usd_value, 0.5), 2) AS median_ticket_size_usd
-FROM tx_enriched
-GROUP BY 1, 2, 3
-ORDER BY month DESC, total_volume_usd DESC;
-</code></pre></details>
-    
-      </section>
-
-      <section id="rwa-report">
-        <h2>2. &ldquo;From Factory Floor to Blockchain&rdquo;: Hong Kong&#39;s RWA Landscape (2026–2027)</h2>
-        <p>Research report (~4,500 words) combining HKMA Project Ensemble (<code>EnsembleTX</code> 24/7 CeBM DvP), Cap. 656 stablecoins (<code>FRS01</code> Anchorpoint public ETH vs. <code>FRS02</code> HSBC private DLT), SFC 24/7 digital public funds, and an engineering-finance <strong>HK$5M GBA titanium-alloy receivable</strong> unit economics model (~155 bps modeled cost reduction, 10–14d → T+0–1d).</p>
-        <div class="grid-2">
-          <img src="assets/hk_rwa_architecture_stack.png" alt="HK Tokenized Architecture Stack" />
-          <img src="assets/gba_receivable_unit_economics.png" alt="GBA Receivable Unit Economics" />
-        </div>
-      </section>
-
-      <section id="tokensim">
-      <h2>3. TokenSim — Multi-Token (ARB &amp; ONDO) Tokenomics &amp; Monte Carlo Engine</h2>
-      <p class="muted">Event Study Mode: <strong>LIVE_MARKET_ETH_ADJUSTED</strong> · Differential sell weights: Insider <code>0.70</code> vs. DAO/Ecosystem <code>0.30</code> · 500 Monte Carlo paths per regime.</p>
-      <h3>ARB (Linear Post-Cliff) vs. ONDO (Annual Step Cliffs)</h3>
-      <div class='table-wrap'><table><thead><tr><th>token</th><th>tge_date</th><th>tge_circulating_pct</th><th>m12_overhang_pct</th><th>m24_overhang_pct</th><th>peak_weighted_overhang_pct</th><th>m48_circulating_pct</th><th>terminal_median_return_vs_tge_pct</th></tr></thead><tbody><tr><td>ARB</td><td>2023-03-23</td><td>12.75</td><td>104.41</td><td>4.41</td><td>71.98</td><td>71.78</td><td>-28.5</td></tr><tr><td>ONDO</td><td>2024-01-18</td><td>14.2</td><td>209.75</td><td>82.5</td><td>110.46</td><td>97.5</td><td>-30.2</td></tr></tbody></table></div>
-      <h3>ARB 4-Regime Stress Test</h3>
-      <div class='table-wrap'><table><thead><tr><th>token</th><th>scenario</th><th>terminal_circulating_b</th><th>cliff_m12_overhang_pct</th><th>peak_overhang_pct</th><th>terminal_p10_usd</th><th>terminal_median_usd</th><th>terminal_p90_usd</th><th>prob_below_tge_price_pct</th></tr></thead><tbody><tr><td>ARB</td><td>Base Case (Balanced Adoption)</td><td>7.18</td><td>104.41</td><td>104.41</td><td>0.285</td><td>0.894</td><td>2.971</td><td>64.0</td></tr><tr><td>ARB</td><td>Bull Market (High Fee Demand &amp; Staking)</td><td>7.32</td><td>139.56</td><td>139.56</td><td>0.773</td><td>3.364</td><td>15.752</td><td>20.6</td></tr><tr><td>ARB</td><td>Bear / Risk-Off (Low Absorption &amp; Heavy Unlocks)</td><td>7.6</td><td>79.39</td><td>79.39</td><td>0.025</td><td>0.125</td><td>0.695</td><td>97.0</td></tr><tr><td>ARB</td><td>Black Swan (Liquidity Shock + Cliff Overhang)</td><td>7.88</td><td>70.26</td><td>70.26</td><td>0.01</td><td>0.02</td><td>0.187</td><td>98.8</td></tr></tbody></table></div>
-      <div class="grid-2">
-        <img src="assets/arb_vesting_schedule.png" alt="ARB Vesting Schedule" />
-        <img src="assets/arb_vs_ondo_overhang.png" alt="ARB vs ONDO Overhang" />
-        <img src="assets/arb_monte_carlo_fan.png" alt="ARB Monte Carlo Fan" />
-      </div>
-    </section>
-
-      <section id="hk-reg">
-      <h2>4. Hong Kong Regulatory Perimeter, OFAC Audit &amp; 67/67 Multi-Chain Validation</h2>
-      <p>Audited 13 SFC-licensed VATPs (cross-checked against SFC Public Register SFO vs. AMLO dates), 2 HKMA Cap. 656 stablecoin licensees, Cap. 615 dealing/custody amendment bill, OFAC <code>sdn.csv</code> 1,000-char truncation vs. <code>sdn.xml</code>, and passed <strong>67/67</strong> ETH/BTC/TRX/USDT cryptographic checks.</p>
-      <img src="assets/sfc_vatp_and_stablecoin_snapshot.png" alt="HK SFC VATP and Stablecoin Perimeter" style="max-width:780px" />
-      <h3>HKDAP Mainnet Contract Probe Output</h3>
-      <pre><code>{
-  &quot;probed_at_utc&quot;: &quot;2026-12-04T04:44:49Z&quot;,
-  &quot;rpc_endpoint&quot;: &quot;https://ethereum-rpc.publicnode.com&quot;,
-  &quot;contract_address&quot;: &quot;0x87622385F960fcCB3121d6D0A9513bd1D9Bed6cA&quot;,
-  &quot;latest_block&quot;: 26554484,
-  &quot;is_deployed_contract&quot;: true,
-  &quot;bytecode_bytes&quot;: 1945,
-  &quot;erc20_name&quot;: &quot;HKD At Par&quot;,
-  &quot;erc20_symbol&quot;: &quot;HKDAP&quot;,
-  &quot;erc20_decimals&quot;: 6,
-  &quot;total_supply_tokens&quot;: 68104053.91,
-  &quot;lookback_blocks&quot;: 2000,
-  &quot;transfer_activity_in_window&quot;: {
-    &quot;total_events&quot;: 0,
-    &quot;mint_events&quot;: 0,
-    &quot;burn_events&quot;: 0,
-    &quot;p2p_transfer_events&quot;: 0,
-    &quot;total_minted_tokens_in_window&quot;: 0.0,
-    &quot;unique_non_zero_addresses&quot;: 0
-  }
-}</code></pre>
-      <div class="btn-row">
-        <a class="btn" href="assets/01_HK_Virtual_Asset_Ecosystem_Brief.pdf" target="_blank">PDF: HK Ecosystem Brief</a>
-        <a class="btn" href="assets/02_HK_Regulatory_BiWeekly_Digest.pdf" target="_blank">PDF: Cap. 615 Bi-Weekly Digest</a>
-        <a class="btn" href="assets/03_Data_Verification_Note.pdf" target="_blank">PDF: Data Verification Note (67/67)</a>
-      </div>
-    </section>
-
-      <section id="custody">
-      <h2>5. Institutional Custody Discovery &amp; Brokerage Sales Enablement</h2>
-      <p>12-account institutional pipeline workbook (PivotTables, VLOOKUP CRM handoff guards), competitive Hex Trust vs. OSL brokerage custody brief (1-second cold signing, US$25M cover, sub-account policy controls, bundled Chainalysis KYT/Travel Rule), and 30-min withdrawal reconciliation demo.</p>
-      <div class="btn-row">
-        <a class="btn" href="assets/Institutional-Custody-Sales-Brief.pdf" target="_blank">PDF: Custody Discovery Brief</a>
-        <a class="btn" href="assets/Brokerage-Custody-Demo-Agenda.pdf" target="_blank">PDF: Brokerage Demo Agenda</a>
-      </div>
-    </section>
-
-      <section id="data-verification">
-      <h2>6. Data Verification &amp; Audit Boundaries</h2>
-      <p class="muted">Documents the verifiable boundaries for net supply calculation, cross-source reconciliation, and address attribution — preventing routine wallet sweeps from being miscounted as issuance, multi-chain scope gaps from being mistaken for ledger errors, or unlabeled addresses from being assigned unverified identities.</p>
-      <h3>6.1 Distinguishing Mint / Burn Events from Normal Transfers</h3>
-      <div class="table-wrap"><table><thead><tr><th>Event Type</th><th><code>evt_Transfer</code> Rule</th><th>Impact on <code>totalSupply()</code></th><th>Operational &amp; Edge-Case Notes</th></tr></thead><tbody>
-        <tr><td><strong>Mint</strong></td><td><code>from == 0x000...000</code> and <code>to != 0x0</code></td><td><code>+value / 10^decimals</code> (net increase)</td><td>New tokens issued upon reserve receipt. Rebasing tokens such as <code>rUSDY</code> distribute yield via share multipliers rather than emitting per-account Mint logs.</td></tr>
-        <tr><td><strong>Burn</strong></td><td><code>to == 0x000...000</code> and <code>from != 0x0</code></td><td><code>-value / 10^decimals</code> (net decrease)</td><td>Regulated redemption outflow. Transfers to <code>0x000...dEaD</code> or lockup contracts remain ordinary Transfers on-chain and do not reduce <code>totalSupply()</code>.</td></tr>
-        <tr><td><strong>Normal Transfer</strong></td><td><code>from != 0x0</code> and <code>to != 0x0</code></td><td><code>0</code> (supply unchanged)</td><td>Cold/hot wallet sweeps, exchange deposits/withdrawals, and whale transfers (&ge; $100k are tracked in flow and holder analytics without altering total supply).</td></tr>
-      </tbody></table></div>
-      <h3>6.2 3-Layer Supply Reconciliation</h3>
-      <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Verification Method</th><th>Primary Role</th><th>Observed Baseline &amp; Variance Scope</th></tr></thead><tbody>
-        <tr><td><strong>Layer A: Direct Contract Read</strong></td><td>JSON-RPC <code>totalSupply()</code> &amp; <code>decimals()</code></td><td>Authoritative on-chain supply anchor</td><td>Probed at Block #26,554,484 &middot; <code>totalSupply = 68,104,053.91 HKDAP</code> &middot; 6 decimals &middot; 1,945 B bytecode &middot; last 2,000 blocks: Mint 0 / Burn 0 / P2P 0.</td></tr>
-        <tr><td><strong>Layer B1: Cumulative Mint-Burn</strong></td><td>DuneSQL 01: <code>SUM(Mint) - SUM(Burn)</code></td><td>Daily issuance and redemption flow tracking</td><td>Query window starts <code>2024-01-01</code>; pre-2024 deployments (<code>OUSG</code> / <code>CFG</code> / <code>MPL</code>) require adding the opening balance to match Layer A.</td></tr>
-        <tr><td><strong>Layer B2: Holder Balance Sum</strong></td><td>DuneSQL 02: <code>SUM(Received - Sent)</code></td><td>Holder tiering &amp; Top-10 concentration audit</td><td>Excludes dust balances (<code>balance &le; 0.01</code>), so the aggregate sits marginally below Layer A <code>totalSupply()</code>.</td></tr>
-        <tr><td><strong>Layer C: TVL Cross-Check</strong></td><td>DefiLlama API vs. on-chain supply &times; price</td><td>Protocol-level scale &amp; trend cross-check</td><td>Current live DefiLlama total = <strong>$2.84B</strong> across 6 exact-slug protocols; used strictly as a magnitude check due to multi-chain deployments, NAV lag, and tokenized T-bill wrappers returning empty legacy TVL series.</td></tr>
-      </tbody></table></div>
-      <h3>6.3 Unconfirmable Address Roles</h3>
-      <div class="table-wrap"><table><thead><tr><th>Address Category</th><th>On-Chain Observability</th><th>Why On-Chain Data Alone Is Insufficient</th><th>Reporting Boundary</th></tr></thead><tbody>
-        <tr><td><strong>1. Unlabeled EOAs</strong></td><td>Public address and transfer value only</td><td>Query 03 relies on <code>labels.addresses</code>; unlisted counterparties appear as <code>Unlabeled Peer</code> and cannot be reliably separated into individuals, OTC desks, or institutions.</td><td>Preserve raw metrics without speculative attribution.</td></tr>
-        <tr><td><strong>2. HK VATPs without published wallet lists</strong></td><td>SFC public license register only; no official address proof</td><td>The SFC lists 13 licensed VATPs, but most do not publish full hot/cold/sweep wallet registries; transfer graphs alone cannot prove ownership.</td><td>Track only entities backed by official disclosures or verified public labels.</td></tr>
-        <tr><td><strong>3. Undeclared multisigs &amp; custody vaults</strong></td><td>Safe / Proxy / Vault contract bytecode visible</td><td>Without an issuer announcement, audit report, or signed message, on-chain bytecode cannot distinguish issuer reserves, segregated client assets, or market-maker inventory.</td><td>Classify as &ldquo;Contract Custody (Unverified Role)&rdquo; rather than a single operational role.</td></tr>
-        <tr><td><strong>4. Permissioned / private DLT ledgers (e.g., FRS02)</strong></td><td>No public chain explorer visibility</td><td>Permissioned DLT networks do not expose internal nodes or client balances publicly.</td><td>Explicitly separate public-chain tokens (<code>FRS01</code>) from private-DLT rails (<code>FRS02</code>).</td></tr>
-        <tr><td><strong>5. CEX internal matching &amp; bridge relays</strong></td><td>Only bridge/router contract calls or zero on-chain legs</td><td>Off-chain orderbook transfers never settle on-chain; relay contracts do not expose the ultimate beneficial owner (UBO).</td><td>Log contract-level relay activity only; do not infer off-chain UBOs.</td></tr>
-      </tbody></table></div>
-    </section>
-
-      <section id="companion-projects">
-        <h2>7. Companion AI &amp; Computer Vision Projects</h2>
-        <div class="comp-grid">
-          <div class="comp-card" id="dd-agent">
-            <div class="comp-kicker">Multi-Agent · DeepAgents + Gradio</div>
-            <h3>Due Diligence Agent</h3>
-            <p>Dispatches 5 parallel Phase-1 research subagents, fans out to 3 direct competitors, and compiles cited bilingual (ZH/EN) reports with WeasyPrint PDF export, Tavily/Parallel fallback, 240s timeout guardrails, and 7/7 offline unit tests.</p>
-            <div class="btn-row">
-              <a class="btn" href="https://coderplayer66.github.io/due-diligence-agent/">Project Site</a>
-              <a class="btn-ghost" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank">GitHub</a>
-              <a class="btn-ghost" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank">HF Space</a>
+        <div class="flagship-grid">
+          <!-- F1 -->
+          <article class="fcard" id="flagship-f1">
+            <div class="fcard-top">
+              <span class="fcard-id">F1 · QUANTITATIVE RESEARCH</span>
+              <span class="fcard-scope">Personal Research Project</span>
             </div>
+            <h3>Perpetual Funding Rate &amp; Basis Risk Monitor</h3>
+            <p><strong>Question:</strong> Do extreme perpetual funding rates and basis predict crowding drawdowns or sustainable carry net of execution costs?</p>
+            <p><strong>Method:</strong> Built an anti-lookahead <code>shift(1)</code> carry backtest (basis MTM + 24 bps RT friction) and 30d z-score Crowding Risk Index across 6 Binance USD-M contracts.</p>
+            <div class="metric-row">
+              <div class="mitem"><div class="mv">+0.51% / -0.10%</div><div class="ml">OOS Carry Ret / MaxDD (vs BTC -53.0%)</div></div>
+              <div class="mitem"><div class="mv">32.3% vs 13.0%</div><div class="ml">7d &ge;5% BTC drop: Discount vs Overheated</div></div>
+              <div class="mitem"><div class="mv">1,065 days · 5/5</div><div class="ml">2024-01 to 2026-11 · Unit tests</div></div>
+            </div>
+            <div class="stack-row">
+              <span class="pill">Python</span>
+              <span class="pill">Pandas / NumPy</span>
+              <span class="pill">Binance Vision S3</span>
+              <span class="pill">OOS + Sensitivity</span>
+            </div>
+            <div class="fcard-actions">
+              <a class="btn btn-primary" href="projects/funding-basis.html">Read Research Page</a>
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/quant-funding-basis" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+
+          <!-- F2 -->
+          <article class="fcard" id="flagship-f2">
+            <div class="fcard-top">
+              <span class="fcard-id">F2 · ON-CHAIN &amp; RWA DATA</span>
+              <span class="fcard-scope">Personal Project</span>
+            </div>
+            <h3>Hong Kong RWA &amp; On-Chain Supply Tracker</h3>
+            <p><strong>Question:</strong> How can tokenized credit, Treasury wrappers, and HKMA-licensed stablecoins be reconciled transparently across API and RPC layers?</p>
+            <p><strong>Method:</strong> Built an exact-slug DefiLlama ETL, Ethereum JSON-RPC contract probe (HKDAP <code>FRS01</code>), 4 Trino DuneSQL templates, and a 3-layer supply audit framework.</p>
+            <div class="metric-row">
+              <div class="mitem"><div class="mv">$2.84B</div><div class="ml">Live TVL, 6 protocols (2026-12-14)</div></div>
+              <div class="mitem"><div class="mv">68.10M HKDAP</div><div class="ml">RPC totalSupply (Block #26,554,484)</div></div>
+              <div class="mitem"><div class="mv">4/4 Tests</div><div class="ml">ETL &amp; schema validation passing</div></div>
+            </div>
+            <div class="stack-row">
+              <span class="pill">Python ETL</span>
+              <span class="pill">DuneSQL (Trino)</span>
+              <span class="pill">Ethereum JSON-RPC</span>
+              <span class="pill">DefiLlama API</span>
+            </div>
+            <div class="fcard-actions">
+              <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Code &amp; SQL</a>
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/blob/main/rwa-tokenomics/01_hk_rwa_dune_tracker/data/rwa_protocol_summary.csv" target="_blank" rel="noopener">Inspect Data CSV</a>
+            </div>
+          </article>
+
+          <!-- F3 -->
+          <article class="fcard" id="flagship-f3">
+            <div class="fcard-top">
+              <span class="fcard-id">F3 · COMPLIANCE &amp; FORENSICS</span>
+              <span class="fcard-scope">Personal Project</span>
+            </div>
+            <h3>OFAC SDN Screening &amp; Hong Kong Compliance Audit</h3>
+            <p><strong>Question:</strong> Where do standard sanctions CSV feeds drop sanctioned crypto addresses, and what address attribution boundaries hold under HK regulation?</p>
+            <p><strong>Method:</strong> Audited official Treasury <code>sdn.csv</code> 1,000-character truncation against full <code>sdn.xml</code>, built a zero-dependency Keccak-256 / Base58Check validator, and mapped HK SFC VATPs.</p>
+            <div class="metric-row">
+              <div class="mitem"><div class="mv">67 / 67</div><div class="ml">ETH/BTC/TRX/USDT checks (2026-12-02)</div></div>
+              <div class="mitem"><div class="mv">19,630 XML</div><div class="ml">OFAC SDN records vs 1,000-char CSV</div></div>
+              <div class="mitem"><div class="mv">13 VATP + 2 FRS</div><div class="ml">SFC &amp; HKMA registers verified</div></div>
+            </div>
+            <div class="stack-row">
+              <span class="pill">Python</span>
+              <span class="pill">Keccak-256 / EIP-55</span>
+              <span class="pill">Base58Check</span>
+              <span class="pill">OFAC XML / SFC</span>
+            </div>
+            <div class="fcard-actions">
+              <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85" target="_blank" rel="noopener">View Code &amp; Evidence</a>
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/blob/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/tools/address_check.py" target="_blank" rel="noopener">Validator Source</a>
+            </div>
+          </article>
+
+          <!-- F4 -->
+          <article class="fcard" id="flagship-f4">
+            <div class="fcard-top">
+              <span class="fcard-id">F4 · COMPUTER VISION AOI</span>
+              <span class="fcard-scope">Personal Project</span>
+            </div>
+            <h3>Industrial Vision QC — Real Metal Casting AOI</h3>
+            <p><strong>Question:</strong> Can classical, explainable OpenCV metrology detect real factory blowholes and rim burrs on metal castings at line speed without neural weights?</p>
+            <p><strong>Method:</strong> Built dual-center parallax-corrected localization and polar rotational-median residual filtering evaluated out-of-sample on 800 unseen factory impeller photos.</p>
+            <div class="metric-row">
+              <div class="mitem"><div class="mv">86.9% / 90.2%</div><div class="ml">Unseen Acc / F1 (n = 800 castings)</div></div>
+              <div class="mitem"><div class="mv">12.4 ms / img</div><div class="ml">~80 FPS CPU · Zero neural nets</div></div>
+              <div class="mitem"><div class="mv">7 / 7 Tests</div><div class="ml">Real casting fixtures + Streamlit UI</div></div>
+            </div>
+            <div class="stack-row">
+              <span class="pill">Python</span>
+              <span class="pill">OpenCV</span>
+              <span class="pill">NumPy / Pandas</span>
+              <span class="pill">Streamlit</span>
+            </div>
+            <div class="fcard-actions">
+              <a class="btn btn-primary" href="https://coderplayer66.github.io/industrial-vision-qc/" target="_blank" rel="noopener">Live Project Showcase</a>
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="index">
+        <div class="sec-head">
+          <h2>Additional Projects Index</h2>
+          <span class="sec-sub">Filter by domain, technology, or live demonstration availability</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="fbtn active" type="button" onclick="filterIndex('all', this)">All (3)</button>
+          <button class="fbtn" type="button" onclick="filterIndex('quant', this)">Quantitative Research</button>
+          <button class="fbtn" type="button" onclick="filterIndex('compliance', this)">Regulatory Data</button>
+          <button class="fbtn" type="button" onclick="filterIndex('ai', this)">AI Automation</button>
+          <button class="fbtn" type="button" onclick="filterIndex('demo', this)">Has Live Demo</button>
+        </div>
+
+        <div class="index-list">
+          <article class="index-row" data-tags="quant python">
+            <div>
+              <h3>TokenSim — ARB vs. ONDO Unlock Event Study &amp; Supply Model</h3>
+              <p><strong>Problem:</strong> Measure whether scheduled token unlocks predict negative excess returns and model vesting overhang trajectories.</p>
+              <p><strong>Method:</strong> Measured 43 real ARB unlock windows vs. ETH (-0.64% avg 7d excess return, r = -0.0797) alongside a parametric 500-path Monte Carlo simulator (5/5 unit tests).</p>
+              <div class="index-meta">
+                <span class="pill">Quantitative Research</span>
+                <span class="pill">Python / NumPy / Streamlit</span>
+                <span class="pill">Personal Project</span>
+              </div>
+            </div>
+            <div class="index-links">
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/rwa-tokenomics/03_tokensim_arbitrum" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+
+          <article class="index-row" data-tags="compliance python">
+            <div>
+              <h3>Hong Kong Virtual Asset Regulatory Register &amp; Cap. 615 Timeline</h3>
+              <p><strong>Problem:</strong> Track SFC VATP licensing status, HKMA Cap. 656 stablecoin approvals, and Cap. 615 amendments in a machine-readable audit dataset.</p>
+              <p><strong>Method:</strong> Compiled 13 SFC-licensed VATPs, 2 HKMA stablecoin licensees, and 14 regulatory milestones with primary source URLs and schema dictionaries (as of 2026-12-02).</p>
+              <div class="index-meta">
+                <span class="pill">Regulatory Data</span>
+                <span class="pill">CSV / Primary Registers</span>
+                <span class="pill">Personal Project</span>
+              </div>
+            </div>
+            <div class="index-links">
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View Data &amp; Code</a>
+            </div>
+          </article>
+
+          <article class="index-row" data-tags="ai python demo">
+            <div>
+              <h3>Due Diligence Agent — Multi-Agent Company Research App</h3>
+              <p><strong>Problem:</strong> Automate structured multi-source company due diligence with explicit citations, peer benchmarking, and timeout fault isolation.</p>
+              <p><strong>Method:</strong> Built a 5-parallel Phase-1 + 3-peer Phase-2 DeepAgents workflow with Tavily/Parallel search fallback, 240s guardrails, 7/7 offline unit tests, and live Gradio Space.</p>
+              <div class="index-meta">
+                <span class="pill">AI Automation</span>
+                <span class="pill">Python / DeepAgents / Gradio</span>
+                <span class="pill">Live Demo</span>
+              </div>
+            </div>
+            <div class="index-links">
+              <a class="btn btn-primary" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank" rel="noopener">Live Space</a>
+              <a class="btn btn-secondary" href="https://coderplayer66.github.io/due-diligence-agent/" target="_blank" rel="noopener">Project Page</a>
+              <a class="btn btn-secondary" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="methodology">
+        <div class="sec-head">
+          <h2>How I Work</h2>
+          <span class="sec-sub">Evidence standards applied across every study in this portfolio</span>
+        </div>
+        <div class="method-grid">
+          <div class="method-card">
+            <h3>1. Definitions First</h3>
+            <p>Every metric states its primary source, as-of timestamp, exact formula, and how it differs from external dashboards.</p>
           </div>
+          <div class="method-card">
+            <h3>2. Out-of-Sample Discipline</h3>
+            <p>Parameters are calibrated on fixed development splits and evaluated strictly out of sample with anti-lookahead unit tests.</p>
+          </div>
+          <div class="method-card">
+            <h3>3. Explicit Costs &amp; Limits</h3>
+            <p>Execution fees, slippage, turnover drag, survivorship bias, and failure modes are reported alongside headline results — including underperformance.</p>
+          </div>
+          <div class="method-card">
+            <h3>4. Reproducible Artifacts</h3>
+            <p>Each repository ships deterministic scripts, pinned schemas, automated unit tests, and single-command local reproduction.</p>
+          </div>
+        </div>
+      </section>
 
-          <div class="comp-card" id="vision-qc">
-            <div class="comp-kicker">Real Metal Castings · OpenCV + Streamlit</div>
-            <h3>Industrial Vision QC</h3>
-            <p>Rule-based polar rotational-median AOI on real factory submersible pump impeller castings (512×512): dual-center parallax-corrected localization, blowhole/lip-pit/rim-burr detection, <strong>86.9% Acc / 90.2% F1</strong> across 800 unseen castings (~12.4 ms/img CPU), and 7/7 real-fixture unit tests.</p>
-            <div class="btn-row">
-              <a class="btn" href="https://coderplayer66.github.io/industrial-vision-qc/">Project Site</a>
-              <a class="btn-ghost" href="https://github.com/Coderplayer66/industrial-vision-qc" target="_blank">GitHub</a>
-            </div>
+      <section class="section-block" id="contact">
+        <div class="sec-head">
+          <h2>Contact</h2>
+          <span class="sec-sub">Open to Web3 &amp; FinTech Data Analyst, Quantitative Research, and Technical roles in Hong Kong</span>
+        </div>
+        <div class="contact-box">
+          <div>
+            <strong>Zhikang Xu</strong><br />
+            <span style="font-size:0.86rem;color:var(--muted)">Direct email: <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a></span>
+          </div>
+          <div class="hero-links" style="margin:0">
+            <a class="btn btn-primary" href="mailto:zhikangxu66@gmail.com">Email</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-secondary" href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer><a href="https://github.com/Coderplayer66/hk-web3-portfolio" target="_blank">GitHub Source</a> · <a href="https://coderplayer66.github.io/due-diligence-agent/">Due Diligence Agent</a> · <a href="https://coderplayer66.github.io/industrial-vision-qc/">Industrial Vision QC</a></footer>
+    <footer>
+      Zhikang Xu · Built with static semantic HTML/CSS · <a href="https://github.com/Coderplayer66/hk-web3-portfolio" target="_blank" rel="noopener">Portfolio Source</a>
+    </footer>
   </div>
+
+  <script>
+  function filterIndex(tag, btn) {
+    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.index-row').forEach(row => {
+      const tags = (row.dataset.tags || '').split(' ');
+      row.style.display = (tag === 'all' || tags.includes(tag)) ? '' : 'none';
+    });
+  }
+  </script>
 </body>
 </html>
