@@ -31,6 +31,8 @@ SITE_VISION = "https://coderplayer66.github.io/industrial-vision-qc/"
 REPO_DD = "https://github.com/Coderplayer66/due-diligence-agent"
 SITE_DD = "https://coderplayer66.github.io/due-diligence-agent/"
 HF_DD = "https://huggingface.co/spaces/KentXU8/Due_diligence_agent"
+REPO_PERP = "https://github.com/Coderplayer66/perp-alpha"
+SITE_PERP = "https://coderplayer66.github.io/perp-alpha/"
 LINKEDIN_URL = "https://www.linkedin.com/in/zhikang-xu"
 EMAIL = "zhikangxu66@gmail.com"
 SITE_URL = "https://coderplayer66.github.io/hk-web3-portfolio/"
@@ -958,7 +960,7 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter projects">
-          <button class="fbtn active" type="button" onclick="filterIndex('all', this)">All (3)</button>
+          <button class="fbtn active" type="button" onclick="filterIndex('all', this)">All (4)</button>
           <button class="fbtn" type="button" onclick="filterIndex('quant', this)">Quantitative Research</button>
           <button class="fbtn" type="button" onclick="filterIndex('compliance', this)">Regulatory Data</button>
           <button class="fbtn" type="button" onclick="filterIndex('ai', this)">AI Automation</button>
@@ -966,6 +968,24 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
         </div>
 
         <div class="index-list">
+          <article class="index-row" data-tags="quant python demo">
+            <div>
+              <h3>PerpAlpha — Multi-Venue Crypto Perpetuals Research &amp; Live Paper Telemetry</h3>
+              <p><strong>Problem:</strong> Combine cross-venue funding-rate carry with low-turnover directional CTA across Binance, Bybit V5, and OKX V5 without lookahead bias or fee-drag collapse.</p>
+              <p><strong>Method:</strong> Built analytical Ledoit-Wolf (2004) shrinkage, G&acirc;rleanu-Pedersen (2013) rebalancing, Man AHL (2015) bell response, behavioral zero-lookahead proofs (1.46e-16), SQLite WAL idempotent execution, 16/16 unit tests, and a 24&times;7 read-only GitHub Pages telemetry dashboard (+12.28% CAGR / 3.46 Sharpe / 2.92% MDD under 2&times; friction vs. BTC -49.3%).</p>
+              <div class="index-meta">
+                <span class="pill">Quantitative Research</span>
+                <span class="pill">Python / NumPy / SQLite / Docker</span>
+                <span class="pill">Live Telemetry Demo</span>
+              </div>
+            </div>
+            <div class="index-links">
+              <a class="btn btn-primary" href="projects/perp-alpha.html">Read Page</a>
+              <a class="btn btn-secondary" href="{SITE_PERP}" target="_blank" rel="noopener">Live Dashboard</a>
+              <a class="btn btn-secondary" href="{REPO_PERP}" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+
           <article class="index-row" data-tags="quant python">
             <div>
               <h3>TokenSim — ARB vs. ONDO Unlock Event Study &amp; Supply Model</h3>
@@ -1090,6 +1110,7 @@ def main() -> None:
         build_f2_page,
         build_f3_page,
         build_f4_page,
+        build_perp_alpha_page,
         build_reg_register_page,
         build_tokensim_page,
     )
@@ -1120,6 +1141,7 @@ def main() -> None:
         PROJECTS_DIR / "tokensim-unlock.html": build_tokensim_page(),
         PROJECTS_DIR / "hk-regulatory-register.html": build_reg_register_page(),
         PROJECTS_DIR / "due-diligence-agent.html": build_dd_agent_page(),
+        PROJECTS_DIR / "perp-alpha.html": build_perp_alpha_page(),
     }
 
     (ASSETS_DIR / "style.css").write_text(SHARED_CSS, encoding="utf-8")

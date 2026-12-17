@@ -38,6 +38,8 @@ SITE_VISION = "https://coderplayer66.github.io/industrial-vision-qc/"
 REPO_DD = "https://github.com/Coderplayer66/due-diligence-agent"
 SITE_DD = "https://coderplayer66.github.io/due-diligence-agent/"
 HF_DD = "https://huggingface.co/spaces/KentXU8/Due_diligence_agent"
+REPO_PERP = "https://github.com/Coderplayer66/perp-alpha"
+SITE_PERP = "https://coderplayer66.github.io/perp-alpha/"
 LINKEDIN_URL = "https://www.linkedin.com/in/zhikang-xu"
 EMAIL = "zhikangxu66@gmail.com"
 SITE_URL = "https://coderplayer66.github.io/hk-web3-portfolio/"
@@ -1501,4 +1503,158 @@ python3 app.py                              # launches local Gradio UI (requires
         kpi_cards_html=kpis_html,
         sections_html=sections,
         code_url=REPO_DD,
+    )
+
+
+# ============================================================================
+# Secondary Index 4: PerpAlpha — Multi-Venue Crypto Perpetuals Research & Live Telemetry
+# ============================================================================
+def build_perp_alpha_page() -> str:
+    evidence_url = f"{REPO_PERP}/blob/main/docs/evidence/backtest_365d_3venues.json"
+    hero_btns = (
+        f'<a class="btn btn-primary" href="{SITE_PERP}" target="_blank" rel="noopener">Open Live Telemetry Dashboard</a>'
+        f'<a class="btn btn-secondary" href="{REPO_PERP}" target="_blank" rel="noopener">View Source Repository</a>'
+        f'<a class="btn btn-secondary" href="{evidence_url}" target="_blank" rel="noopener">Inspect 365d Evidence JSON</a>'
+    )
+    kpis_html = """
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">+12.28% / 3.46</div>
+          <div class="kpi-lbl">2&times; Stress CAGR / Sharpe</div>
+          <div class="kpi-meta">MaxDD 2.92% vs. BTC -49.30% (365d)</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">12.35&times; / yr</div>
+          <div class="kpi-lbl">CTA v4.1 Annual Turnover</div>
+          <div class="kpi-meta">1.08% 2&times; cost drag · OOS Sharpe 1.96</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">1.46e-16</div>
+          <div class="kpi-lbl">Zero-Lookahead Perturbation</div>
+          <div class="kpi-meta">16/16 unit tests · Behavioral proof</div>
+        </a>
+        <a class="kpi-card" href="#architecture">
+          <div class="kpi-val">Zero Open Ports</div>
+          <div class="kpi-lbl">24&times;7 Live Paper Telemetry</div>
+          <div class="kpi-meta">Binance / Bybit / OKX &rarr; GitHub Pages</div>
+        </a>"""
+
+    svg_html = render_svg_flow(
+        "PerpAlpha Multi-Venue Quantitative Research and Live Paper Telemetry Architecture",
+        [
+            ("1. MARKET FEED", "3-Venue Paginated", "Binance / Bybit / OKX", "1h K-lines + Funding"),
+            ("2. QUANT CORE", "60% Carry + 40% CTA", "True Ledoit-Wolf (2004)", "GP-2013 & Man AHL"),
+            ("3. EXECUTION FSM", "Fail-Closed Guards", "Legging Recovery & Maker", "SQLite WAL Idempotent"),
+            ("4. VERIFICATION", "2x Stress & Proof", "Perturbation 1.46e-16", "16/16 Unit Tests"),
+            ("5. TELEMETRY", "GitHub Pages Push", "Zero-Port Deploy Key", "Read-Only Live Site"),
+        ],
+    )
+
+    sections = f"""
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Quantitative research &amp; systems question:</strong> Can a lightweight, strictly decoupled crypto perpetuals architecture combine cross-venue funding-rate carry (<code>Binance</code>, <code>Bybit V5</code>, <code>OKX V5</code>) with low-turnover directional CTA to survive severe bear regimes and 2&times; execution friction without lookahead leakage or monolithic UI/dependency bloat?</p>
+        <p><strong>Why it matters:</strong> Naive single-venue intraday crypto CTA bots routinely collapse under turnover drag (100&times;–200&times;/yr), while pure long-only carry dries up during bear markets. Production research systems require behavioral causality proofs, analytical covariance shrinkage, crash-safe order state machines, and zero-attack-surface observability.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <ul>
+          <li><strong>All-weather 60/40 dual-engine stress test (<code>2025-12-15</code> to <code>2026-12-15</code>, 15 perpetual contracts):</strong> Across a 365-day bear regime where BTC fell <strong>-49.30%</strong> (57.68% MaxDD) and the 15-coin equal-weight basket fell <strong>-51.86%</strong>, the combined 60% 3-Venue Carry + 40% Low-Turnover CTA portfolio delivered <strong>+12.28% CAGR</strong>, <strong>3.461 Sharpe</strong>, and <strong>2.92% MaxDD</strong> under 2&times; red-team slippage stress (Carry/CTA return correlation <strong>-0.006</strong>).</li>
+          <li><strong>Structural turnover engineering (12&times; reduction):</strong> Upgrading from 12h rebalancing with noisy precision-matrix inversion (<code>190.5&times;/yr</code> turnover, 16.79% 2&times; fee drag) to 24h rebalancing with inverse-volatility risk parity, analytical Ledoit-Wolf portfolio vol targeting, and G&acirc;rleanu-Pedersen (2013) smoothing cut annual turnover to <strong>12.35&times;/yr</strong> (<strong>1.08%</strong> 2&times; cost drag), lifting 2&times; full-year CTA to <strong>+8.47% / 1.01 Sharpe</strong> and final 73-day OOS to <strong>+13.52% CAGR / 1.958 Sharpe / 2.07% MaxDD</strong>.</li>
+          <li><strong>Zero-port live paper showcase:</strong> Runs 24&times;7 in strictly <code>PAPER</code> mode (&lt;90 MiB RAM in Docker), pushing sanitized 3-venue funding-rate matrices and soak cycles every 10 minutes to an orphan <code>gh-pages</code> branch via a repo-scoped Deploy Key — publicly verifiable at <a href="{SITE_PERP}" target="_blank" rel="noopener">coderplayer66.github.io/perp-alpha</a> with zero real-money capital at risk.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Definitions</h2>
+        <ul>
+          <li><strong>Primary 3-venue real historical archive:</strong> 15 liquid USD-M perpetual contracts (<code>BTC</code>, <code>ETH</code>, <code>SOL</code>, <code>BNB</code>, <code>XRP</code>, <code>DOGE</code>, <code>LINK</code>, <code>AVAX</code>, <code>SUI</code>, <code>ADA</code>, <code>LTC</code>, <code>AAVE</code>, <code>APT</code>, <code>NEAR</code>, <code>UNI</code>), <code>8,761</code> hourly bars (365.04 days, <code>2025-12-15</code> to <code>2026-12-15</code>), <code>1,095</code> Binance + <code>1,095</code> Bybit + <code>~293</code> OKX real funding settlements.</li>
+          <li><strong>365-day crypto calendar standardization:</strong> Every return metric, volatility target, and Bailey &amp; L&oacute;pez de Prado Deflated Sharpe Ratio (<code>DSR</code>) is calibrated strictly to <code>365</code> trading days/year (<code>8,760</code> hourly bars/year), fixing equity 252-day annualization mismatches.</li>
+          <li><strong>Execution friction model (<code>MakerFillModel</code>):</strong> Incorporates square-root participation market impact, Post-Only Maker fill probability vs. Taker fallback, adverse selection penalty, and a <code>stress_multiplier = 2.0</code> red-team gate.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology</h2>
+        <ul>
+          <li><strong>Analytical Ledoit-Wolf (2004) Shrinkage (<code>cov_shrinkage.py</code>):</strong> Pure-NumPy closed-form optimal shrinkage intensity <code>&delta;*</code> computed from sample fourth moments toward the diagonal variance target (zero <code>sklearn</code> dependency, replacing hardcoded 0.35 shrinkage heuristics).</li>
+          <li><strong>Low-Turnover CTA v4.1 (<code>crypto_cta_v4.py</code>):</strong> Multi-horizon medium/slow trend (1d/3d, 3d/9d, 7d/21d) passed through <strong>Man AHL (2015)</strong> non-monotonic bell response <code>z &middot; exp(-z&sup2;/4) / 0.89</code> to throttle blow-off reversals, combined with 7d volatility-adjusted cross-sectional momentum, inverse-volatility risk parity direction, Ledoit-Wolf portfolio vol targeting (22% ann. vol), and <strong>G&acirc;rleanu &amp; Pedersen (2013)</strong> dynamic cost-aware rebalancing with a 10% no-trade band.</li>
+          <li><strong>3-Venue Carry &amp; Dual-Leg Execution Safety (<code>carry_executor.py</code>):</strong> Ranks cross-venue Perp-Perp funding spreads and UTA Spot-Perp carry net of friction and basis; quotes Post-Only Maker on the shallower venue first, hedges via IOC on the deeper venue, and immediately flattens unhedged delta via <code>reduceOnly</code> on failure.</li>
+          <li><strong>Rejected alternatives:</strong> Rejected 12h rebalancing with unconstrained <code>&Sigma;<sup>-1</sup></code> precision-matrix inversion (caused 190.5&times;/yr turnover whipsaw); rejected exposing live HTTP ports on the VPS or embedding real-money credentials in environment files.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        {svg_html}
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results (365-Day Real 3-Venue Stress Benchmark)</h2>
+        <div class="takeaway"><strong>What this tells you:</strong> Cutting CTA turnover from 190.5&times;/yr to 12.35&times;/yr reduced 2&times; execution cost drag from 16.79% to 1.08%, while combining 3-venue Carry with short-capable CTA produced near-zero cross-engine correlation (-0.006) during a -49.3% BTC drawdown.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Portfolio / Benchmark (2025-12-15 to 2026-12-15)</th><th class="num">CAGR</th><th class="num">Ann. Vol</th><th class="num">Sharpe</th><th class="num">Max DD</th><th>Audit Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>BTC Buy &amp; Hold</strong></td><td class="num neg">-49.30%</td><td class="num">46.49%</td><td class="num neg">-1.225</td><td class="num neg">57.68%</td><td>Bear-market benchmark</td></tr>
+              <tr><td><strong>15-Coin Equal Weight</strong></td><td class="num neg">-51.86%</td><td class="num">60.05%</td><td class="num neg">-0.917</td><td class="num neg">58.62%</td><td>Broad altcoin drawdown</td></tr>
+              <tr><td><strong>CTA v4.1 (2&times; Stress · Full 365d)</strong></td><td class="num pos">+8.47%</td><td class="num">8.39%</td><td class="num pos">1.010</td><td class="num">7.81%</td><td>12.35&times;/yr turnover · 1.08% 2&times; cost drag</td></tr>
+              <tr><td><strong>CTA v4.1 (2&times; Stress · Final 73d OOS)</strong></td><td class="num pos">+13.52%</td><td class="num">6.59%</td><td class="num pos">1.958</td><td class="num">2.07%</td><td>Calmar 6.53 · Sortino 3.92</td></tr>
+              <tr><td><strong>3-Venue Carry Model</strong></td><td class="num pos">+14.75%</td><td class="num">0.10%*</td><td class="num">&mdash;</td><td class="num">~0%*</td><td>Binance+Bybit+OKX settlements (see Limits)</td></tr>
+              <tr><td><strong>Dual-Engine 60/40 Combined (2&times; Stress)</strong></td><td class="num pos"><strong>+12.28%</strong></td><td class="num"><strong>3.36%</strong></td><td class="num pos"><strong>3.461</strong></td><td class="num pos"><strong>2.92%</strong></td><td><strong>5/5 Go-Live Gates · Corr -0.006</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation, Anti-Lookahead Proof &amp; Test Coverage</h2>
+        <ul>
+          <li><strong>Behavioral zero-lookahead perturbation proof (<code>verify_zero_lookahead_perturbation</code>):</strong> Randomly shocks all prices strictly after index <code>t = 5,694</code> and asserts every portfolio weight on <code>[0, t]</code> remains numerically identical — verified at <strong><code>max_abs_diff = 1.46e-16</code></strong> (&le; <code>1e-12</code> tolerance).</li>
+          <li><strong>16/16 automated unit &amp; security tests (<code>tests/</code>):</strong> Covers adaptive Ledoit-Wolf shrinkage, 365-day DSR math, SQLite WAL idempotent order transitions &amp; terminal-state locks, Carry legging-recovery <code>reduceOnly</code> flatten, <code>MakerChaser</code> repricing/fallback, naked CTA stop-order auto-repair, Bybit/OKX private WS auth/parsers, Telegram whitelist, API withdrawal-scope blocking, strict read-only dashboard <code>403</code> enforcement, and zero <code>sklearn</code>/upstream coupling.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Idealized Carry basis volatility (*):</strong> The bar-level Carry replay applies a 25% haircut to active funding and 4% idle USDT yield, but does not model intra-hour mark-to-market cross-venue basis widening; realized live Carry exhibits ~1.5%–2.5% short-term basis volatility, placing realistic combined Sharpe closer to ~1.5–2.2 rather than the idealized 3.46 bar-level figure.</li>
+          <li><strong>Paper telemetry scope only:</strong> This public project runs strictly in read-only paper telemetry mode with zero real-money capital deployed; live execution requires exchange-side margin monitoring against ADL/liquidation cascades during extreme volatility.</li>
+          <li><strong>Geo-restricted data endpoints:</strong> Binance FAPI (<code>451</code>) and Bybit (<code>403</code>) block restricted regions; historical downloads fall back automatically to geo-safe <code>data-api.binance.vision</code> / S3 archives when run locally.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Requires Python 3.11+ with <code>numpy</code>, <code>pandas</code>, <code>httpx</code>, <code>cryptography</code>, and <code>PyYAML</code>. Zero API keys required:</p>
+<pre><code>git clone https://github.com/Coderplayer66/perp-alpha.git
+cd perp-alpha
+python3 -m unittest discover -s tests -v              # 16/16 unit, causality &amp; read-only security tests
+python3 scripts/run_phase1_validation.py              # offline multi-regime stress smoke audit
+PYTHONPATH=src python3 -m perp_alpha.dashboard.server --read-only --port 8780</code></pre>
+        <p>Expected output: <code>Ran 16 tests ... OK</code>, perturbation audit <code>passed: true</code>, and local read-only dashboard on <code>http://127.0.0.1:8780</code> pre-loaded with <code>docs/evidence/backtest_365d_3venues.json</code>.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Live Telemetry Dashboard &amp; Source Code</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="{SITE_PERP}" target="_blank" rel="noopener">Open Live GitHub Pages Dashboard</a>
+          <a class="btn btn-secondary" href="{REPO_PERP}" target="_blank" rel="noopener">View GitHub Repository</a>
+          <a class="btn btn-secondary" href="{evidence_url}" target="_blank" rel="noopener">365d Real Backtest JSON</a>
+        </div>
+      </section>
+"""
+    return render_page_shell(
+        slug="perp-alpha.html",
+        title_tag="PerpAlpha — Multi-Venue Crypto Perpetuals Research & Live Paper Telemetry",
+        meta_desc="3-venue (Binance, Bybit V5, OKX V5) crypto perpetuals research and 24x7 read-only paper telemetry engine combining cross-venue Carry and low-turnover 24h CTA with analytical Ledoit-Wolf shrinkage, zero-lookahead proofs, and 16/16 unit tests.",
+        eyebrow="Project Index · Quantitative Research & Execution Systems · Personal Project",
+        h1="PerpAlpha — Multi-Venue Crypto Perpetuals Research &amp; Live Paper Telemetry",
+        lead="Decoupled 3-venue (Binance / Bybit V5 / OKX V5) perpetuals research and 24&times;7 read-only paper telemetry system combining 60% cross-venue Carry with 40% low-turnover 24h CTA, analytical Ledoit-Wolf shrinkage, behavioral zero-lookahead proofs, and crash-safe SQLite WAL execution.",
+        hero_buttons_html=hero_btns,
+        kpi_cards_html=kpis_html,
+        sections_html=sections,
+        code_url=REPO_PERP,
     )
