@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantGuard — Token-Authenticated Fail-Closed AI Trading Safety Gateway | Zhikang Xu</title>
+  <meta name="description" content="Token-authenticated, fail-closed pre-trade risk firewall, tiered MCP server, and Paper/Testnet execution gateway for AI trading agents (v0.3.1: 56/56 unit tests, 23/23 red-team scenarios, 580 JS parity vectors, 5k fuzz cases)." />
+  <meta property="og:title" content="QuantGuard — Token-Authenticated Fail-Closed AI Trading Safety Gateway — Zhikang Xu" />
+  <meta property="og:description" content="Token-authenticated, fail-closed pre-trade risk firewall, tiered MCP server, and Paper/Testnet execution gateway for AI trading agents (v0.3.1: 56/56 unit tests, 23/23 red-team scenarios, 580 JS parity vectors, 5k fuzz cases)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/quant-guard.html" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Zhikang Xu</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Portfolio</a><a class="nav-link" href="funding-basis.html">F1 Funding &amp; Basis</a><a class="nav-link" href="hk-rwa-onchain.html">F2 HK RWA</a><a class="nav-link" href="ofac-compliance.html">F3 OFAC Screening</a><a class="nav-link" href="industrial-vision-qc.html">F4 Vision QC</a><a class="nav-link" href="../index.html#index">Index</a><a class="nav-link" href="https://github.com/Coderplayer66/QuantGuard" target="_blank" rel="noopener">View Code</a>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Project Index · AI Trading Safety &amp; Execution Controls · Personal Project</div>
+      <h1>QuantGuard — Token-Authenticated AI Trading Safety Gateway (<code>v0.3.1</code>)</h1>
+      <p class="lead">Fail-closed pre-trade risk firewall, tiered JSON-RPC 2.0 MCP server, and authenticated Paper/Testnet execution gateway with serialized 8-lock enforcement, RFC 6238 TOTP human approval, and HMAC-SHA256 + Ed25519 audit anchors.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://coderplayer66.github.io/QuantGuard/" target="_blank" rel="noopener">Open Interactive Console</a><a class="btn btn-secondary" href="https://github.com/Coderplayer66/QuantGuard" target="_blank" rel="noopener">View Source Code (v0.3.1)</a><a class="btn btn-secondary" href="https://github.com/Coderplayer66/QuantGuard/blob/main/docs/evidence/redteam_audit_report.json" target="_blank" rel="noopener">23-Scenario Audit JSON</a>
+      </div>
+      <div class="kpi-strip">
+        
+      <div class="kpi-card"><div class="kpi-label">Hermetic Unit Tests</div><div class="kpi-value">56 / 56 PASS</div><div class="kpi-note">Concurrency, TOTP, idempotency, anchors</div></div>
+      <div class="kpi-card"><div class="kpi-label">Self-Authored Red-Team</div><div class="kpi-value">23 / 23 PASS</div><div class="kpi-note">All 23 assert action + expected_code</div></div>
+      <div class="kpi-card"><div class="kpi-label">Parity &amp; Fuzzing</div><div class="kpi-value">580 JS · 5k Fuzz</div><div class="kpi-note">Python↔JS vectors + 7 safety invariants</div></div>
+      <div class="kpi-card"><div class="kpi-label">In-Process Latency</div><div class="kpi-value">0.029 / 0.088 ms</div><div class="kpi-note">Pure eval vs. SQLite WAL persisted p50</div></div>
+    
+      </div>
+    </header>
+    <main>
+
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p>Giving an LLM trading agent direct exchange API access creates non-recoverable failure modes: hallucinated 50&times; cross-margin orders, omitted stop-losses, NaN/Inf payload poisoning, salami order splitting below approval thresholds, runaway order loops, and spoofed market quotes. QuantGuard separates untrusted AI agents from execution with a fail-closed, token-authenticated pre-trade safety gateway for <strong>paper trading and exchange testnets only</strong>.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <p>QuantGuard <code>v0.3.1</code> is a zero-bloat Python safety gateway (<code>cryptography</code>, <code>httpx</code>, <code>PyYAML</code> + stdlib) enforcing <code>PRE</code> input sanitization and 8 deterministic pre-trade risk locks across Binance, Bybit V5, and OKX V5. All mutating REST calls require SHA-256 hashed Bearer tokens with role/scope separation; <code>POST /api/v1/orders</code> fetches authoritative server-side market data, enforces concurrency-serialized exposure/velocity/HITL limits, routes approved orders to a SQLite Paper ledger or allowlisted Testnet executor, and logs every decision to a keyed HMAC-SHA256 audit chain with optional Ed25519 checkpoint anchors.</p>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Scope, Security Model &amp; Verification Data</h2>
+        <ul>
+          <li><strong>Execution Scope:</strong> Paper ledger by default; experimental Testnet executor enforces a hardcoded URL allowlist (<code>testnet.binancefuture.com</code>, <code>api-testnet.bybit.com</code>, OKX with mandatory <code>x-simulated-trading: 1</code>) and refuses mainnet URLs (<code>MAINNET_URL_REFUSED</code>) in both order placement and permission audits.</li>
+          <li><strong>Verification Artifacts (as of v0.3.1, Dec 2026):</strong> 56 hermetic Python unit tests (including 24-thread concurrency tests), 80 golden boundary vectors + 500 fuzz parity vectors verified in Node.js (<code>firewall_engine.js</code>), 5,000-case property fuzzing, and 23 self-authored adversarial red-team scenarios (<code>redteam_audit_report.json</code>).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology &amp; Hardened Controls</h2>
+        <ul>
+          <li><strong>Identity &amp; Auth (v0.2.0 + v0.3.1):</strong> Constant-time SHA-256 Bearer token verification; <code>agent</code> tokens are rejected at startup if granted <code>decide</code> or <code>kill_clear</code>; caller-supplied <code>actor</code>/<code>approver</code> fields are ignored. STDIO MCP pins <code>--actor agent:&lt;name&gt;</code>.</li>
+          <li><strong>PRE + 8-Lock Firewall:</strong> Serialized under a re-entrant lock to prevent concurrent cap bypasses. Checks NaN/Inf/future-skew (<code>PRE</code>), global kill switch &amp; per-actor quarantine with mandatory <code>reduceOnly</code> escape hatch (<code>L0</code>), gross/rolling notional &amp; daily-loss caps (<code>L1</code>), quote freshness/spread/dirty-tick (<code>L2</code>), isolated-only &le;3&times; leverage (<code>L3</code>), directional SL + fee-aware liquidation auto-stepdown (<code>L4</code>), funding bleed (<code>L5</code>), fat-finger &amp; actor/global velocity breaker (<code>L6</code>), and RFC 6238 TOTP human approval with persistent replay guard &amp; 5-fail/5-min rate limit (<code>L7</code>).</li>
+          <li><strong>Audit Chain &amp; Idempotency:</strong> Externalized HMAC-SHA256 key (rejecting placeholders and &lt;32B keys) + Ed25519 signed JSONL anchors (<code>ANCHOR_VERIFIER_REQUIRED</code> fail-closed); atomic <code>(actor, client_order_id)</code> + <code>intent_hash</code> pre-reservation returning <code>409 IDEMPOTENCY_CONFLICT</code> on payload mismatch.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        <p>Untrusted AI agents submit intent-only payloads; QuantGuard owns authentication, server-side quotes, risk evaluation, TOTP approval revalidation, and Paper/Testnet execution.</p>
+<pre><code>AI Agent (Bearer agent:*)
+  ──▶ POST /api/v1/orders (Intent Only; no trusted quote/account/actor)
+        ├── Server MarketDataProvider (2s TTL, trust_env=False, fail-closed)
+        ├── Server AccountProvider (SQLite PaperLedger)
+        ├── Serialized PRE + 8-Lock Firewall ──▶ ALLOW ──▶ ExecutionRouter (Paper / Testnet)
+        │                                    └── HOLD  ──▶ Human TOTP ──▶ Fresh Revalidation
+        └── SQLite WAL + HMAC-SHA256 Audit Chain + Optional Ed25519 Anchors</code></pre>
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Benchmark &amp; Red-Team Results</h2>
+        <p><strong>What this tells you:</strong> In-process rule evaluation stays sub-millisecond even with SQLite WAL persistence (N=1,000 samples on arm64, Python 3.12.12, <code>synchronous=NORMAL</code>; excludes HTTP, auth, market-data fetch, and exchange network latency).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Benchmark / Gate</th><th>Samples / Cases</th><th>Result</th><th>Scope &amp; Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Pure Rule Eval (<code>record_attempt=False</code>)</td><td>1,000</td><td>p50 0.0291 ms · p99 0.0422 ms</td><td>In-process PRE + 8 locks, no DB I/O</td></tr>
+              <tr><td>Persisted Eval (<code>record_attempt=True</code>)</td><td>1,000</td><td>p50 0.0884 ms · p99 0.1925 ms</td><td>Includes SQLite WAL write + SHA-256 + HMAC</td></tr>
+              <tr><td>Self-Authored Red-Team Suite</td><td>23 scenarios</td><td>23 / 23 PASS</td><td>RT-01..RT-22 + 11a/11b; asserts action + code</td></tr>
+              <tr><td>Python &harr; Browser JS Parity</td><td>580 vectors</td><td>580 / 580 PASS</td><td>80 golden boundary + 500 fuzz vectors in Node</td></tr>
+              <tr><td>Property Fuzzing (fixed seed)</td><td>5,000 orders</td><td>7 / 7 invariants</td><td>Includes 10% NaN/Inf/garbage-type injections</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation &amp; Independent Audit Hardening (v0.3.1)</h2>
+        <ul>
+          <li><strong>56/56 hermetic unit tests:</strong> Covers 24-thread concurrent cap enforcement, &gt;$4,000 HITL approval rolling single-count, actor-scoped <code>409</code> idempotency conflicts, fail-closed anchor verification without verifier, TOTP 5-failure <code>429</code> lockout, forced simulation on <code>/api/v1/evaluate</code>, mainnet URL refusal, and PerpAlpha end-to-end wire compatibility.</li>
+          <li><strong>PerpAlpha Sidecar Integration:</strong> Companion Fail-Closed HTTP client (<code>quant_guard_client.py</code>) routes PerpAlpha strategy intents to <code>POST /api/v1/orders</code> with token redaction and zero direct-exchange fallback by default.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Paper stops are recorded-only:</strong> <code>PaperExecutor</code> records stops in <code>paper_stop_orders</code> and provides <code>evaluate_stops()</code>, but no background polling loop auto-exits paper positions in this release.</li>
+          <li><strong>Experimental Testnet execution:</strong> Single configured venue per instance; does not issue exchange-side leverage/margin configuration calls; reports fills on order acceptance rather than polling confirmed exchange fills; exposure checks read from local <code>PaperLedger</code>.</li>
+          <li><strong>Ed25519 anchors require explicit key wiring:</strong> Docker Compose mounts a separate anchor volume, but signing remains disabled (<code>anchors_enabled: false</code>) until Ed25519 keys are mounted and passed via CLI flags.</li>
+          <li><strong>Single-host SQLite:</strong> Designed as a local/sidecar gateway; not suitable for multi-instance horizontal scaling.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Requires Python 3.11+ (<code>cryptography</code>, <code>httpx</code>, <code>PyYAML</code>) and Node.js for JS parity. Zero API keys required:</p>
+<pre><code>git clone https://github.com/Coderplayer66/QuantGuard.git
+cd QuantGuard
+python3 -m unittest discover -s tests -v        # 56/56 hermetic unit &amp; concurrency tests
+node tests/js/run_vectors.mjs                   # 580/580 Python↔JS rule parity vectors
+python3 scripts/run_redteam_benchmark.py        # 23/23 self-authored red-team scenarios</code></pre>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Interactive Console &amp; Source Code</h2>
+        <div class="hero-links" style="margin-bottom:0">
+          <a class="btn btn-primary" href="https://coderplayer66.github.io/QuantGuard/" target="_blank" rel="noopener">Open Interactive Security Console</a>
+          <a class="btn btn-secondary" href="https://github.com/Coderplayer66/QuantGuard" target="_blank" rel="noopener">View GitHub Repository (v0.3.1)</a>
+          <a class="btn btn-secondary" href="https://github.com/Coderplayer66/QuantGuard/blob/main/docs/evidence/redteam_audit_report.json" target="_blank" rel="noopener">23-Scenario Audit JSON</a>
+        </div>
+      </section>
+
+    </main>
+    <footer>
+      Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
