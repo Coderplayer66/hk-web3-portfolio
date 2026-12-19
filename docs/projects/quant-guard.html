@@ -30,7 +30,7 @@
       </div>
       <div class="kpi-strip">
         
-      <div class="kpi-card"><div class="kpi-label">Hermetic Unit Tests</div><div class="kpi-value">56 / 56 PASS</div><div class="kpi-note">Concurrency, TOTP, idempotency, anchors</div></div>
+      <div class="kpi-card"><div class="kpi-label">Hermetic Unit Tests</div><div class="kpi-value">56 / 56 PASS</div><div class="kpi-note">Concurrency, TOTP, idempotency, anchors (see &sect;8 limits)</div></div>
       <div class="kpi-card"><div class="kpi-label">Self-Authored Red-Team</div><div class="kpi-value">23 / 23 PASS</div><div class="kpi-note">All 23 assert action + expected_code</div></div>
       <div class="kpi-card"><div class="kpi-label">Parity &amp; Fuzzing</div><div class="kpi-value">580 JS · 5k Fuzz</div><div class="kpi-note">Python↔JS vectors + 7 safety invariants</div></div>
       <div class="kpi-card"><div class="kpi-label">In-Process Latency</div><div class="kpi-value">0.029 / 0.088 ms</div><div class="kpi-note">Pure eval vs. SQLite WAL persisted p50</div></div>
@@ -52,7 +52,7 @@
       <section class="proj-shell" id="data">
         <h2>3. Scope, Security Model &amp; Verification Data</h2>
         <ul>
-          <li><strong>Execution Scope:</strong> Paper ledger by default; experimental Testnet executor enforces a hardcoded URL allowlist (<code>testnet.binancefuture.com</code>, <code>api-testnet.bybit.com</code>, OKX with mandatory <code>x-simulated-trading: 1</code>) and refuses mainnet URLs (<code>MAINNET_URL_REFUSED</code>) in both order placement and permission audits.</li>
+          <li><strong>Execution Scope:</strong> Paper ledger by default; experimental Testnet executor enforces a hardcoded URL allowlist (<code>testnet.binancefuture.com</code>, <code>api-testnet.bybit.com</code>, OKX with mandatory <code>x-simulated-trading: 1</code>) in both order placement and permission audits (<code>MAINNET_URL_REFUSED</code>; OKX permission-check simulated header remains a known gap).</li>
           <li><strong>Verification Artifacts (as of v0.3.1, Dec 2026):</strong> 56 hermetic Python unit tests (including 24-thread concurrency tests), 80 golden boundary vectors + 500 fuzz parity vectors verified in Node.js (<code>firewall_engine.js</code>), 5,000-case property fuzzing, and 23 self-authored adversarial red-team scenarios (<code>redteam_audit_report.json</code>).</li>
         </ul>
       </section>
