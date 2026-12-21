@@ -9,6 +9,9 @@
   <meta property="og:description" content="Empirical audit of OFAC sdn.csv 1,000-character truncation (56.92% false-negative address drop vs sdn.xml), zero-dependency Keccak-256/Base58Check canonical screening, and entity-name fuzzy threshold sensitivity." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/ofac-compliance.html" />
+  <meta property="og:image" content="https://coderplayer66.github.io/hk-web3-portfolio/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -52,7 +55,38 @@
         </a>
       </div>
     </header>
-    <main>
+    <div class="proj-layout">
+      <aside class="toc-desktop" aria-label="Section navigation">
+        <div class="toc-title">On this page</div>
+        <nav class="toc-list">
+          <a class="toc-link" href="#problem">1. Problem</a>
+          <a class="toc-link" href="#summary">2. Executive Summary</a>
+          <a class="toc-link" href="#data">3. Data &amp; Definitions</a>
+          <a class="toc-link" href="#methodology">4. Methodology</a>
+          <a class="toc-link" href="#architecture">5. Architecture</a>
+          <a class="toc-link" href="#results">6. Results</a>
+          <a class="toc-link" href="#validation">7. Validation &amp; Tests</a>
+          <a class="toc-link" href="#limitations">8. Limitations</a>
+          <a class="toc-link" href="#reproduce">9. Reproduction</a>
+          <a class="toc-link" href="#links">10. Code &amp; Links</a>
+        </nav>
+      </aside>
+      <main>
+        <details class="toc-mobile">
+          <summary>Jump to Section (10)</summary>
+          <nav class="toc-list">
+          <a class="toc-link" href="#problem">1. Problem</a>
+          <a class="toc-link" href="#summary">2. Executive Summary</a>
+          <a class="toc-link" href="#data">3. Data &amp; Definitions</a>
+          <a class="toc-link" href="#methodology">4. Methodology</a>
+          <a class="toc-link" href="#architecture">5. Architecture</a>
+          <a class="toc-link" href="#results">6. Results</a>
+          <a class="toc-link" href="#validation">7. Validation &amp; Tests</a>
+          <a class="toc-link" href="#limitations">8. Limitations</a>
+          <a class="toc-link" href="#reproduce">9. Reproduction</a>
+          <a class="toc-link" href="#links">10. Code &amp; Links</a>
+          </nav>
+        </details>
 
       <section class="proj-shell" id="problem">
         <h2>1. Problem</h2>
@@ -213,18 +247,66 @@ python3 hk-regulatory-research/03_*/tools/test_sdn_screener.py  # runs 4/4 trunc
 
       <section class="proj-shell" id="links">
         <h2>10. Source Code &amp; Deliverables</h2>
-        <div class="hero-links" style="margin-bottom:0">
+        <div class="hero-links hero-links-tight">
           <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/tools" target="_blank" rel="noopener">View Screener &amp; Validator Code</a>
           <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/hk-regulatory-research/03_%E5%85%AC%E5%BC%80%E6%9D%A5%E6%BA%90%E9%92%B1%E5%8C%85%E6%A0%87%E7%AD%BE%E4%B8%8E%E8%AF%81%E6%8D%AE%E5%8C%85/outputs" target="_blank" rel="noopener">Download Audit CSVs &amp; JSON</a>
           <a class="btn btn-secondary" href="hk-regulatory-register.html">Explore HK VATP Register</a>
         </div>
-        <p style="margin-top:0.7rem;font-size:0.83rem;color:var(--faint)">Delivered as zero-key CLI audit scripts and committed CSV/JSON evidence packs rather than a public web lookup endpoint to avoid hosting compliance-sensitive query logs.</p>
+        <p class="section-note">Delivered as zero-key CLI audit scripts and committed CSV/JSON evidence packs rather than a public web lookup endpoint to avoid hosting compliance-sensitive query logs.</p>
       </section>
 
-    </main>
+      </main>
+    </div>
     <footer>
       Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
     </footer>
   </div>
+  <dialog id="img-lightbox" class="lightbox" aria-label="Enlarged chart preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close enlarged chart">Close (Esc)</button>
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-cap" class="lightbox-cap"></p>
+    </div>
+  </dialog>
+  <script>
+  (function () {
+    const dlg = document.getElementById('img-lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-cap');
+    const lbClose = document.getElementById('lb-close');
+    if (dlg && lbImg) {
+      document.querySelectorAll('figure img').forEach(img => {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        const open = () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          const fig = img.closest('figure');
+          const cap = fig ? fig.querySelector('figcaption') : null;
+          lbCap.textContent = cap ? cap.textContent : img.alt;
+          dlg.showModal();
+        };
+        img.addEventListener('click', open);
+        img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+      lbClose.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    }
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const tocLinks = Array.from(document.querySelectorAll('.toc-desktop .toc-link'));
+    if (sections.length && tocLinks.length && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+          }
+        });
+      }, { rootMargin: '-18% 0px -68% 0px' });
+      sections.forEach(s => obs.observe(s));
+      tocLinks[0].classList.add('active');
+    }
+  })();
+  </script>
 </body>
 </html>

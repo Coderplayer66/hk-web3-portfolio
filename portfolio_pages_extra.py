@@ -108,6 +108,71 @@ def render_svg_flow(aria_label: str, stages: list[tuple[str, str, str, str]]) ->
 </svg>"""
 
 
+def render_toc_items() -> str:
+    toc = [
+        ("problem", "1. Problem"),
+        ("summary", "2. Executive Summary"),
+        ("data", "3. Data & Definitions"),
+        ("methodology", "4. Methodology"),
+        ("architecture", "5. Architecture"),
+        ("results", "6. Results"),
+        ("validation", "7. Validation & Tests"),
+        ("limitations", "8. Limitations"),
+        ("reproduce", "9. Reproduction"),
+        ("links", "10. Code & Links"),
+    ]
+    return "\n".join(f'          <a class="toc-link" href="#{sid}">{html.escape(lbl)}</a>' for sid, lbl in toc)
+
+
+PROJECT_ENHANCE_JS = """  <dialog id="img-lightbox" class="lightbox" aria-label="Enlarged chart preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close enlarged chart">Close (Esc)</button>
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-cap" class="lightbox-cap"></p>
+    </div>
+  </dialog>
+  <script>
+  (function () {
+    const dlg = document.getElementById('img-lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-cap');
+    const lbClose = document.getElementById('lb-close');
+    if (dlg && lbImg) {
+      document.querySelectorAll('figure img').forEach(img => {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        const open = () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          const fig = img.closest('figure');
+          const cap = fig ? fig.querySelector('figcaption') : null;
+          lbCap.textContent = cap ? cap.textContent : img.alt;
+          dlg.showModal();
+        };
+        img.addEventListener('click', open);
+        img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+      lbClose.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    }
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const tocLinks = Array.from(document.querySelectorAll('.toc-desktop .toc-link'));
+    if (sections.length && tocLinks.length && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+          }
+        });
+      }, { rootMargin: '-18% 0px -68% 0px' });
+      sections.forEach(s => obs.observe(s));
+      tocLinks[0].classList.add('active');
+    }
+  })();
+  </script>"""
+
+
 def render_page_shell(
     slug: str,
     title_tag: str,
@@ -120,6 +185,7 @@ def render_page_shell(
     sections_html: str,
     code_url: str,
 ) -> str:
+    toc_links = render_toc_items()
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -131,6 +197,9 @@ def render_page_shell(
   <meta property="og:description" content="{html.escape(meta_desc)}" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{SITE_URL}projects/{slug}" />
+  <meta property="og:image" content="{SITE_URL}assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -147,13 +216,28 @@ def render_page_shell(
         {kpi_cards_html}
       </div>
     </header>
-    <main>
+    <div class="proj-layout">
+      <aside class="toc-desktop" aria-label="Section navigation">
+        <div class="toc-title">On this page</div>
+        <nav class="toc-list">
+{toc_links}
+        </nav>
+      </aside>
+      <main>
+        <details class="toc-mobile">
+          <summary>Jump to Section (10)</summary>
+          <nav class="toc-list">
+{toc_links}
+          </nav>
+        </details>
 {sections_html}
-    </main>
+      </main>
+    </div>
     <footer>
       Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a> · <a href="{LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:{EMAIL}">{EMAIL}</a>
     </footer>
   </div>
+{PROJECT_ENHANCE_JS}
 </body>
 </html>
 """
@@ -436,12 +520,12 @@ python3 tests/test_rwa_tracker.py                      # runs 6/6 reconciliation
 
       <section class="proj-shell" id="links">
         <h2>10. Source Code &amp; Deliverables</h2>
-        <div class="hero-links" style="margin-bottom:0">
+        <div class="hero-links hero-links-tight">
           <a class="btn btn-primary" href="{code_url}" target="_blank" rel="noopener">View Python &amp; SQL Repository</a>
           <a class="btn btn-secondary" href="{data_url}" target="_blank" rel="noopener">Download TVL &amp; RPC CSVs</a>
           <a class="btn btn-secondary" href="../index.html">Return to Portfolio</a>
         </div>
-        <p style="margin-top:0.7rem;font-size:0.83rem;color:var(--faint)">Includes a local Streamlit explorer (<code>streamlit run app.py</code>); hosted as static HTML + committed CSV/JSON outputs so data snapshots remain permanently auditable without server cold-starts.</p>
+        <p class="section-note">Includes a local Streamlit explorer (<code>streamlit run app.py</code>); hosted as static HTML + committed CSV/JSON outputs so data snapshots remain permanently auditable without server cold-starts.</p>
       </section>
 """
     return render_page_shell(
@@ -676,12 +760,12 @@ python3 hk-regulatory-research/03_*/tools/test_sdn_screener.py  # runs 4/4 trunc
 
       <section class="proj-shell" id="links">
         <h2>10. Source Code &amp; Deliverables</h2>
-        <div class="hero-links" style="margin-bottom:0">
+        <div class="hero-links hero-links-tight">
           <a class="btn btn-primary" href="{tools_url}" target="_blank" rel="noopener">View Screener &amp; Validator Code</a>
           <a class="btn btn-secondary" href="{code_url}/outputs" target="_blank" rel="noopener">Download Audit CSVs &amp; JSON</a>
           <a class="btn btn-secondary" href="hk-regulatory-register.html">Explore HK VATP Register</a>
         </div>
-        <p style="margin-top:0.7rem;font-size:0.83rem;color:var(--faint)">Delivered as zero-key CLI audit scripts and committed CSV/JSON evidence packs rather than a public web lookup endpoint to avoid hosting compliance-sensitive query logs.</p>
+        <p class="section-note">Delivered as zero-key CLI audit scripts and committed CSV/JSON evidence packs rather than a public web lookup endpoint to avoid hosting compliance-sensitive query logs.</p>
       </section>
 """
     return render_page_shell(
@@ -871,7 +955,7 @@ streamlit run app.py                     # optional: launches interactive thresh
 
       <section class="proj-shell" id="links">
         <h2>10. Source Code &amp; Live Showcase</h2>
-        <div class="hero-links" style="margin-bottom:0">
+        <div class="hero-links hero-links-tight">
           <a class="btn btn-primary" href="{SITE_VISION}" target="_blank" rel="noopener">Open Interactive Visual Showcase</a>
           <a class="btn btn-secondary" href="{REPO_VISION}" target="_blank" rel="noopener">View GitHub Repository</a>
           <a class="btn btn-secondary" href="../index.html">Return to Portfolio</a>
@@ -1077,7 +1161,7 @@ streamlit run app.py                                  # optional: interactive co
 
       <section class="proj-shell" id="links">
         <h2>10. Source Code &amp; Deliverables</h2>
-        <div class="hero-links" style="margin-bottom:0">
+        <div class="hero-links hero-links-tight">
           <a class="btn btn-primary" href="{code_url}" target="_blank" rel="noopener">View TokenSim Source</a>
           <a class="btn btn-secondary" href="{data_url}" target="_blank" rel="noopener">Download Event-Study &amp; Scenario CSVs</a>
           <a class="btn btn-secondary" href="../index.html#index">Return to Project Index</a>
@@ -1328,7 +1412,7 @@ def build_reg_register_page() -> str:
 
       <section class="proj-shell" id="links">
         <h2>10. Source Data &amp; Related Audit</h2>
-        <div class="hero-links" style="margin-bottom:0">
+        <div class="hero-links hero-links-tight">
           <a class="btn btn-primary" href="{code_url}" target="_blank" rel="noopener">Browse All 25 Regulatory CSVs on GitHub</a>
           <a class="btn btn-secondary" href="ofac-compliance.html">Read F3 OFAC &amp; Wallet Verification Page</a>
           <a class="btn btn-secondary" href="../index.html#index">Return to Project Index</a>
@@ -1483,7 +1567,7 @@ python3 app.py                              # launches local Gradio UI (requires
 
       <section class="proj-shell" id="links">
         <h2>10. Live Demo &amp; Source Code</h2>
-        <div class="hero-links" style="margin-bottom:0">
+        <div class="hero-links hero-links-tight">
           <a class="btn btn-primary" href="{HF_DD}" target="_blank" rel="noopener">Try Live Hugging Face Space</a>
           <a class="btn btn-secondary" href="{REPO_DD}" target="_blank" rel="noopener">View GitHub Repository</a>
           <a class="btn btn-secondary" href="{SITE_DD}" target="_blank" rel="noopener">Architecture Walkthrough Site</a>

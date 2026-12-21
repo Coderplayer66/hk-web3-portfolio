@@ -9,6 +9,9 @@
   <meta property="og:description" content="1,065 trading days, 19,170 8h funding settlements, strict shift(1) anti-lookahead backtest, 5-config sensitivity analysis, and crowding risk monitor." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://coderplayer66.github.io/hk-web3-portfolio/projects/funding-basis.html" />
+  <meta property="og:image" content="https://coderplayer66.github.io/hk-web3-portfolio/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -61,7 +64,38 @@
       </div>
     </header>
 
-    <main>
+    <div class="proj-layout">
+      <aside class="toc-desktop" aria-label="Section navigation">
+        <div class="toc-title">On this page</div>
+        <nav class="toc-list">
+          <a class="toc-link" href="#problem">1. Problem</a>
+          <a class="toc-link" href="#summary">2. Executive Summary</a>
+          <a class="toc-link" href="#data">3. Data &amp; Definitions</a>
+          <a class="toc-link" href="#methodology">4. Methodology</a>
+          <a class="toc-link" href="#architecture">5. Architecture</a>
+          <a class="toc-link" href="#results">6. Results</a>
+          <a class="toc-link" href="#validation">7. Validation &amp; Tests</a>
+          <a class="toc-link" href="#limitations">8. Limitations</a>
+          <a class="toc-link" href="#reproduce">9. Reproduction</a>
+          <a class="toc-link" href="#links">10. Code &amp; Links</a>
+        </nav>
+      </aside>
+      <main>
+        <details class="toc-mobile">
+          <summary>Jump to Section (10)</summary>
+          <nav class="toc-list">
+          <a class="toc-link" href="#problem">1. Problem</a>
+          <a class="toc-link" href="#summary">2. Executive Summary</a>
+          <a class="toc-link" href="#data">3. Data &amp; Definitions</a>
+          <a class="toc-link" href="#methodology">4. Methodology</a>
+          <a class="toc-link" href="#architecture">5. Architecture</a>
+          <a class="toc-link" href="#results">6. Results</a>
+          <a class="toc-link" href="#validation">7. Validation &amp; Tests</a>
+          <a class="toc-link" href="#limitations">8. Limitations</a>
+          <a class="toc-link" href="#reproduce">9. Reproduction</a>
+          <a class="toc-link" href="#links">10. Code &amp; Links</a>
+          </nav>
+        </details>
       <section class="proj-shell" id="problem">
         <h2>1. Problem</h2>
         <p><strong>Research question:</strong> Do elevated perpetual funding rates and positive spot-futures basis on major crypto contracts signal imminent spot drawdowns or harvestable delta-neutral carry — and after realistic execution fees, slippage, and mark-to-market basis moves, does a regime-filtered carry strategy outperform passive benchmarks out of sample?</p>
@@ -246,18 +280,66 @@ python3 -m unittest discover -s tests -v                        # verifies 5/5 a
 
       <section class="proj-shell" id="links">
         <h2>10. Source Code &amp; Deliverables</h2>
-        <div class="hero-links" style="margin-bottom:0">
+        <div class="hero-links hero-links-tight">
           <a class="btn btn-primary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/quant-funding-basis" target="_blank" rel="noopener">View Code on GitHub</a>
           <a class="btn btn-secondary" href="https://github.com/Coderplayer66/hk-web3-portfolio/tree/main/quant-funding-basis/outputs" target="_blank" rel="noopener">Download Output CSVs &amp; JSON</a>
           <a class="btn btn-secondary" href="../index.html">Return to Portfolio</a>
         </div>
-        <p style="margin-top:0.7rem;font-size:0.83rem;color:var(--faint)">Published as a reproducible static research page with downloadable CSV outputs rather than a hosted interactive server to keep hosting zero-cost and deterministic.</p>
+        <p class="section-note">Published as a reproducible static research page with downloadable CSV outputs rather than a hosted interactive server to keep hosting zero-cost and deterministic.</p>
       </section>
-    </main>
+      </main>
+    </div>
 
     <footer>
       Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="https://github.com/Coderplayer66" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhikang-xu" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:zhikangxu66@gmail.com">zhikangxu66@gmail.com</a>
     </footer>
   </div>
+  <dialog id="img-lightbox" class="lightbox" aria-label="Enlarged chart preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lb-close" aria-label="Close enlarged chart">Close (Esc)</button>
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-cap" class="lightbox-cap"></p>
+    </div>
+  </dialog>
+  <script>
+  (function () {
+    const dlg = document.getElementById('img-lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-cap');
+    const lbClose = document.getElementById('lb-close');
+    if (dlg && lbImg) {
+      document.querySelectorAll('figure img').forEach(img => {
+        img.setAttribute('tabindex', '0');
+        img.setAttribute('role', 'button');
+        const open = () => {
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          const fig = img.closest('figure');
+          const cap = fig ? fig.querySelector('figcaption') : null;
+          lbCap.textContent = cap ? cap.textContent : img.alt;
+          dlg.showModal();
+        };
+        img.addEventListener('click', open);
+        img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+      lbClose.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    }
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const tocLinks = Array.from(document.querySelectorAll('.toc-desktop .toc-link'));
+    if (sections.length && tocLinks.length && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+          }
+        });
+      }, { rootMargin: '-18% 0px -68% 0px' });
+      sections.forEach(s => obs.observe(s));
+      tocLinks[0].classList.add('active');
+    }
+  })();
+  </script>
 </body>
 </html>

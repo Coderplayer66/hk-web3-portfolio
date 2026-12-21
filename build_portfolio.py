@@ -14,7 +14,14 @@ from __future__ import annotations
 import csv
 import html
 import json
+import os
 from pathlib import Path
+
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl_cache")
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
@@ -67,6 +74,12 @@ body {
 }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+section[id], article[id] { scroll-margin-top: 76px; }
 
 /* Navigation */
 .topbar {
@@ -78,11 +91,10 @@ a:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--border);
 }
 .topbar-inner {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0.7rem 1.25rem;
+  padding: 0.65rem 1.25rem;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -92,20 +104,36 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   font-size: 0.96rem;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .brand:hover { text-decoration: none; }
-.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
 .nav-link {
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 600;
-  padding: 0.35rem 0.7rem;
+  padding: 0.34rem 0.68rem;
   border-radius: 6px;
+  white-space: nowrap;
+  transition: background-color 0.14s, color 0.14s;
 }
 .nav-link:hover { background: var(--subtle); color: var(--ink); text-decoration: none; }
 .nav-link.active { background: var(--accent-soft); color: var(--accent-dark); }
+@media (max-width: 720px) {
+  .topbar-inner { padding: 0.55rem 0.9rem; gap: 0.5rem; }
+  .nav-links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link { font-size: 0.82rem; padding: 0.3rem 0.55rem; }
+}
 
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
 
 /* Hero */
 .hero { padding: 2.8rem 0 2.2rem; border-bottom: 1px solid var(--border); }
@@ -170,19 +198,24 @@ h1 {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 0.85rem 0.95rem;
+  padding: 0.9rem 1rem;
   color: var(--ink);
-  transition: border-color 0.15s;
+  transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
 }
-.kpi-card:hover { border-color: var(--accent); text-decoration: none; }
+.kpi-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
 .kpi-val {
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
 }
-.kpi-lbl { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-top: 0.2rem; }
-.kpi-meta { font-size: 0.72rem; color: var(--faint); margin-top: 0.18rem; font-variant-numeric: tabular-nums; }
+.kpi-lbl { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-top: 0.22rem; }
+.kpi-meta { font-size: 0.78rem; color: var(--faint); margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
 
 /* Sections */
 main { padding: 2rem 0 3rem; }
@@ -210,10 +243,34 @@ main { padding: 2rem 0 3rem; }
 .fcard {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: 10px;
-  padding: 1.3rem 1.35rem;
+  padding: 1.25rem 1.35rem;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.16s, box-shadow 0.16s, transform 0.16s;
+}
+.fcard:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+  transform: translateY(-2px);
+}
+.fcard-thumb {
+  display: block;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem;
+  margin-bottom: 0.85rem;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.fcard-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 .fcard-top {
   display: flex;
@@ -224,37 +281,37 @@ main { padding: 2rem 0 3rem; }
 }
 .fcard-id {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.73rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--accent-dark);
   background: var(--accent-soft);
-  padding: 0.15rem 0.5rem;
+  padding: 0.15rem 0.52rem;
   border-radius: 4px;
 }
-.fcard-scope { font-size: 0.74rem; color: var(--faint); font-weight: 600; }
-.fcard h3 { margin: 0.1rem 0 0.5rem; font-size: 1.12rem; line-height: 1.3; }
-.fcard p { margin: 0 0 0.55rem; font-size: 0.88rem; color: var(--muted); }
+.fcard-scope { font-size: 0.78rem; color: var(--faint); font-weight: 600; }
+.fcard h3 { margin: 0.1rem 0 0.45rem; font-size: 1.12rem; line-height: 1.3; }
+.fcard p { margin: 0 0 0.5rem; font-size: 0.88rem; color: var(--muted); }
 .fcard p strong { color: var(--ink); }
 .metric-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0.6rem 0 0.85rem;
-  padding: 0.65rem;
+  gap: 0.55rem;
+  margin: 0.55rem 0 0.85rem;
+  padding: 0.7rem;
   background: var(--subtle);
   border-radius: 6px;
 }
 @media (max-width: 520px) { .metric-row { grid-template-columns: 1fr; } }
 .mitem .mv { font-size: 0.92rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.mitem .ml { font-size: 0.71rem; color: var(--faint); line-height: 1.3; }
+.mitem .ml { font-size: 0.78rem; color: var(--faint); line-height: 1.35; margin-top: 0.12rem; }
 .stack-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.95rem; }
 .pill {
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--muted);
   background: var(--subtle);
   border: 1px solid var(--border);
-  padding: 0.14rem 0.52rem;
+  padding: 0.16rem 0.55rem;
   border-radius: 4px;
 }
 .fcard-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
@@ -282,6 +339,11 @@ main { padding: 2rem 0 3rem; }
   grid-template-columns: 1fr auto;
   gap: 0.75rem;
   align-items: center;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.index-row:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
 }
 @media (max-width: 700px) { .index-row { grid-template-columns: 1fr; } }
 .index-row h3 { margin: 0 0 0.25rem; font-size: 0.98rem; }
@@ -306,7 +368,71 @@ main { padding: 2rem 0 3rem; }
 .method-card h3 { margin: 0 0 0.35rem; font-size: 0.94rem; }
 .method-card p { margin: 0; font-size: 0.83rem; color: var(--muted); }
 
-/* Standalone Project Page Elements */
+/* Standalone Project Page Layout & Sticky TOC */
+.proj-layout {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.toc-desktop {
+  position: sticky;
+  top: 76px;
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.95rem 0.85rem;
+}
+.toc-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--faint);
+  padding: 0 0.45rem 0.45rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.45rem;
+}
+.toc-list { display: flex; flex-direction: column; gap: 0.16rem; }
+.toc-link {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0.28rem 0.5rem;
+  border-radius: 5px;
+  border-left: 2px solid transparent;
+  transition: background-color 0.14s, color 0.14s;
+}
+.toc-link:hover { background: var(--subtle); color: var(--ink); text-decoration: none; }
+.toc-link.active {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+.toc-mobile {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.95rem;
+  margin-bottom: 1.15rem;
+}
+.toc-mobile summary {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.toc-mobile .toc-list { margin-top: 0.55rem; }
+@media (max-width: 1020px) {
+  .proj-layout { grid-template-columns: 1fr; gap: 0; }
+  .toc-desktop { display: none; }
+  .toc-mobile { display: block; }
+}
+
 .proj-shell { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.65rem; margin-bottom: 1.35rem; }
 .proj-shell h2 {
   margin: 0 0 0.85rem;
@@ -343,19 +469,61 @@ figure img {
   border: 1px solid var(--border);
   border-radius: 6px;
   display: block;
+  cursor: zoom-in;
+  transition: border-color 0.15s;
 }
-figcaption { font-size: 0.78rem; color: var(--faint); margin-top: 0.35rem; }
+figure img:hover { border-color: var(--accent); }
+figcaption { font-size: 0.8rem; color: var(--faint); margin-top: 0.4rem; }
+figcaption::after { content: " · Click chart to enlarge."; color: var(--accent); font-weight: 500; }
 
-/* Tables */
+/* Lightbox Dialog */
+.lightbox {
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  max-width: min(94vw, 1180px);
+  max-height: 92vh;
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+}
+.lightbox::backdrop { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(2px); }
+.lightbox-inner { padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.lightbox-close {
+  align-self: flex-end;
+  border: 1px solid var(--border-strong);
+  background: var(--subtle);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: var(--border); }
+.lightbox-inner img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 6px; border: 1px solid var(--border); }
+.lightbox-cap { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+/* Tables — Restrained Light Editorial Headers */
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; margin: 0.75rem 0; }
 table { width: 100%; border-collapse: collapse; font-size: 0.83rem; font-variant-numeric: tabular-nums; }
-th, td { padding: 0.5rem 0.68rem; border-bottom: 1px solid var(--border); text-align: left; }
-th { background: var(--ink); color: #ffffff; font-weight: 600; font-size: 0.78rem; white-space: nowrap; }
+th, td { padding: 0.52rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; }
+th {
+  background: var(--subtle);
+  color: var(--ink);
+  border-bottom: 2px solid var(--border-strong);
+  font-weight: 700;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
 tr:last-child td { border-bottom: none; }
 tr:nth-child(even) { background: #f8fafc; }
 td.num, th.num { text-align: right; }
 td.pos { color: var(--pos); font-weight: 600; }
 td.neg { color: var(--neg); font-weight: 600; }
+
+.hero-links-tight { margin-bottom: 0; }
+.section-note { margin-top: 0.7rem; font-size: 0.83rem; color: var(--faint); }
+.contact-email { font-size: 0.86rem; color: var(--muted); }
 
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -534,6 +702,9 @@ def build_f1_page(summary: dict) -> str:
     code_url = f"{REPO_WEB3}/tree/main/quant-funding-basis"
     data_url = f"{REPO_WEB3}/tree/main/quant-funding-basis/outputs"
 
+    from portfolio_pages_extra import PROJECT_ENHANCE_JS, render_toc_items
+    toc_links = render_toc_items()
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -545,6 +716,9 @@ def build_f1_page(summary: dict) -> str:
   <meta property="og:description" content="1,065 trading days, 19,170 8h funding settlements, strict shift(1) anti-lookahead backtest, 5-config sensitivity analysis, and crowding risk monitor." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="{SITE_URL}projects/funding-basis.html" />
+  <meta property="og:image" content="{SITE_URL}assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -597,7 +771,20 @@ def build_f1_page(summary: dict) -> str:
       </div>
     </header>
 
-    <main>
+    <div class="proj-layout">
+      <aside class="toc-desktop" aria-label="Section navigation">
+        <div class="toc-title">On this page</div>
+        <nav class="toc-list">
+{toc_links}
+        </nav>
+      </aside>
+      <main>
+        <details class="toc-mobile">
+          <summary>Jump to Section (10)</summary>
+          <nav class="toc-list">
+{toc_links}
+          </nav>
+        </details>
       <section class="proj-shell" id="problem">
         <h2>1. Problem</h2>
         <p><strong>Research question:</strong> Do elevated perpetual funding rates and positive spot-futures basis on major crypto contracts signal imminent spot drawdowns or harvestable delta-neutral carry — and after realistic execution fees, slippage, and mark-to-market basis moves, does a regime-filtered carry strategy outperform passive benchmarks out of sample?</p>
@@ -740,19 +927,21 @@ python3 -m unittest discover -s tests -v                        # verifies 5/5 a
 
       <section class="proj-shell" id="links">
         <h2>10. Source Code &amp; Deliverables</h2>
-        <div class="hero-links" style="margin-bottom:0">
+        <div class="hero-links hero-links-tight">
           <a class="btn btn-primary" href="{code_url}" target="_blank" rel="noopener">View Code on GitHub</a>
           <a class="btn btn-secondary" href="{data_url}" target="_blank" rel="noopener">Download Output CSVs &amp; JSON</a>
           <a class="btn btn-secondary" href="../index.html">Return to Portfolio</a>
         </div>
-        <p style="margin-top:0.7rem;font-size:0.83rem;color:var(--faint)">Published as a reproducible static research page with downloadable CSV outputs rather than a hosted interactive server to keep hosting zero-cost and deterministic.</p>
+        <p class="section-note">Published as a reproducible static research page with downloadable CSV outputs rather than a hosted interactive server to keep hosting zero-cost and deterministic.</p>
       </section>
-    </main>
+      </main>
+    </div>
 
     <footer>
       Zhikang Xu · <a href="../index.html">Portfolio</a> · <a href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a> · <a href="{LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:{EMAIL}">{EMAIL}</a>
     </footer>
   </div>
+{PROJECT_ENHANCE_JS}
 </body>
 </html>
 """
@@ -780,6 +969,9 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
   <meta property="og:description" content="Data engineering, quantitative research, on-chain analytics, and applied AI with verifiable sources, out-of-sample validation, and reproducible code." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="{SITE_URL}" />
+  <meta property="og:image" content="{SITE_URL}assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -791,7 +983,6 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
         <a class="nav-link" href="#index">Project Index</a>
         <a class="nav-link" href="#methodology">Methodology</a>
         <a class="nav-link" href="#contact">Contact</a>
-        <a class="nav-link" href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </nav>
@@ -800,14 +991,15 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
     <header class="hero">
       <div class="eyebrow">Hong Kong · Web3 &amp; FinTech Data / Technical Portfolio</div>
       <h1>Zhikang Xu</h1>
-      <p class="lead">Data engineering, quantitative research, and applied AI for Web3 and FinTech — built around verifiable primary data, out-of-sample validation, explicit costs, and reproducible pipelines.</p>
+      <p class="lead">Hong Kong RWA, on-chain analytics, sanctions compliance, and quantitative market-structure pipelines — every figure backed by primary sources, out-of-sample tests, and reproducible code.</p>
       <div class="cap-row">
         <span class="cap-tag">On-chain &amp; Market Data</span>
         <span class="cap-tag">Quantitative Research</span>
         <span class="cap-tag">AI Automation</span>
       </div>
       <div class="hero-links">
-        <a class="btn btn-primary" href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary" href="#flagships">View Flagships</a>
+        <a class="btn btn-secondary" href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-secondary" href="{LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-secondary" href="mailto:{EMAIL}">Email</a>
       </div>
@@ -816,22 +1008,22 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
         <a class="kpi-card" href="projects/funding-basis.html#data">
           <div class="kpi-val">{q_meta['total_8h_funding_obs']:,}</div>
           <div class="kpi-lbl">8h Funding Settlements</div>
-          <div class="kpi-meta">Binance Vision · {q_meta['date_start']} to {q_meta['date_end']}</div>
+          <div class="kpi-meta">Binance Vision · 2024-01–2026-11</div>
         </a>
         <a class="kpi-card" href="projects/hk-rwa-onchain.html#results">
           <div class="kpi-val">${rwa_tvl_b:.2f}B</div>
           <div class="kpi-lbl">Tracked RWA Protocol TVL</div>
-          <div class="kpi-meta">DefiLlama + 6 ETH RPC contracts · {rwa_date}</div>
+          <div class="kpi-meta">DefiLlama + 6 RPC · {rwa_date}</div>
         </a>
         <a class="kpi-card" href="projects/ofac-compliance.html#results">
-          <div class="kpi-val">{fn_rate:.1f}% FN Caught</div>
-          <div class="kpi-lbl">OFAC CSV Truncation Audit</div>
-          <div class="kpi-meta">67/67 multi-chain checks · 2026-12-02</div>
+          <div class="kpi-val">{fn_rate:.1f}% Missed by CSV</div>
+          <div class="kpi-lbl">OFAC Truncation Audit</div>
+          <div class="kpi-meta">37/65 addrs lost · 2026-12-02</div>
         </a>
         <a class="kpi-card" href="projects/industrial-vision-qc.html#results">
           <div class="kpi-val">90.2% F1</div>
           <div class="kpi-lbl">Real Casting Vision AOI</div>
-          <div class="kpi-meta">800 unseen castings · ~10–12 ms CPU</div>
+          <div class="kpi-meta">800 unseen castings · ~10–12 ms</div>
         </a>
       </div>
     </header>
@@ -851,12 +1043,15 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
               <span class="fcard-scope">Personal Research Project</span>
             </div>
             <h3>Perpetual Funding Rate &amp; Basis Risk Monitor</h3>
-            <p><strong>Question:</strong> Do extreme perpetual funding rates and basis predict crowding drawdowns or sustainable carry net of execution costs?</p>
-            <p><strong>Method:</strong> Built an anti-lookahead <code>shift(1)</code> carry backtest (basis MTM + 24 bps RT friction) and 30d z-score Crowding Risk Index across 6 Binance USD-M contracts.</p>
+            <a class="fcard-thumb" href="projects/funding-basis.html" aria-label="Preview F1 carry equity and drawdown chart">
+              <img src="assets/quant/fig2_equity_drawdown_oos.png" alt="Delta-neutral carry cumulative equity curve compared against BTC spot drawdown from 2024 to 2026" loading="lazy" />
+            </a>
+            <p><strong>Question:</strong> Do extreme perpetual funding and basis signal crowding drawdowns or sustainable net carry?</p>
+            <p><strong>Method:</strong> Anti-lookahead <code>shift(1)</code> carry backtest (24 bps RT friction) + 30d z-score Crowding Risk Index on 6 Binance contracts.</p>
             <div class="metric-row">
-              <div class="mitem"><div class="mv">{q_oos['ann_return_pct']:+.2f}% / {q_oos['max_drawdown_pct']:.2f}%</div><div class="ml">OOS Carry Ret / MaxDD (vs BTC {btc_oos['max_drawdown_pct']:.1f}%)</div></div>
-              <div class="mitem"><div class="mv">32.3% vs 13.0%</div><div class="ml">7d &ge;5% BTC drop: Discount vs Overheated</div></div>
-              <div class="mitem"><div class="mv">1,065 days · 5/5</div><div class="ml">2024-01 to 2026-11 · Unit tests</div></div>
+              <div class="mitem"><div class="mv">{q_oos['ann_return_pct']:+.2f}% / {q_oos['max_drawdown_pct']:.2f}%</div><div class="ml">OOS Ret / MaxDD (BTC {btc_oos['max_drawdown_pct']:.1f}%)</div></div>
+              <div class="mitem"><div class="mv">32.3% vs 13.0%</div><div class="ml">7d &ge;5% BTC drop: Stress vs Hot</div></div>
+              <div class="mitem"><div class="mv">1,065d · 5/5</div><div class="ml">2024-01–2026-11 · Unit tests</div></div>
             </div>
             <div class="stack-row">
               <span class="pill">Python</span>
@@ -877,8 +1072,11 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
               <span class="fcard-scope">Personal Project</span>
             </div>
             <h3>Hong Kong RWA &amp; On-Chain Supply Tracker</h3>
-            <p><strong>Question:</strong> How can tokenized credit, Treasury wrappers, and HKMA-licensed stablecoins be reconciled transparently across API and RPC layers?</p>
-            <p><strong>Method:</strong> Built an exact-slug DefiLlama ETL, live Ethereum JSON-RPC probe across 6 contracts (incl. HKDAP <code>FRS01</code>), 4 Trino DuneSQL queries, and 3-layer supply rules.</p>
+            <a class="fcard-thumb" href="projects/hk-rwa-onchain.html" aria-label="Preview F2 RWA TVL by vertical chart">
+              <img src="assets/rwa/fig1_rwa_tvl_by_vertical.png" alt="Stacked area chart of tracked RWA TVL across Private Credit, Tokenized Treasuries, and Real Estate" loading="lazy" />
+            </a>
+            <p><strong>Question:</strong> How do tokenized credit, Treasuries, and HKMA stablecoins reconcile across API and RPC layers?</p>
+            <p><strong>Method:</strong> Exact-slug DefiLlama ETL, live Ethereum JSON-RPC probe (6 contracts incl. <code>HKDAP</code>), and 4 Trino DuneSQL templates.</p>
             <div class="metric-row">
               <div class="mitem"><div class="mv">${rwa_tvl_b:.2f}B · 4,407</div><div class="ml">TVL &amp; HHI, 6 protocols ({rwa_date})</div></div>
               <div class="mitem"><div class="mv">{hkdap_m:.2f}M HKDAP</div><div class="ml">Live ETH RPC supply ({rpc_date})</div></div>
@@ -892,7 +1090,7 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
             </div>
             <div class="fcard-actions">
               <a class="btn btn-primary" href="projects/hk-rwa-onchain.html">Read Research Page</a>
-              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Code &amp; SQL</a>
+              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/rwa-tokenomics/01_hk_rwa_dune_tracker" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
 
@@ -903,12 +1101,15 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
               <span class="fcard-scope">Personal Project</span>
             </div>
             <h3>OFAC SDN Screening &amp; Multi-Chain Compliance Audit</h3>
-            <p><strong>Question:</strong> How many sanctioned crypto addresses are silently dropped by OFAC's 1,000-character CSV feed, and how do canonical/fuzzy matchers perform?</p>
-            <p><strong>Method:</strong> Audited <code>sdn.csv</code> truncation vs. <code>sdn.xml</code> (19,630 records), built a zero-dependency Keccak-256 / Base58Check screener, and swept 5 fuzzy name thresholds.</p>
+            <a class="fcard-thumb" href="projects/ofac-compliance.html" aria-label="Preview F3 OFAC truncation and pipeline recall chart">
+              <img src="assets/ofac/fig1_ofac_truncation_and_pipeline_recall.png" alt="OFAC sdn.csv 1000-character address truncation drop rates and multi-chain pipeline recall comparison" loading="lazy" />
+            </a>
+            <p><strong>Question:</strong> How many sanctioned wallets are silently dropped by OFAC's 1,000-char CSV feed?</p>
+            <p><strong>Method:</strong> Audited <code>sdn.csv</code> vs. <code>sdn.xml</code> (19,630 records), built a Keccak-256 / Base58Check screener, and swept 5 name cutoffs.</p>
             <div class="metric-row">
-              <div class="mitem"><div class="mv">{fn_rate:.1f}% CSV FN</div><div class="ml">37/65 unique addrs dropped (2026-12-02)</div></div>
+              <div class="mitem"><div class="mv">37 / 65 Lost</div><div class="ml">56.9% dropped by CSV (2026-12-02)</div></div>
               <div class="mitem"><div class="mv">100% / 0 FP</div><div class="ml">XML + canonical recall (100 queries)</div></div>
-              <div class="mitem"><div class="mv">67/67 · 7 Tests</div><div class="ml">ETH/BTC/TRX/USDT verified</div></div>
+              <div class="mitem"><div class="mv">67/67 · 7 Tests</div><div class="ml">ETH/BTC/TRX/USDT checksums</div></div>
             </div>
             <div class="stack-row">
               <span class="pill">Python</span>
@@ -929,11 +1130,14 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
               <span class="fcard-scope">Personal Project</span>
             </div>
             <h3>Industrial Vision QC — Real Metal Casting AOI</h3>
-            <p><strong>Question:</strong> Can explainable OpenCV polar metrology detect real factory blowholes and rim burrs on metal castings at line speed without neural weights?</p>
-            <p><strong>Method:</strong> Built dual-center parallax-corrected localization and polar rotational-median residual filtering evaluated out-of-sample across 5 configs on 800 unseen castings.</p>
+            <a class="fcard-thumb" href="projects/industrial-vision-qc.html" aria-label="Preview F4 real metal casting polar AOI pipeline">
+              <img src="assets/vision/fig1_real_casting_aoi_pipeline.png" alt="Four-stage polar rotational-median defect detection strip on a real 512x512 metal pump impeller casting" loading="lazy" />
+            </a>
+            <p><strong>Question:</strong> Can explainable OpenCV polar metrology detect factory casting blowholes and burrs without neural weights?</p>
+            <p><strong>Method:</strong> Dual-center parallax localization + polar rotational-median filtering tested across 5 configs on 800 unseen castings.</p>
             <div class="metric-row">
-              <div class="mitem"><div class="mv">86.9% / 90.2%</div><div class="ml">Unseen Acc / F1 (n = 800, 2026-12-14)</div></div>
-              <div class="mitem"><div class="mv">~10–12 ms</div><div class="ml">~80–95 FPS CPU · +13.4 pp rim lift</div></div>
+              <div class="mitem"><div class="mv">86.9% / 90.2%</div><div class="ml">Unseen Acc / F1 (n = 800)</div></div>
+              <div class="mitem"><div class="mv">~10–12 ms</div><div class="ml">CPU latency · +13.4 pp rim lift</div></div>
               <div class="mitem"><div class="mv">5 Configs · 7/7</div><div class="ml">Sensitivity grid &amp; unit tests</div></div>
             </div>
             <div class="stack-row">
@@ -944,7 +1148,6 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
             </div>
             <div class="fcard-actions">
               <a class="btn btn-primary" href="projects/industrial-vision-qc.html">Read Research Page</a>
-              <a class="btn btn-secondary" href="{SITE_VISION}" target="_blank" rel="noopener">Live Showcase</a>
               <a class="btn btn-secondary" href="{REPO_VISION}" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
@@ -954,15 +1157,14 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
       <section class="section-block" id="index">
         <div class="sec-head">
           <h2>Additional Projects Index</h2>
-          <span class="sec-sub">Filter by domain, technology, or live demonstration availability</span>
+          <span class="sec-sub">Filter by domain or live demonstration availability</span>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter projects">
-          <button class="fbtn active" type="button" onclick="filterIndex('all', this)">All (3)</button>
-          <button class="fbtn" type="button" onclick="filterIndex('quant', this)">Quantitative Research</button>
-          <button class="fbtn" type="button" onclick="filterIndex('compliance', this)">Regulatory Data</button>
-          <button class="fbtn" type="button" onclick="filterIndex('ai', this)">AI Automation</button>
-          <button class="fbtn" type="button" onclick="filterIndex('demo', this)">Has Live Demo</button>
+          <button class="fbtn active" type="button" aria-pressed="true" onclick="filterIndex('all', this)">All (3)</button>
+          <button class="fbtn" type="button" aria-pressed="false" onclick="filterIndex('quant', this)">Quantitative (1)</button>
+          <button class="fbtn" type="button" aria-pressed="false" onclick="filterIndex('compliance', this)">Regulatory Data (1)</button>
+          <button class="fbtn" type="button" aria-pressed="false" onclick="filterIndex('ai', this)">AI / Live Demo (1)</button>
         </div>
 
         <div class="index-list">
@@ -995,8 +1197,8 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
               </div>
             </div>
             <div class="index-links">
-              <a class="btn btn-primary" href="projects/hk-regulatory-register.html">Read Register</a>
-              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View CSVs</a>
+              <a class="btn btn-primary" href="projects/hk-regulatory-register.html">Read Page</a>
+              <a class="btn btn-secondary" href="{REPO_WEB3}/tree/main/hk-regulatory-research" target="_blank" rel="noopener">View Code</a>
             </div>
           </article>
 
@@ -1053,9 +1255,9 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
         <div class="contact-box">
           <div>
             <strong>Zhikang Xu</strong><br />
-            <span style="font-size:0.86rem;color:var(--muted)">Direct email: <a href="mailto:{EMAIL}">{EMAIL}</a></span>
+            <span class="contact-email">Direct email: <a href="mailto:{EMAIL}">{EMAIL}</a></span>
           </div>
-          <div class="hero-links" style="margin:0">
+          <div class="hero-links hero-links-tight">
             <a class="btn btn-primary" href="mailto:{EMAIL}">Email</a>
             <a class="btn btn-secondary" href="{LINKEDIN_URL}" target="_blank" rel="noopener">LinkedIn</a>
             <a class="btn btn-secondary" href="{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a>
@@ -1071,17 +1273,95 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
 
   <script>
   function filterIndex(tag, btn) {{
-    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.fbtn').forEach(b => {{
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    }});
     btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
     document.querySelectorAll('.index-row').forEach(row => {{
       const tags = (row.dataset.tags || '').split(' ');
       row.style.display = (tag === 'all' || tags.includes(tag)) ? '' : 'none';
     }});
   }}
+  (function () {{
+    const sections = Array.from(document.querySelectorAll('main section[id]'));
+    const navLinks = Array.from(document.querySelectorAll('.topbar .nav-link[href^="#"]'));
+    if (sections.length && navLinks.length && 'IntersectionObserver' in window) {{
+      const obs = new IntersectionObserver(entries => {{
+        entries.forEach(entry => {{
+          if (entry.isIntersecting) {{
+            const id = entry.target.id;
+            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+          }}
+        }});
+      }}, {{ rootMargin: '-20% 0px -65% 0px' }});
+      sections.forEach(s => obs.observe(s));
+    }}
+  }})();
   </script>
 </body>
 </html>
 """
+
+
+def generate_favicon_and_og(assets_dir: Path, quant_summary: dict, rwa_kpis: dict, ofac_summary: dict) -> None:
+    """Generate crisp SVG favicon and 1200x630 Open Graph preview image."""
+    favicon_svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ZX">
+  <rect width="64" height="64" rx="12" fill="#0f172a"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#0369a1" stroke-width="2.5"/>
+  <text x="32" y="42" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="26" font-weight="800" fill="#ffffff" letter-spacing="-1">ZX</text>
+</svg>
+"""
+    (assets_dir / "favicon.svg").write_text(favicon_svg, encoding="utf-8")
+
+    tvl_b = rwa_kpis["total_tracked_tvl_usd"] / 1e9
+    n_obs = quant_summary["metadata"]["total_8h_funding_obs"]
+    fn_rate = ofac_summary["overall_csv_truncation_fn_rate_pct"]
+
+    fig = plt.figure(figsize=(12, 6.3), dpi=100)
+    fig.patch.set_facecolor("#f8fafc")
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 1200)
+    ax.set_ylim(0, 630)
+    ax.axis("off")
+
+    ax.add_patch(FancyBboxPatch((42, 42), 1116, 546, boxstyle="round,pad=0,rounding_size=18", facecolor="#ffffff", edgecolor="#e2e8f0", linewidth=2))
+    ax.add_patch(FancyBboxPatch((42, 576), 1116, 12, boxstyle="round,pad=0,rounding_size=4", facecolor="#0369a1", edgecolor="none"))
+
+    ax.add_patch(FancyBboxPatch((86, 486), 525, 36, boxstyle="round,pad=0,rounding_size=6", facecolor="#e0f2fe", edgecolor="none"))
+    ax.text(102, 504, "HONG KONG · WEB3 & FINTECH DATA PORTFOLIO", fontsize=12.5, fontweight="bold", color="#0c4a6e", va="center", family="DejaVu Sans")
+
+    ax.text(86, 422, "Zhikang Xu", fontsize=44, fontweight="bold", color="#0f172a", va="center", family="DejaVu Sans")
+    ax.text(
+        86,
+        355,
+        "Hong Kong RWA, on-chain analytics, sanctions compliance, and quantitative\nmarket-structure pipelines — primary data, OOS tests, reproducible code.",
+        fontsize=17,
+        color="#334155",
+        va="center",
+        linespacing=1.45,
+        family="DejaVu Sans",
+    )
+
+    kpis = [
+        (f"{n_obs:,}", "8h Funding Obs", "Binance Vision · 35m"),
+        (f"${tvl_b:.2f}B", "RWA Protocol TVL", "DefiLlama + 6 ETH RPC"),
+        (f"{fn_rate:.1f}%", "Missed by OFAC CSV", "37/65 addrs lost vs XML"),
+        ("90.2% F1", "Real Casting AOI", "800 unseen · ~10-12 ms"),
+    ]
+    for idx, (val, lbl, sub) in enumerate(kpis):
+        x0 = 86 + idx * 262
+        ax.add_patch(FancyBboxPatch((x0, 118), 240, 148, boxstyle="round,pad=0,rounding_size=10", facecolor="#f8fafc", edgecolor="#cbd5e1", linewidth=1.4))
+        ax.text(x0 + 20, 224, val, fontsize=23, fontweight="bold", color="#0f172a", va="center", family="DejaVu Sans")
+        ax.text(x0 + 20, 180, lbl, fontsize=12.5, fontweight="bold", color="#334155", va="center", family="DejaVu Sans")
+        ax.text(x0 + 20, 146, sub, fontsize=10.5, color="#475569", va="center", family="DejaVu Sans")
+
+    ax.text(86, 74, "coderplayer66.github.io/hk-web3-portfolio", fontsize=13.5, fontweight="bold", color="#0369a1", va="center", family="DejaVu Sans")
+    ax.text(1114, 74, "37/37 Unit Tests Passing", fontsize=12.5, color="#475569", ha="right", va="center", family="DejaVu Sans")
+
+    fig.savefig(assets_dir / "og-card.png", dpi=100)
+    plt.close(fig)
 
 
 def main() -> None:
@@ -1122,11 +1402,14 @@ def main() -> None:
         PROJECTS_DIR / "due-diligence-agent.html": build_dd_agent_page(),
     }
 
+    generate_favicon_and_og(ASSETS_DIR, quant_summary, rwa_kpis, ofac_summary)
     (ASSETS_DIR / "style.css").write_text(SHARED_CSS, encoding="utf-8")
     for path, content in pages.items():
         path.write_text(content, encoding="utf-8")
 
     print("Built complete portfolio site:")
+    print(" ", ASSETS_DIR / "favicon.svg")
+    print(" ", ASSETS_DIR / "og-card.png")
     print(" ", ASSETS_DIR / "style.css")
     for path in pages:
         print(" ", path)
