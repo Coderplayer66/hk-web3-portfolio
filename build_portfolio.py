@@ -38,6 +38,10 @@ SITE_VISION = "https://coderplayer66.github.io/industrial-vision-qc/"
 REPO_DD = "https://github.com/Coderplayer66/due-diligence-agent"
 SITE_DD = "https://coderplayer66.github.io/due-diligence-agent/"
 HF_DD = "https://huggingface.co/spaces/KentXU8/Due_diligence_agent"
+REPO_PERP = "https://github.com/Coderplayer66/perp-alpha"
+SITE_PERP = "https://coderplayer66.github.io/perp-alpha/"
+REPO_QG = "https://github.com/Coderplayer66/QuantGuard"
+SITE_QG = "https://coderplayer66.github.io/QuantGuard/"
 LINKEDIN_URL = "https://www.linkedin.com/in/zhikang-xu"
 EMAIL = "zhikangxu66@gmail.com"
 SITE_URL = "https://coderplayer66.github.io/hk-web3-portfolio/"
@@ -1161,13 +1165,50 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter projects">
-          <button class="fbtn active" type="button" aria-pressed="true" onclick="filterIndex('all', this)">All (3)</button>
-          <button class="fbtn" type="button" aria-pressed="false" onclick="filterIndex('quant', this)">Quantitative (1)</button>
+          <button class="fbtn active" type="button" aria-pressed="true" onclick="filterIndex('all', this)">All (5)</button>
+          <button class="fbtn" type="button" aria-pressed="false" onclick="filterIndex('quant', this)">Quantitative (3)</button>
           <button class="fbtn" type="button" aria-pressed="false" onclick="filterIndex('compliance', this)">Regulatory Data (1)</button>
-          <button class="fbtn" type="button" aria-pressed="false" onclick="filterIndex('ai', this)">AI / Live Demo (1)</button>
+          <button class="fbtn" type="button" aria-pressed="false" onclick="filterIndex('ai', this)">AI &amp; Safety (2)</button>
+          <button class="fbtn" type="button" aria-pressed="false" onclick="filterIndex('demo', this)">Has Live Demo (3)</button>
         </div>
 
         <div class="index-list">
+          <article class="index-row" data-tags="quant ai python demo">
+            <div>
+              <h3>QuantGuard — Token-Authenticated AI Trading Safety Gateway (v0.3.1)</h3>
+              <p><strong>Problem:</strong> Prevent untrusted AI trading agents from executing hallucinated leverage, missing stop-losses, NaN/Inf payloads, salami order splitting, or forged-quote trades.</p>
+              <p><strong>Method:</strong> Built a fail-closed 8-lock pre-trade firewall, tiered MCP server, and authenticated Paper/Testnet execution gateway (allowlisted testnet URLs only) with serialized concurrency guards, persistent RFC 6238 TOTP rate-limited approval, HMAC-SHA256 + Ed25519 audit anchors, 56/56 unit tests, 580 Python&harr;JS parity vectors, 5k fuzz cases, and 23/23 self-authored red-team checks (0.029 ms pure / 0.088 ms persisted p50).</p>
+              <div class="index-meta">
+                <span class="pill">AI Trading Safety</span>
+                <span class="pill">Python / SQLite WAL / Ed25519 / MCP</span>
+                <span class="pill">Interactive Console</span>
+              </div>
+            </div>
+            <div class="index-links">
+              <a class="btn btn-primary" href="projects/quant-guard.html">Read Page</a>
+              <a class="btn btn-secondary" href="{SITE_QG}" target="_blank" rel="noopener">Live Console</a>
+              <a class="btn btn-secondary" href="{REPO_QG}" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+
+          <article class="index-row" data-tags="quant python demo">
+            <div>
+              <h3>PerpAlpha — Multi-Venue Crypto Perpetuals Research &amp; Live Paper Telemetry</h3>
+              <p><strong>Problem:</strong> Combine cross-venue funding-rate carry with low-turnover directional CTA across Binance, Bybit V5, and OKX V5 without lookahead bias or fee-drag collapse.</p>
+              <p><strong>Method:</strong> Built analytical Ledoit-Wolf (2004) shrinkage, G&acirc;rleanu-Pedersen (2013) rebalancing, Man AHL (2015) bell response, behavioral zero-lookahead proofs (1.46e-16), SQLite WAL idempotent execution, 16/16 unit tests, and a 24&times;7 read-only GitHub Pages telemetry dashboard (+12.28% CAGR / 3.46 Sharpe / 2.92% MDD under 2&times; friction vs. BTC -49.3%).</p>
+              <div class="index-meta">
+                <span class="pill">Quantitative Research</span>
+                <span class="pill">Python / NumPy / SQLite / Docker</span>
+                <span class="pill">Live Telemetry Demo</span>
+              </div>
+            </div>
+            <div class="index-links">
+              <a class="btn btn-primary" href="projects/perp-alpha.html">Read Page</a>
+              <a class="btn btn-secondary" href="{SITE_PERP}" target="_blank" rel="noopener">Live Dashboard</a>
+              <a class="btn btn-secondary" href="{REPO_PERP}" target="_blank" rel="noopener">View Code</a>
+            </div>
+          </article>
+
           <article class="index-row" data-tags="quant python">
             <div>
               <h3>TokenSim — ARB vs. ONDO Unlock Event Study &amp; Supply Model</h3>
@@ -1370,6 +1411,8 @@ def main() -> None:
         build_f2_page,
         build_f3_page,
         build_f4_page,
+        build_perp_alpha_page,
+        build_quant_guard_page,
         build_reg_register_page,
         build_tokensim_page,
     )
@@ -1400,6 +1443,8 @@ def main() -> None:
         PROJECTS_DIR / "tokensim-unlock.html": build_tokensim_page(),
         PROJECTS_DIR / "hk-regulatory-register.html": build_reg_register_page(),
         PROJECTS_DIR / "due-diligence-agent.html": build_dd_agent_page(),
+        PROJECTS_DIR / "perp-alpha.html": build_perp_alpha_page(),
+        PROJECTS_DIR / "quant-guard.html": build_quant_guard_page(),
     }
 
     generate_favicon_and_og(ASSETS_DIR, quant_summary, rwa_kpis, ofac_summary)

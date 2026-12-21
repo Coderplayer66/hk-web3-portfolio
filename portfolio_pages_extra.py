@@ -38,6 +38,10 @@ SITE_VISION = "https://coderplayer66.github.io/industrial-vision-qc/"
 REPO_DD = "https://github.com/Coderplayer66/due-diligence-agent"
 SITE_DD = "https://coderplayer66.github.io/due-diligence-agent/"
 HF_DD = "https://huggingface.co/spaces/KentXU8/Due_diligence_agent"
+REPO_PERP = "https://github.com/Coderplayer66/perp-alpha"
+SITE_PERP = "https://coderplayer66.github.io/perp-alpha/"
+REPO_QG = "https://github.com/Coderplayer66/QuantGuard"
+SITE_QG = "https://coderplayer66.github.io/QuantGuard/"
 LINKEDIN_URL = "https://www.linkedin.com/in/zhikang-xu"
 EMAIL = "zhikangxu66@gmail.com"
 SITE_URL = "https://coderplayer66.github.io/hk-web3-portfolio/"
@@ -1585,4 +1589,279 @@ python3 app.py                              # launches local Gradio UI (requires
         kpi_cards_html=kpis_html,
         sections_html=sections,
         code_url=REPO_DD,
+    )
+
+
+# ============================================================================
+# Secondary Index 4: PerpAlpha — Multi-Venue Crypto Perpetuals Research & Live Telemetry
+# ============================================================================
+def build_perp_alpha_page() -> str:
+    evidence_url = f"{REPO_PERP}/blob/main/docs/evidence/backtest_365d_3venues.json"
+    hero_btns = (
+        f'<a class="btn btn-primary" href="{SITE_PERP}" target="_blank" rel="noopener">Open Live Telemetry Dashboard</a>'
+        f'<a class="btn btn-secondary" href="{REPO_PERP}" target="_blank" rel="noopener">View Source Repository</a>'
+        f'<a class="btn btn-secondary" href="{evidence_url}" target="_blank" rel="noopener">Inspect 365d Evidence JSON</a>'
+    )
+    kpis_html = """
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">+12.28% / 3.46</div>
+          <div class="kpi-lbl">2&times; Stress CAGR / Sharpe</div>
+          <div class="kpi-meta">MaxDD 2.92% vs. BTC -49.30% (365d)</div>
+        </a>
+        <a class="kpi-card" href="#results">
+          <div class="kpi-val">12.35&times; / yr</div>
+          <div class="kpi-lbl">CTA v4.1 Annual Turnover</div>
+          <div class="kpi-meta">1.08% 2&times; cost drag · OOS Sharpe 1.96</div>
+        </a>
+        <a class="kpi-card" href="#validation">
+          <div class="kpi-val">1.46e-16</div>
+          <div class="kpi-lbl">Zero-Lookahead Perturbation</div>
+          <div class="kpi-meta">16/16 unit tests · Behavioral proof</div>
+        </a>
+        <a class="kpi-card" href="#architecture">
+          <div class="kpi-val">Zero Open Ports</div>
+          <div class="kpi-lbl">24&times;7 Live Paper Telemetry</div>
+          <div class="kpi-meta">Binance / Bybit / OKX &rarr; GitHub Pages</div>
+        </a>"""
+
+    svg_html = render_svg_flow(
+        "PerpAlpha Multi-Venue Quantitative Research and Live Paper Telemetry Architecture",
+        [
+            ("1. MARKET FEED", "3-Venue Paginated", "Binance / Bybit / OKX", "1h K-lines + Funding"),
+            ("2. QUANT CORE", "60% Carry + 40% CTA", "True Ledoit-Wolf (2004)", "GP-2013 & Man AHL"),
+            ("3. EXECUTION FSM", "Fail-Closed Guards", "Legging Recovery & Maker", "SQLite WAL Idempotent"),
+            ("4. VERIFICATION", "2x Stress & Proof", "Perturbation 1.46e-16", "16/16 Unit Tests"),
+            ("5. TELEMETRY", "GitHub Pages Push", "Zero-Port Deploy Key", "Read-Only Live Site"),
+        ],
+    )
+
+    sections = f"""
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p><strong>Quantitative research &amp; systems question:</strong> Can a lightweight, strictly decoupled crypto perpetuals architecture combine cross-venue funding-rate carry (<code>Binance</code>, <code>Bybit V5</code>, <code>OKX V5</code>) with low-turnover directional CTA to survive severe bear regimes and 2&times; execution friction without lookahead leakage or monolithic UI/dependency bloat?</p>
+        <p><strong>Why it matters:</strong> Naive single-venue intraday crypto CTA bots routinely collapse under turnover drag (100&times;–200&times;/yr), while pure long-only carry dries up during bear markets. Production research systems require behavioral causality proofs, analytical covariance shrinkage, crash-safe order state machines, and zero-attack-surface observability.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <ul>
+          <li><strong>All-weather 60/40 dual-engine stress test (<code>2025-12-15</code> to <code>2026-12-15</code>, 15 perpetual contracts):</strong> Across a 365-day bear regime where BTC fell <strong>-49.30%</strong> (57.68% MaxDD) and the 15-coin equal-weight basket fell <strong>-51.86%</strong>, the combined 60% 3-Venue Carry + 40% Low-Turnover CTA portfolio delivered <strong>+12.28% CAGR</strong>, <strong>3.461 Sharpe</strong>, and <strong>2.92% MaxDD</strong> under 2&times; red-team slippage stress (Carry/CTA return correlation <strong>-0.006</strong>).</li>
+          <li><strong>Structural turnover engineering (12&times; reduction):</strong> Upgrading from 12h rebalancing with noisy precision-matrix inversion (<code>190.5&times;/yr</code> turnover, 16.79% 2&times; fee drag) to 24h rebalancing with inverse-volatility risk parity, analytical Ledoit-Wolf portfolio vol targeting, and G&acirc;rleanu-Pedersen (2013) smoothing cut annual turnover to <strong>12.35&times;/yr</strong> (<strong>1.08%</strong> 2&times; cost drag), lifting 2&times; full-year CTA to <strong>+8.47% / 1.01 Sharpe</strong> and final 73-day OOS to <strong>+13.52% CAGR / 1.958 Sharpe / 2.07% MaxDD</strong>.</li>
+          <li><strong>Zero-port live paper showcase:</strong> Runs 24&times;7 in strictly <code>PAPER</code> mode (&lt;90 MiB RAM in Docker), pushing sanitized 3-venue funding-rate matrices and soak cycles every 10 minutes to an orphan <code>gh-pages</code> branch via a repo-scoped Deploy Key — publicly verifiable at <a href="{SITE_PERP}" target="_blank" rel="noopener">coderplayer66.github.io/perp-alpha</a> with zero real-money capital at risk.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Data &amp; Definitions</h2>
+        <ul>
+          <li><strong>Primary 3-venue real historical archive:</strong> 15 liquid USD-M perpetual contracts (<code>BTC</code>, <code>ETH</code>, <code>SOL</code>, <code>BNB</code>, <code>XRP</code>, <code>DOGE</code>, <code>LINK</code>, <code>AVAX</code>, <code>SUI</code>, <code>ADA</code>, <code>LTC</code>, <code>AAVE</code>, <code>APT</code>, <code>NEAR</code>, <code>UNI</code>), <code>8,761</code> hourly bars (365.04 days, <code>2025-12-15</code> to <code>2026-12-15</code>), <code>1,095</code> Binance + <code>1,095</code> Bybit + <code>~293</code> OKX real funding settlements.</li>
+          <li><strong>365-day crypto calendar standardization:</strong> Every return metric, volatility target, and Bailey &amp; L&oacute;pez de Prado Deflated Sharpe Ratio (<code>DSR</code>) is calibrated strictly to <code>365</code> trading days/year (<code>8,760</code> hourly bars/year), fixing equity 252-day annualization mismatches.</li>
+          <li><strong>Execution friction model (<code>MakerFillModel</code>):</strong> Incorporates square-root participation market impact, Post-Only Maker fill probability vs. Taker fallback, adverse selection penalty, and a <code>stress_multiplier = 2.0</code> red-team gate.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology</h2>
+        <ul>
+          <li><strong>Analytical Ledoit-Wolf (2004) Shrinkage (<code>cov_shrinkage.py</code>):</strong> Pure-NumPy closed-form optimal shrinkage intensity <code>&delta;*</code> computed from sample fourth moments toward the diagonal variance target (zero <code>sklearn</code> dependency, replacing hardcoded 0.35 shrinkage heuristics).</li>
+          <li><strong>Low-Turnover CTA v4.1 (<code>crypto_cta_v4.py</code>):</strong> Multi-horizon medium/slow trend (1d/3d, 3d/9d, 7d/21d) passed through <strong>Man AHL (2015)</strong> non-monotonic bell response <code>z &middot; exp(-z&sup2;/4) / 0.89</code> to throttle blow-off reversals, combined with 7d volatility-adjusted cross-sectional momentum, inverse-volatility risk parity direction, Ledoit-Wolf portfolio vol targeting (22% ann. vol), and <strong>G&acirc;rleanu &amp; Pedersen (2013)</strong> dynamic cost-aware rebalancing with a 10% no-trade band.</li>
+          <li><strong>3-Venue Carry &amp; Dual-Leg Execution Safety (<code>carry_executor.py</code>):</strong> Ranks cross-venue Perp-Perp funding spreads and UTA Spot-Perp carry net of friction and basis; quotes Post-Only Maker on the shallower venue first, hedges via IOC on the deeper venue, and immediately flattens unhedged delta via <code>reduceOnly</code> on failure.</li>
+          <li><strong>Rejected alternatives:</strong> Rejected 12h rebalancing with unconstrained <code>&Sigma;<sup>-1</sup></code> precision-matrix inversion (caused 190.5&times;/yr turnover whipsaw); rejected exposing live HTTP ports on the VPS or embedding real-money credentials in environment files.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        {svg_html}
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Results (365-Day Real 3-Venue Stress Benchmark)</h2>
+        <div class="takeaway"><strong>What this tells you:</strong> Cutting CTA turnover from 190.5&times;/yr to 12.35&times;/yr reduced 2&times; execution cost drag from 16.79% to 1.08%, while combining 3-venue Carry with short-capable CTA produced near-zero cross-engine correlation (-0.006) during a -49.3% BTC drawdown.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Portfolio / Benchmark (2025-12-15 to 2026-12-15)</th><th class="num">CAGR</th><th class="num">Ann. Vol</th><th class="num">Sharpe</th><th class="num">Max DD</th><th>Audit Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>BTC Buy &amp; Hold</strong></td><td class="num neg">-49.30%</td><td class="num">46.49%</td><td class="num neg">-1.225</td><td class="num neg">57.68%</td><td>Bear-market benchmark</td></tr>
+              <tr><td><strong>15-Coin Equal Weight</strong></td><td class="num neg">-51.86%</td><td class="num">60.05%</td><td class="num neg">-0.917</td><td class="num neg">58.62%</td><td>Broad altcoin drawdown</td></tr>
+              <tr><td><strong>CTA v4.1 (2&times; Stress · Full 365d)</strong></td><td class="num pos">+8.47%</td><td class="num">8.39%</td><td class="num pos">1.010</td><td class="num">7.81%</td><td>12.35&times;/yr turnover · 1.08% 2&times; cost drag</td></tr>
+              <tr><td><strong>CTA v4.1 (2&times; Stress · Final 73d OOS)</strong></td><td class="num pos">+13.52%</td><td class="num">6.59%</td><td class="num pos">1.958</td><td class="num">2.07%</td><td>Calmar 6.53 · Sortino 3.92</td></tr>
+              <tr><td><strong>3-Venue Carry Model</strong></td><td class="num pos">+14.75%</td><td class="num">0.10%*</td><td class="num">&mdash;</td><td class="num">~0%*</td><td>Binance+Bybit+OKX settlements (see Limits)</td></tr>
+              <tr><td><strong>Dual-Engine 60/40 Combined (2&times; Stress)</strong></td><td class="num pos"><strong>+12.28%</strong></td><td class="num"><strong>3.36%</strong></td><td class="num pos"><strong>3.461</strong></td><td class="num pos"><strong>2.92%</strong></td><td><strong>5/5 Go-Live Gates · Corr -0.006</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation, Anti-Lookahead Proof &amp; Test Coverage</h2>
+        <ul>
+          <li><strong>Behavioral zero-lookahead perturbation proof (<code>verify_zero_lookahead_perturbation</code>):</strong> Randomly shocks all prices strictly after index <code>t = 5,694</code> and asserts every portfolio weight on <code>[0, t]</code> remains numerically identical — verified at <strong><code>max_abs_diff = 1.46e-16</code></strong> (&le; <code>1e-12</code> tolerance).</li>
+          <li><strong>16/16 automated unit &amp; security tests (<code>tests/</code>):</strong> Covers adaptive Ledoit-Wolf shrinkage, 365-day DSR math, SQLite WAL idempotent order transitions &amp; terminal-state locks, Carry legging-recovery <code>reduceOnly</code> flatten, <code>MakerChaser</code> repricing/fallback, naked CTA stop-order auto-repair, Bybit/OKX private WS auth/parsers, Telegram whitelist, API withdrawal-scope blocking, strict read-only dashboard <code>403</code> enforcement, and zero <code>sklearn</code>/upstream coupling.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Idealized Carry basis volatility (*):</strong> The bar-level Carry replay applies a 25% haircut to active funding and 4% idle USDT yield, but does not model intra-hour mark-to-market cross-venue basis widening; realized live Carry exhibits ~1.5%–2.5% short-term basis volatility, placing realistic combined Sharpe closer to ~1.5–2.2 rather than the idealized 3.46 bar-level figure.</li>
+          <li><strong>Paper telemetry scope only:</strong> This public project runs strictly in read-only paper telemetry mode with zero real-money capital deployed; live execution requires exchange-side margin monitoring against ADL/liquidation cascades during extreme volatility.</li>
+          <li><strong>Geo-restricted data endpoints:</strong> Binance FAPI (<code>451</code>) and Bybit (<code>403</code>) block restricted regions; historical downloads fall back automatically to geo-safe <code>data-api.binance.vision</code> / S3 archives when run locally.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Requires Python 3.11+ with <code>numpy</code>, <code>pandas</code>, <code>httpx</code>, <code>cryptography</code>, and <code>PyYAML</code>. Zero API keys required:</p>
+<pre><code>git clone https://github.com/Coderplayer66/perp-alpha.git
+cd perp-alpha
+python3 -m unittest discover -s tests -v              # 16/16 unit, causality &amp; read-only security tests
+python3 scripts/run_phase1_validation.py              # offline multi-regime stress smoke audit
+PYTHONPATH=src python3 -m perp_alpha.dashboard.server --read-only --port 8780</code></pre>
+        <p>Expected output: <code>Ran 16 tests ... OK</code>, perturbation audit <code>passed: true</code>, and local read-only dashboard on <code>http://127.0.0.1:8780</code> pre-loaded with <code>docs/evidence/backtest_365d_3venues.json</code>.</p>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Live Telemetry Dashboard &amp; Source Code</h2>
+        <div class="hero-links hero-links-tight">
+          <a class="btn btn-primary" href="{SITE_PERP}" target="_blank" rel="noopener">Open Live GitHub Pages Dashboard</a>
+          <a class="btn btn-secondary" href="{REPO_PERP}" target="_blank" rel="noopener">View GitHub Repository</a>
+          <a class="btn btn-secondary" href="{evidence_url}" target="_blank" rel="noopener">365d Real Backtest JSON</a>
+        </div>
+      </section>
+"""
+    return render_page_shell(
+        slug="perp-alpha.html",
+        title_tag="PerpAlpha — Multi-Venue Crypto Perpetuals Research & Live Paper Telemetry",
+        meta_desc="3-venue (Binance, Bybit V5, OKX V5) crypto perpetuals research and 24x7 read-only paper telemetry engine combining cross-venue Carry and low-turnover 24h CTA with analytical Ledoit-Wolf shrinkage, zero-lookahead proofs, and 16/16 unit tests.",
+        eyebrow="Project Index · Quantitative Research & Execution Systems · Personal Project",
+        h1="PerpAlpha — Multi-Venue Crypto Perpetuals Research &amp; Live Paper Telemetry",
+        lead="Decoupled 3-venue (Binance / Bybit V5 / OKX V5) perpetuals research and 24&times;7 read-only paper telemetry system combining 60% cross-venue Carry with 40% low-turnover 24h CTA, analytical Ledoit-Wolf shrinkage, behavioral zero-lookahead proofs, and crash-safe SQLite WAL execution.",
+        hero_buttons_html=hero_btns,
+        kpi_cards_html=kpis_html,
+        sections_html=sections,
+        code_url=REPO_PERP,
+    )
+
+
+def build_quant_guard_page() -> str:
+    evidence_url = f"{REPO_QG}/blob/main/docs/evidence/redteam_audit_report.json"
+    hero_btns = (
+        f'<a class="btn btn-primary" href="{SITE_QG}" target="_blank" rel="noopener">Open Interactive Console</a>'
+        f'<a class="btn btn-secondary" href="{REPO_QG}" target="_blank" rel="noopener">View Source Code (v0.3.1)</a>'
+        f'<a class="btn btn-secondary" href="{evidence_url}" target="_blank" rel="noopener">23-Scenario Audit JSON</a>'
+    )
+    kpis_html = """
+      <div class="kpi-card"><div class="kpi-label">Hermetic Unit Tests</div><div class="kpi-value">56 / 56 PASS</div><div class="kpi-note">Concurrency, TOTP, idempotency, anchors (see &sect;8 limits)</div></div>
+      <div class="kpi-card"><div class="kpi-label">Self-Authored Red-Team</div><div class="kpi-value">23 / 23 PASS</div><div class="kpi-note">All 23 assert action + expected_code</div></div>
+      <div class="kpi-card"><div class="kpi-label">Parity &amp; Fuzzing</div><div class="kpi-value">580 JS · 5k Fuzz</div><div class="kpi-note">Python↔JS vectors + 7 safety invariants</div></div>
+      <div class="kpi-card"><div class="kpi-label">In-Process Latency</div><div class="kpi-value">0.029 / 0.088 ms</div><div class="kpi-note">Pure eval vs. SQLite WAL persisted p50</div></div>
+    """
+    sections = f"""
+      <section class="proj-shell" id="problem">
+        <h2>1. Problem</h2>
+        <p>Giving an LLM trading agent direct exchange API access creates non-recoverable failure modes: hallucinated 50&times; cross-margin orders, omitted stop-losses, NaN/Inf payload poisoning, salami order splitting below approval thresholds, runaway order loops, and spoofed market quotes. QuantGuard separates untrusted AI agents from execution with a fail-closed, token-authenticated pre-trade safety gateway for <strong>paper trading and exchange testnets only</strong>.</p>
+      </section>
+
+      <section class="proj-shell" id="summary">
+        <h2>2. Executive Summary (30-Second Conclusion)</h2>
+        <p>QuantGuard <code>v0.3.1</code> is a zero-bloat Python safety gateway (<code>cryptography</code>, <code>httpx</code>, <code>PyYAML</code> + stdlib) enforcing <code>PRE</code> input sanitization and 8 deterministic pre-trade risk locks across Binance, Bybit V5, and OKX V5. All mutating REST calls require SHA-256 hashed Bearer tokens with role/scope separation; <code>POST /api/v1/orders</code> fetches authoritative server-side market data, enforces concurrency-serialized exposure/velocity/HITL limits, routes approved orders to a SQLite Paper ledger or allowlisted Testnet executor, and logs every decision to a keyed HMAC-SHA256 audit chain with optional Ed25519 checkpoint anchors.</p>
+      </section>
+
+      <section class="proj-shell" id="data">
+        <h2>3. Scope, Security Model &amp; Verification Data</h2>
+        <ul>
+          <li><strong>Execution Scope:</strong> Paper ledger by default; experimental Testnet executor enforces a hardcoded URL allowlist (<code>testnet.binancefuture.com</code>, <code>api-testnet.bybit.com</code>, OKX with mandatory <code>x-simulated-trading: 1</code>) in both order placement and permission audits (<code>MAINNET_URL_REFUSED</code>; OKX permission-check simulated header remains a known gap).</li>
+          <li><strong>Verification Artifacts (as of v0.3.1, Dec 2026):</strong> 56 hermetic Python unit tests (including 24-thread concurrency tests), 80 golden boundary vectors + 500 fuzz parity vectors verified in Node.js (<code>firewall_engine.js</code>), 5,000-case property fuzzing, and 23 self-authored adversarial red-team scenarios (<code>redteam_audit_report.json</code>).</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="methodology">
+        <h2>4. Methodology &amp; Hardened Controls</h2>
+        <ul>
+          <li><strong>Identity &amp; Auth (v0.2.0 + v0.3.1):</strong> Constant-time SHA-256 Bearer token verification; <code>agent</code> tokens are rejected at startup if granted <code>decide</code> or <code>kill_clear</code>; caller-supplied <code>actor</code>/<code>approver</code> fields are ignored. STDIO MCP pins <code>--actor agent:&lt;name&gt;</code>.</li>
+          <li><strong>PRE + 8-Lock Firewall:</strong> Serialized under a re-entrant lock to prevent concurrent cap bypasses. Checks NaN/Inf/future-skew (<code>PRE</code>), global kill switch &amp; per-actor quarantine with mandatory <code>reduceOnly</code> escape hatch (<code>L0</code>), gross/rolling notional &amp; daily-loss caps (<code>L1</code>), quote freshness/spread/dirty-tick (<code>L2</code>), isolated-only &le;3&times; leverage (<code>L3</code>), directional SL + fee-aware liquidation auto-stepdown (<code>L4</code>), funding bleed (<code>L5</code>), fat-finger &amp; actor/global velocity breaker (<code>L6</code>), and RFC 6238 TOTP human approval with persistent replay guard &amp; 5-fail/5-min rate limit (<code>L7</code>).</li>
+          <li><strong>Audit Chain &amp; Idempotency:</strong> Externalized HMAC-SHA256 key (rejecting placeholders and &lt;32B keys) + Ed25519 signed JSONL anchors (<code>ANCHOR_VERIFIER_REQUIRED</code> fail-closed); atomic <code>(actor, client_order_id)</code> + <code>intent_hash</code> pre-reservation returning <code>409 IDEMPOTENCY_CONFLICT</code> on payload mismatch.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="architecture">
+        <h2>5. Pipeline Architecture</h2>
+        <p>Untrusted AI agents submit intent-only payloads; QuantGuard owns authentication, server-side quotes, risk evaluation, TOTP approval revalidation, and Paper/Testnet execution.</p>
+<pre><code>AI Agent (Bearer agent:*)
+  ──▶ POST /api/v1/orders (Intent Only; no trusted quote/account/actor)
+        ├── Server MarketDataProvider (2s TTL, trust_env=False, fail-closed)
+        ├── Server AccountProvider (SQLite PaperLedger)
+        ├── Serialized PRE + 8-Lock Firewall ──▶ ALLOW ──▶ ExecutionRouter (Paper / Testnet)
+        │                                    └── HOLD  ──▶ Human TOTP ──▶ Fresh Revalidation
+        └── SQLite WAL + HMAC-SHA256 Audit Chain + Optional Ed25519 Anchors</code></pre>
+      </section>
+
+      <section class="proj-shell" id="results">
+        <h2>6. Benchmark &amp; Red-Team Results</h2>
+        <p><strong>What this tells you:</strong> In-process rule evaluation stays sub-millisecond even with SQLite WAL persistence (N=1,000 samples on arm64, Python 3.12.12, <code>synchronous=NORMAL</code>; excludes HTTP, auth, market-data fetch, and exchange network latency).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Benchmark / Gate</th><th>Samples / Cases</th><th>Result</th><th>Scope &amp; Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Pure Rule Eval (<code>record_attempt=False</code>)</td><td>1,000</td><td>p50 0.0291 ms · p99 0.0422 ms</td><td>In-process PRE + 8 locks, no DB I/O</td></tr>
+              <tr><td>Persisted Eval (<code>record_attempt=True</code>)</td><td>1,000</td><td>p50 0.0884 ms · p99 0.1925 ms</td><td>Includes SQLite WAL write + SHA-256 + HMAC</td></tr>
+              <tr><td>Self-Authored Red-Team Suite</td><td>23 scenarios</td><td>23 / 23 PASS</td><td>RT-01..RT-22 + 11a/11b; asserts action + code</td></tr>
+              <tr><td>Python &harr; Browser JS Parity</td><td>580 vectors</td><td>580 / 580 PASS</td><td>80 golden boundary + 500 fuzz vectors in Node</td></tr>
+              <tr><td>Property Fuzzing (fixed seed)</td><td>5,000 orders</td><td>7 / 7 invariants</td><td>Includes 10% NaN/Inf/garbage-type injections</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="proj-shell" id="validation">
+        <h2>7. Validation &amp; Independent Audit Hardening (v0.3.1)</h2>
+        <ul>
+          <li><strong>56/56 hermetic unit tests:</strong> Covers 24-thread concurrent cap enforcement, &gt;$4,000 HITL approval rolling single-count, actor-scoped <code>409</code> idempotency conflicts, fail-closed anchor verification without verifier, TOTP 5-failure <code>429</code> lockout, forced simulation on <code>/api/v1/evaluate</code>, mainnet URL refusal, and PerpAlpha end-to-end wire compatibility.</li>
+          <li><strong>PerpAlpha Sidecar Integration:</strong> Companion Fail-Closed HTTP client (<code>quant_guard_client.py</code>) routes PerpAlpha strategy intents to <code>POST /api/v1/orders</code> with token redaction and zero direct-exchange fallback by default.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="limitations">
+        <h2>8. Limitations &amp; Failure Conditions</h2>
+        <ul>
+          <li><strong>Paper stops are recorded-only:</strong> <code>PaperExecutor</code> records stops in <code>paper_stop_orders</code> and provides <code>evaluate_stops()</code>, but no background polling loop auto-exits paper positions in this release.</li>
+          <li><strong>Experimental Testnet execution:</strong> Single configured venue per instance; does not issue exchange-side leverage/margin configuration calls; reports fills on order acceptance rather than polling confirmed exchange fills; exposure checks read from local <code>PaperLedger</code>.</li>
+          <li><strong>Ed25519 anchors require explicit key wiring:</strong> Docker Compose mounts a separate anchor volume, but signing remains disabled (<code>anchors_enabled: false</code>) until Ed25519 keys are mounted and passed via CLI flags.</li>
+          <li><strong>Single-host SQLite:</strong> Designed as a local/sidecar gateway; not suitable for multi-instance horizontal scaling.</li>
+        </ul>
+      </section>
+
+      <section class="proj-shell" id="reproduce">
+        <h2>9. Reproduction</h2>
+        <p>Requires Python 3.11+ (<code>cryptography</code>, <code>httpx</code>, <code>PyYAML</code>) and Node.js for JS parity. Zero API keys required:</p>
+<pre><code>git clone https://github.com/Coderplayer66/QuantGuard.git
+cd QuantGuard
+python3 -m unittest discover -s tests -v        # 56/56 hermetic unit &amp; concurrency tests
+node tests/js/run_vectors.mjs                   # 580/580 Python↔JS rule parity vectors
+python3 scripts/run_redteam_benchmark.py        # 23/23 self-authored red-team scenarios</code></pre>
+      </section>
+
+      <section class="proj-shell" id="links">
+        <h2>10. Interactive Console &amp; Source Code</h2>
+        <div class="hero-links hero-links-tight">
+          <a class="btn btn-primary" href="{SITE_QG}" target="_blank" rel="noopener">Open Interactive Security Console</a>
+          <a class="btn btn-secondary" href="{REPO_QG}" target="_blank" rel="noopener">View GitHub Repository (v0.3.1)</a>
+          <a class="btn btn-secondary" href="{evidence_url}" target="_blank" rel="noopener">23-Scenario Audit JSON</a>
+        </div>
+      </section>
+"""
+    return render_page_shell(
+        slug="quant-guard.html",
+        title_tag="QuantGuard — Token-Authenticated Fail-Closed AI Trading Safety Gateway",
+        meta_desc="Token-authenticated, fail-closed pre-trade risk firewall, tiered MCP server, and Paper/Testnet execution gateway for AI trading agents (v0.3.1: 56/56 unit tests, 23/23 red-team scenarios, 580 JS parity vectors, 5k fuzz cases).",
+        eyebrow="Project Index · AI Trading Safety & Execution Controls · Personal Project",
+        h1="QuantGuard — Token-Authenticated AI Trading Safety Gateway (<code>v0.3.1</code>)",
+        lead="Fail-closed pre-trade risk firewall, tiered JSON-RPC 2.0 MCP server, and authenticated Paper/Testnet execution gateway with serialized 8-lock enforcement, RFC 6238 TOTP human approval, and HMAC-SHA256 + Ed25519 audit anchors.",
+        hero_buttons_html=hero_btns,
+        kpi_cards_html=kpis_html,
+        sections_html=sections,
+        code_url=REPO_QG,
     )
