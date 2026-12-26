@@ -1,17 +1,17 @@
-/* Restrained editorial card design system — Web3 / FinTech Data Portfolio */
+/* Direction A: Warm editorial financial research paper — Deep Teal & Charcoal */
 :root {
-  --bg: #f8fafc;
+  --bg: #f5f4f0;
   --surface: #ffffff;
-  --subtle: #f1f5f9;
-  --ink: #0f172a;
-  --muted: #334155;
-  --faint: #475569;
-  --accent: #0369a1;
-  --accent-dark: #0c4a6e;
-  --accent-soft: #e0f2fe;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --amber-bg: #fffbeb;
+  --subtle: #f0efe9;
+  --ink: #14171a;
+  --muted: #374151;
+  --faint: #525962;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --accent-soft: #e6f4f1;
+  --border: #e5e3dc;
+  --border-strong: #d4d1c7;
+  --amber-bg: #fdf8ec;
   --amber-border: #d97706;
   --amber-ink: #78350f;
   --pos: #166534;
@@ -41,7 +41,7 @@ section[id], article[id] { scroll-margin-top: 76px; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(245, 244, 240, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -136,8 +136,8 @@ h1 {
   border-radius: 6px;
   border: 1px solid transparent;
 }
-.btn-primary { background: var(--ink); color: #ffffff; }
-.btn-primary:hover { background: #1e293b; text-decoration: none; }
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-primary:hover { background: var(--accent-dark); text-decoration: none; }
 .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
 .btn-secondary:hover { background: var(--subtle); text-decoration: none; }
 
@@ -283,7 +283,7 @@ main { padding: 2rem 0 3rem; }
   border-radius: 6px;
   cursor: pointer;
 }
-.fbtn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.fbtn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 .index-list { display: flex; flex-direction: column; gap: 0.65rem; }
 .index-row {
   background: var(--surface);
@@ -471,7 +471,7 @@ th {
   white-space: nowrap;
 }
 tr:last-child td { border-bottom: none; }
-tr:nth-child(even) { background: #f8fafc; }
+tr:nth-child(even) { background: #faf9f6; }
 td.num, th.num { text-align: right; }
 td.pos { color: var(--pos); font-weight: 600; }
 td.neg { color: var(--neg); font-weight: 600; }
@@ -489,8 +489,10 @@ code {
   color: var(--ink);
 }
 pre {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--subtle);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
   padding: 0.95rem 1.05rem;
   border-radius: 6px;
   overflow-x: auto;

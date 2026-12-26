@@ -85,28 +85,28 @@ def render_svg_flow(aria_label: str, stages: list[tuple[str, str, str, str]]) ->
     for idx, (step_tag, title, sub1, sub2) in enumerate(stages):
         x = xs[idx]
         cx = x + w // 2
-        stroke = "#0369a1" if idx == 2 else "#94a3b8"
-        sw = "1.4" if idx == 2 else "1"
+        stroke = "#0f766e" if idx == 2 else "#d4d1c7"
+        sw = "1.5" if idx == 2 else "1"
         boxes.append(
             f'  <rect x="{x}" y="24" width="{w}" height="88" rx="6" fill="#ffffff" stroke="{stroke}" stroke-width="{sw}"/>\n'
-            f'  <text x="{cx}" y="47" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">{html.escape(step_tag)}</text>\n'
-            f'  <text x="{cx}" y="66" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">{html.escape(title)}</text>\n'
-            f'  <text x="{cx}" y="83" text-anchor="middle" fill="#334155" font-size="9">{html.escape(sub1)}</text>\n'
-            f'  <text x="{cx}" y="98" text-anchor="middle" fill="#475569" font-size="8.5">{html.escape(sub2)}</text>'
+            f'  <text x="{cx}" y="47" text-anchor="middle" fill="#0f766e" font-size="9.5" font-weight="700">{html.escape(step_tag)}</text>\n'
+            f'  <text x="{cx}" y="66" text-anchor="middle" fill="#14171a" font-size="10.5" font-weight="700">{html.escape(title)}</text>\n'
+            f'  <text x="{cx}" y="83" text-anchor="middle" fill="#374151" font-size="9">{html.escape(sub1)}</text>\n'
+            f'  <text x="{cx}" y="98" text-anchor="middle" fill="#525962" font-size="8.5">{html.escape(sub2)}</text>'
         )
     arrows = []
     for idx in range(4):
         x1 = xs[idx] + w
         x2 = xs[idx + 1] - 2
-        arrows.append(f'  <line x1="{x1}" y1="68" x2="{x2}" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>')
+        arrows.append(f'  <line x1="{x1}" y1="68" x2="{x2}" y2="68" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>')
 
     return f"""<svg viewBox="0 0 820 136" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{html.escape(aria_label)}">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
     </marker>
   </defs>
-  <rect x="1" y="1" width="818" height="134" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="1" y="1" width="818" height="134" rx="8" fill="#f5f4f0" stroke="#d4d1c7"/>
 {chr(10).join(boxes)}
 {chr(10).join(arrows)}
 </svg>"""
@@ -264,15 +264,15 @@ def render_regulatory_chart() -> Path:
     years = ["2020", "2022", "2024", "2025", "2026"]
     counts = [1, 1, 5, 4, 2]
     ax1.set_facecolor("#ffffff")
-    bars1 = ax1.bar(years, counts, width=0.52, color="#0f172a", alpha=0.92)
+    bars1 = ax1.bar(years, counts, width=0.52, color="#14171a", alpha=0.92)
     for b, v in zip(bars1, counts):
-        ax1.text(b.get_x() + b.get_width() / 2, v + 0.15, str(v), ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#0f172a")
+        ax1.text(b.get_x() + b.get_width() / 2, v + 0.15, str(v), ha="center", va="bottom", fontsize=9.5, fontweight="bold", color="#14171a")
     ax1.set_ylim(0, 6.2)
-    ax1.set_ylabel("Formally Licensed VATP Operators", fontsize=9.5, color="#334155")
-    ax1.set_title("A. SFC Formal VATP Licences by Year (Total = 13)", fontsize=11, fontweight="bold", color="#0f172a", loc="left")
+    ax1.set_ylabel("Formally Licensed VATP Operators", fontsize=9.5, color="#374151")
+    ax1.set_title("A. SFC Formal VATP Licences by Year (Total = 13)", fontsize=11, fontweight="bold", color="#14171a", loc="left")
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.grid(axis="y", linestyle="--", color="#e2e8f0", alpha=0.8)
+    ax1.grid(axis="y", linestyle="--", color="#e5e3dc", alpha=0.9)
 
     cats = [
         "HKMA FRS Stablecoin\nLicensees (of 36 apps)",
@@ -281,17 +281,17 @@ def render_regulatory_chart() -> Path:
         "SFC Formally Licensed\nVATPs (as of 16 Oct 2026)",
     ]
     vals = [2, 1, 5, 13]
-    cols = ["#0284c7", "#d97706", "#d97706", "#0f172a"]
+    cols = ["#0f766e", "#d97706", "#d97706", "#14171a"]
     ax2.set_facecolor("#ffffff")
     bars2 = ax2.barh(cats, vals, height=0.55, color=cols, alpha=0.92)
     for b, v in zip(bars2, vals):
-        ax2.text(v + 0.3, b.get_y() + b.get_height() / 2, str(v), va="center", fontsize=9.5, fontweight="bold", color="#0f172a")
+        ax2.text(v + 0.3, b.get_y() + b.get_height() / 2, str(v), va="center", fontsize=9.5, fontweight="bold", color="#14171a")
     ax2.set_xlim(0, 15.5)
-    ax2.set_xlabel("Official Register Entity Count (Verified 2026-12-02)", fontsize=9.5, color="#334155")
-    ax2.set_title("B. Hong Kong Statutory Register Perimeter", fontsize=11, fontweight="bold", color="#0f172a", loc="left")
+    ax2.set_xlabel("Official Register Entity Count (Verified 2026-12-02)", fontsize=9.5, color="#374151")
+    ax2.set_title("B. Hong Kong Statutory Register Perimeter", fontsize=11, fontweight="bold", color="#14171a", loc="left")
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    ax2.grid(axis="x", linestyle="--", color="#e2e8f0", alpha=0.8)
+    ax2.grid(axis="x", linestyle="--", color="#e5e3dc", alpha=0.9)
 
     fig.tight_layout()
     out = reg_dir / "fig1_hk_licensing_perimeter.png"

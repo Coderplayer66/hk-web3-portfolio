@@ -68,10 +68,10 @@ LEGAL_SUFFIXES = {
 }
 
 PALETTE = {
-    "navy": "#0f172a",
-    "blue": "#0284c7",
+    "navy": "#14171a",
+    "blue": "#0f766e",
     "amber": "#d97706",
-    "grey": "#cbd5e1",
+    "grey": "#d4d1c7",
 }
 
 

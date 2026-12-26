@@ -16,8 +16,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/mpl_cache")
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -349,9 +351,9 @@ def generate_charts(
     plt.rcParams.update(
         {
             "font.family": "sans-serif",
-            "axes.edgecolor": "#cbd5e1",
+            "axes.edgecolor": "#d4d1c7",
             "axes.linewidth": 0.8,
-            "grid.color": "#e2e8f0",
+            "grid.color": "#e5e3dc",
             "grid.linestyle": "--",
             "grid.linewidth": 0.6,
             "figure.facecolor": "#ffffff",
@@ -359,8 +361,8 @@ def generate_charts(
         }
     )
 
-    SLATE = "#0f172a"
-    BLUE = "#0284c7"
+    SLATE = "#14171a"
+    BLUE = "#0f766e"
     AMBER = "#d97706"
     GREY = "#94a3b8"
 

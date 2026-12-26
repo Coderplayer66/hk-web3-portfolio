@@ -279,10 +279,10 @@ def analyze_rwa_metrics(raw_df: pd.DataFrame, is_demo: bool) -> PipelineResult:
     )
 
 
-# Strict 3-color colorblind-safe editorial palette (Okabe-Ito / Slate aligned)
+# Strict 3-color colorblind-safe editorial palette (Direction A: Charcoal, Deep Teal, Amber)
 PALETTE_3 = {
-    "Private & PayFi Credit": "#0f172a",      # Slate Navy
-    "Tokenized Treasuries": "#0284c7",        # Sky Blue
+    "Private & PayFi Credit": "#14171a",      # Deep Charcoal
+    "Tokenized Treasuries": "#0f766e",        # Deep Teal
     "Tokenized Real Estate": "#d97706",       # Warm Amber
 }
 

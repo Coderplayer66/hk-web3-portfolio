@@ -47,20 +47,20 @@ EMAIL = "zhikangxu66@gmail.com"
 SITE_URL = "https://coderplayer66.github.io/hk-web3-portfolio/"
 
 
-SHARED_CSS = """/* Restrained editorial card design system — Web3 / FinTech Data Portfolio */
+SHARED_CSS = """/* Direction A: Warm editorial financial research paper — Deep Teal & Charcoal */
 :root {
-  --bg: #f8fafc;
+  --bg: #f5f4f0;
   --surface: #ffffff;
-  --subtle: #f1f5f9;
-  --ink: #0f172a;
-  --muted: #334155;
-  --faint: #475569;
-  --accent: #0369a1;
-  --accent-dark: #0c4a6e;
-  --accent-soft: #e0f2fe;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --amber-bg: #fffbeb;
+  --subtle: #f0efe9;
+  --ink: #14171a;
+  --muted: #374151;
+  --faint: #525962;
+  --accent: #0f766e;
+  --accent-dark: #115e59;
+  --accent-soft: #e6f4f1;
+  --border: #e5e3dc;
+  --border-strong: #d4d1c7;
+  --amber-bg: #fdf8ec;
   --amber-border: #d97706;
   --amber-ink: #78350f;
   --pos: #166534;
@@ -90,7 +90,7 @@ section[id], article[id] { scroll-margin-top: 76px; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(245, 244, 240, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -185,8 +185,8 @@ h1 {
   border-radius: 6px;
   border: 1px solid transparent;
 }
-.btn-primary { background: var(--ink); color: #ffffff; }
-.btn-primary:hover { background: #1e293b; text-decoration: none; }
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-primary:hover { background: var(--accent-dark); text-decoration: none; }
 .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
 .btn-secondary:hover { background: var(--subtle); text-decoration: none; }
 
@@ -332,7 +332,7 @@ main { padding: 2rem 0 3rem; }
   border-radius: 6px;
   cursor: pointer;
 }
-.fbtn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.fbtn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 .index-list { display: flex; flex-direction: column; gap: 0.65rem; }
 .index-row {
   background: var(--surface);
@@ -520,7 +520,7 @@ th {
   white-space: nowrap;
 }
 tr:last-child td { border-bottom: none; }
-tr:nth-child(even) { background: #f8fafc; }
+tr:nth-child(even) { background: #faf9f6; }
 td.num, th.num { text-align: right; }
 td.pos { color: var(--pos); font-weight: 600; }
 td.neg { color: var(--neg); font-weight: 600; }
@@ -538,8 +538,10 @@ code {
   color: var(--ink);
 }
 pre {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: var(--subtle);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
   padding: 0.95rem 1.05rem;
   border-radius: 6px;
   overflow-x: auto;
@@ -585,45 +587,45 @@ def build_f1_architecture_svg() -> str:
     return """<svg viewBox="0 0 820 138" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F1 Funding and Basis pipeline architecture">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
     </marker>
   </defs>
-  <rect x="1" y="1" width="818" height="136" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="1" y="1" width="818" height="136" rx="8" fill="#f5f4f0" stroke="#d4d1c7"/>
 
-  <rect x="18" y="26" width="142" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="89" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">1. INGESTION</text>
-  <text x="89" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Binance Vision S3</text>
-  <text x="89" y="86" text-anchor="middle" fill="#475569" font-size="9.5">8h funding + 1d klines</text>
-  <text x="89" y="100" text-anchor="middle" fill="#64748b" font-size="9">fetch_binance_vision.py</text>
+  <rect x="18" y="26" width="142" height="84" rx="6" fill="#ffffff" stroke="#d4d1c7"/>
+  <text x="89" y="50" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">1. INGESTION</text>
+  <text x="89" y="69" text-anchor="middle" fill="#14171a" font-size="11" font-weight="700">Binance Vision S3</text>
+  <text x="89" y="86" text-anchor="middle" fill="#374151" font-size="9.5">8h funding + 1d klines</text>
+  <text x="89" y="100" text-anchor="middle" fill="#525962" font-size="9">fetch_binance_vision.py</text>
 
-  <rect x="182" y="26" width="142" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="253" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">2. STORAGE &amp; DQ</text>
-  <text x="253" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Aligned Daily Panel</text>
-  <text x="253" y="86" text-anchor="middle" fill="#475569" font-size="9.5">6,390 rows, 0 nulls</text>
-  <text x="253" y="100" text-anchor="middle" fill="#64748b" font-size="9">binance_daily_panel.csv</text>
+  <rect x="182" y="26" width="142" height="84" rx="6" fill="#ffffff" stroke="#d4d1c7"/>
+  <text x="253" y="50" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">2. STORAGE &amp; DQ</text>
+  <text x="253" y="69" text-anchor="middle" fill="#14171a" font-size="11" font-weight="700">Aligned Daily Panel</text>
+  <text x="253" y="86" text-anchor="middle" fill="#374151" font-size="9.5">6,390 rows, 0 nulls</text>
+  <text x="253" y="100" text-anchor="middle" fill="#525962" font-size="9">binance_daily_panel.csv</text>
 
-  <rect x="346" y="26" width="148" height="84" rx="6" fill="#ffffff" stroke="#0369a1" stroke-width="1.4"/>
-  <text x="420" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">3. SIGNAL &amp; RISK</text>
-  <text x="420" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Shift(1) Carry + CRI</text>
-  <text x="420" y="86" text-anchor="middle" fill="#475569" font-size="9.5">Basis MTM + 24 bps RT</text>
-  <text x="420" y="100" text-anchor="middle" fill="#64748b" font-size="9">run_analysis.py</text>
+  <rect x="346" y="26" width="148" height="84" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="420" y="50" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">3. SIGNAL &amp; RISK</text>
+  <text x="420" y="69" text-anchor="middle" fill="#14171a" font-size="11" font-weight="700">Shift(1) Carry + CRI</text>
+  <text x="420" y="86" text-anchor="middle" fill="#374151" font-size="9.5">Basis MTM + 24 bps RT</text>
+  <text x="420" y="100" text-anchor="middle" fill="#525962" font-size="9">run_analysis.py</text>
 
-  <rect x="516" y="26" width="136" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="584" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">4. VALIDATION</text>
-  <text x="584" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">OOS + Sensitivity</text>
-  <text x="584" y="86" text-anchor="middle" fill="#475569" font-size="9.5">5 configs, 5/5 tests</text>
-  <text x="584" y="100" text-anchor="middle" fill="#64748b" font-size="9">test_funding_basis.py</text>
+  <rect x="516" y="26" width="136" height="84" rx="6" fill="#ffffff" stroke="#d4d1c7"/>
+  <text x="584" y="50" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">4. VALIDATION</text>
+  <text x="584" y="69" text-anchor="middle" fill="#14171a" font-size="11" font-weight="700">OOS + Sensitivity</text>
+  <text x="584" y="86" text-anchor="middle" fill="#374151" font-size="9.5">5 configs, 5/5 tests</text>
+  <text x="584" y="100" text-anchor="middle" fill="#525962" font-size="9">test_funding_basis.py</text>
 
-  <rect x="674" y="26" width="128" height="84" rx="6" fill="#ffffff" stroke="#94a3b8"/>
-  <text x="738" y="50" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">5. PRESENTATION</text>
-  <text x="738" y="69" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">Static Research</text>
-  <text x="738" y="86" text-anchor="middle" fill="#475569" font-size="9.5">PNG charts + CSVs</text>
-  <text x="738" y="100" text-anchor="middle" fill="#64748b" font-size="9">GitHub Pages</text>
+  <rect x="674" y="26" width="128" height="84" rx="6" fill="#ffffff" stroke="#d4d1c7"/>
+  <text x="738" y="50" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">5. PRESENTATION</text>
+  <text x="738" y="69" text-anchor="middle" fill="#14171a" font-size="11" font-weight="700">Static Research</text>
+  <text x="738" y="86" text-anchor="middle" fill="#374151" font-size="9.5">PNG charts + CSVs</text>
+  <text x="738" y="100" text-anchor="middle" fill="#525962" font-size="9">GitHub Pages</text>
 
-  <line x1="160" y1="68" x2="180" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="324" y1="68" x2="344" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="494" y1="68" x2="514" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="652" y1="68" x2="672" y2="68" stroke="#0369a1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="160" y1="68" x2="180" y2="68" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="324" y1="68" x2="344" y2="68" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="494" y1="68" x2="514" y2="68" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="652" y1="68" x2="672" y2="68" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrow)"/>
 </svg>"""
 
 
@@ -1347,10 +1349,10 @@ def build_homepage(quant_summary: dict, rwa_kpis: dict, rwa_rpc: dict, ofac_summ
 
 
 def generate_favicon_and_og(assets_dir: Path, quant_summary: dict, rwa_kpis: dict, ofac_summary: dict) -> None:
-    """Generate crisp SVG favicon and 1200x630 Open Graph preview image."""
+    """Generate crisp SVG favicon and 1200x630 Open Graph preview image (Direction A Warm Paper + Deep Teal)."""
     favicon_svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ZX">
-  <rect width="64" height="64" rx="12" fill="#0f172a"/>
-  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#0369a1" stroke-width="2.5"/>
+  <rect width="64" height="64" rx="12" fill="#0f766e"/>
+  <rect x="4" y="4" width="56" height="56" rx="9" fill="none" stroke="#e6f4f1" stroke-opacity="0.45" stroke-width="2"/>
   <text x="32" y="42" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="26" font-weight="800" fill="#ffffff" letter-spacing="-1">ZX</text>
 </svg>
 """
@@ -1361,25 +1363,25 @@ def generate_favicon_and_og(assets_dir: Path, quant_summary: dict, rwa_kpis: dic
     fn_rate = ofac_summary["overall_csv_truncation_fn_rate_pct"]
 
     fig = plt.figure(figsize=(12, 6.3), dpi=100)
-    fig.patch.set_facecolor("#f8fafc")
+    fig.patch.set_facecolor("#f5f4f0")
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 1200)
     ax.set_ylim(0, 630)
     ax.axis("off")
 
-    ax.add_patch(FancyBboxPatch((42, 42), 1116, 546, boxstyle="round,pad=0,rounding_size=18", facecolor="#ffffff", edgecolor="#e2e8f0", linewidth=2))
-    ax.add_patch(FancyBboxPatch((42, 576), 1116, 12, boxstyle="round,pad=0,rounding_size=4", facecolor="#0369a1", edgecolor="none"))
+    ax.add_patch(FancyBboxPatch((42, 42), 1116, 546, boxstyle="round,pad=0,rounding_size=18", facecolor="#ffffff", edgecolor="#e5e3dc", linewidth=2))
+    ax.add_patch(FancyBboxPatch((42, 576), 1116, 12, boxstyle="round,pad=0,rounding_size=4", facecolor="#0f766e", edgecolor="none"))
 
-    ax.add_patch(FancyBboxPatch((86, 486), 525, 36, boxstyle="round,pad=0,rounding_size=6", facecolor="#e0f2fe", edgecolor="none"))
-    ax.text(102, 504, "HONG KONG · WEB3 & FINTECH DATA PORTFOLIO", fontsize=12.5, fontweight="bold", color="#0c4a6e", va="center", family="DejaVu Sans")
+    ax.add_patch(FancyBboxPatch((86, 486), 525, 36, boxstyle="round,pad=0,rounding_size=6", facecolor="#e6f4f1", edgecolor="none"))
+    ax.text(102, 504, "HONG KONG · WEB3 & FINTECH DATA PORTFOLIO", fontsize=12.5, fontweight="bold", color="#115e59", va="center", family="DejaVu Sans")
 
-    ax.text(86, 422, "Zhikang Xu", fontsize=44, fontweight="bold", color="#0f172a", va="center", family="DejaVu Sans")
+    ax.text(86, 422, "Zhikang Xu", fontsize=44, fontweight="bold", color="#14171a", va="center", family="DejaVu Sans")
     ax.text(
         86,
         355,
         "Hong Kong RWA, on-chain analytics, sanctions compliance, and quantitative\nmarket-structure pipelines — primary data, OOS tests, reproducible code.",
         fontsize=17,
-        color="#334155",
+        color="#374151",
         va="center",
         linespacing=1.45,
         family="DejaVu Sans",
@@ -1393,13 +1395,13 @@ def generate_favicon_and_og(assets_dir: Path, quant_summary: dict, rwa_kpis: dic
     ]
     for idx, (val, lbl, sub) in enumerate(kpis):
         x0 = 86 + idx * 262
-        ax.add_patch(FancyBboxPatch((x0, 118), 240, 148, boxstyle="round,pad=0,rounding_size=10", facecolor="#f8fafc", edgecolor="#cbd5e1", linewidth=1.4))
-        ax.text(x0 + 20, 224, val, fontsize=23, fontweight="bold", color="#0f172a", va="center", family="DejaVu Sans")
-        ax.text(x0 + 20, 180, lbl, fontsize=12.5, fontweight="bold", color="#334155", va="center", family="DejaVu Sans")
-        ax.text(x0 + 20, 146, sub, fontsize=10.5, color="#475569", va="center", family="DejaVu Sans")
+        ax.add_patch(FancyBboxPatch((x0, 118), 240, 148, boxstyle="round,pad=0,rounding_size=10", facecolor="#f5f4f0", edgecolor="#d4d1c7", linewidth=1.4))
+        ax.text(x0 + 20, 224, val, fontsize=23, fontweight="bold", color="#14171a", va="center", family="DejaVu Sans")
+        ax.text(x0 + 20, 180, lbl, fontsize=12.5, fontweight="bold", color="#374151", va="center", family="DejaVu Sans")
+        ax.text(x0 + 20, 146, sub, fontsize=10.5, color="#525962", va="center", family="DejaVu Sans")
 
-    ax.text(86, 74, "coderplayer66.github.io/hk-web3-portfolio", fontsize=13.5, fontweight="bold", color="#0369a1", va="center", family="DejaVu Sans")
-    ax.text(1114, 74, "37/37 Unit Tests Passing", fontsize=12.5, color="#475569", ha="right", va="center", family="DejaVu Sans")
+    ax.text(86, 74, "coderplayer66.github.io/hk-web3-portfolio", fontsize=13.5, fontweight="bold", color="#0f766e", va="center", family="DejaVu Sans")
+    ax.text(1114, 74, "37/37 Unit Tests Passing", fontsize=12.5, color="#525962", ha="right", va="center", family="DejaVu Sans")
 
     fig.savefig(assets_dir / "og-card.png", dpi=100)
     plt.close(fig)
